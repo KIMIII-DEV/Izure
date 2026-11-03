@@ -109,7 +109,7 @@ Details und das Feldschema stehen in [`graph/README.md`](graph/README.md).
 
 ## Inhalte der Lernecke
 
-**9 Lernfelder (LF1–LF9), 232 Themen, 450 Flashcards, 2.076 Aufgaben** (Kaufleute für
+**9 Lernfelder (LF1–LF9), 234 Themen, 450 Flashcards, 2.122 Aufgaben** (Kaufleute für
 Dialogmarketing). Bearbeitet wird in [`content/lernfelder/`](content/lernfelder/README.md),
 gebaut mit `npm run lern`.
 
