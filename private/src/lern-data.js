@@ -20479,39 +20479,42 @@ window.LF = [
    {
     "t": "1.1 Bedürfnisse, Bedarf, Nachfrage",
     "d": "Vom Mangelempfinden zur Kaufentscheidung: wie man Bedürfnisse einteilt und was Bedarf und Nachfrage sind.",
-    "c": "Marketing heißt: Ein Unternehmen richtet sein Denken und Handeln am Markt aus. Das Angebot hängt stark von den Wünschen der Kunden ab. Im Dialogmarketing steht dabei die **interaktive und individuelle Kommunikation** im Mittelpunkt, z. B. per Telefon oder Social Media. Erfolgreiches Marketing richtet sich nach den **Bedürfnissen** der Kunden.\n\n**Bedürfnis:** ein **Mangelempfinden** des Menschen, das er beseitigen möchte. Bedürfnisse bleiben nicht gleich. Sie ändern sich im Lauf der Zeit und sind mal mehr, mal weniger dringend. Die persönliche und die gesellschaftliche Situation prägen sie.\n\n**Einteilung nach der Dringlichkeit:**\n\n- **Existenzbedürfnisse:** lebensnotwendig, für das Überleben nötig (Essen, Trinken, Kleidung).\n- **Kulturbedürfnisse:** gehen über das Lebensnotwendige hinaus. Gesellschaft und Kultur prägen sie (Information, Bildung, Unterhaltung).\n- **Luxusbedürfnisse:** überhöht, nur eine kleine Gruppe kann sie erfüllen, grundsätzlich entbehrlich (Sportwagen, wertvoller Schmuck).\n\n**Einteilung nach dem Gegenstand:**\n\n- **Materielle Bedürfnisse:** richten sich auf Sachen (Auto, Haus).\n- **Immaterielle Bedürfnisse:** nicht „fassbar“ (Anerkennung, Sicherheit).\n\n**Einteilung nach der Art der Befriedigung:**\n\n- **Individualbedürfnisse:** Eine einzelne Person hat sie und kann sie auch selbst erfüllen (Kleidung, Essen).\n- **Kollektivbedürfnisse:** Sie lassen sich nur in einer Gemeinschaft erfüllen (äußere Sicherheit, Umweltschutz).\n\n**Einteilung nach der Bewusstheit:**\n\n- **Offene Bedürfnisse:** momentan bewusst wahrgenommen (Essen, Trinken).\n- **Latente Bedürfnisse:** versteckt und unterschwellig. Sie sind da, müssen aber erst angesprochen (geweckt) werden (Weltreise, Altersvorsorge).\n\n**Praxis im Callcenter:** Im Dialogmarketing gehört es zu den wichtigsten Aufgaben, im Gespräch die Bedürfnisse der Kundin oder des Kunden zu erkennen. Ein Dialogfix-Agent, der eine Kundin zum Mobilfunktarif berät, spürt ihr offenes Bedürfnis („schnelles Internet unterwegs“). Die Idee „Datenvolumen fürs Ausland“ ist für sie vielleicht noch latent. Der Agent kann sie im Gespräch wecken.\n\n**Bedürfnis, Bedarf, Nachfrage:**\n\n- **Bedarf:** der Teil der Bedürfnisse, der durch die vorhandenen **finanziellen Mittel (Kaufkraft)** erfüllt werden kann.\n- **Nachfrage:** der Teil des Bedarfs, der als **Kaufentscheidung am Markt wirksam** wird, also das Geld, das tatsächlich für Güter ausgegeben wird.\n\n**Beispiel:** Azubi Daniel hat 750,00 € netto im Monat. Das ist sein Bedarf (Kaufkraft). Seine Wünsche (Auto, Konsole, Urlaub) liegen weit darüber. Er zahlt 60,00 € in einen Bausparvertrag. Seine Nachfrage beträgt 750,00 € − 60,00 € = 690,00 €. Gegenprobe: 690,00 € + 60,00 € = 750,00 €.\n\n**Achtung Verwechslung:** Ein Bedürfnis ist der Wunsch (ohne Geld hinterlegt), der Bedarf ist der Teil mit Kaufkraft, die Nachfrage ist der Teil, der wirklich gekauft wird. Dringlichkeit (Existenz, Kultur, Luxus), Befriedigungsart (individuell, kollektiv) und Bewusstheit (offen, latent) sind drei verschiedene Einteilungen. Offen heißt bewusst, latent heißt verborgen.\n\n**Merkhilfe:** Der Trichter wird enger: Bedürfnis, dann Bedarf, dann Nachfrage. Nachfrage ist nur das, was wirklich ausgegeben wird.",
+    "c": "Marketing heißt: Ein Unternehmen richtet sein Denken und Handeln am Markt aus. Das Angebot hängt stark von den Wünschen der Kunden ab. Im Dialogmarketing steht dabei die **interaktive und individuelle Kommunikation** im Mittelpunkt, z. B. per Telefon oder Social Media. Erfolgreiches Marketing richtet sich nach den **Bedürfnissen** der Kunden.\n\n**Bedürfnis:** ein **Mangelempfinden** des Menschen, das er beseitigen möchte. Bedürfnisse bleiben nicht gleich. Sie ändern sich im Lauf der Zeit und sind mal mehr, mal weniger dringend. Die persönliche und die gesellschaftliche Situation prägen sie.\n\n**Einteilung nach der Dringlichkeit:**\n\n- **Existenzbedürfnisse:** lebensnotwendig, für das Überleben nötig (Essen, Trinken, Kleidung).\n- **Kulturbedürfnisse:** gehen über das Lebensnotwendige hinaus. Gesellschaft und Kultur prägen sie (Information, Bildung, Unterhaltung).\n- **Luxusbedürfnisse:** überhöht, nur eine kleine Gruppe kann sie erfüllen, grundsätzlich entbehrlich (Sportwagen, wertvoller Schmuck).\n\n**Einteilung nach dem Gegenstand:**\n\n- **Materielle Bedürfnisse:** richten sich auf Sachen (Auto, Haus).\n- **Immaterielle Bedürfnisse:** nicht „fassbar“ (Anerkennung, Sicherheit).\n\n**Einteilung nach der Art der Befriedigung:**\n\n- **Individualbedürfnisse:** Eine einzelne Person hat sie und kann sie auch selbst erfüllen (Kleidung, Essen).\n- **Kollektivbedürfnisse:** Sie lassen sich nur in einer Gemeinschaft erfüllen (äußere Sicherheit, Umweltschutz).\n\n**Einteilung nach der Bewusstheit:**\n\n- **Offene Bedürfnisse:** momentan bewusst wahrgenommen (Essen, Trinken).\n- **Latente Bedürfnisse:** versteckt und unterschwellig. Sie sind da, müssen aber erst angesprochen (geweckt) werden (Weltreise, Altersvorsorge).\n\n**Praxis im Callcenter:** Im Dialogmarketing gehört es zu den wichtigsten Aufgaben, im Gespräch die Bedürfnisse der Kundin oder des Kunden zu erkennen. Ein Dialogfix-Agent, der eine Kundin zum Mobilfunktarif berät, spürt ihr offenes Bedürfnis („schnelles Internet unterwegs“). Die Idee „Datenvolumen fürs Ausland“ ist für sie vielleicht noch latent. Der Agent kann sie im Gespräch wecken.\n\n**Bedürfnis, Bedarf, Nachfrage:**\n\n- **Bedarf:** der Teil der Bedürfnisse, der durch die vorhandenen **finanziellen Mittel (Kaufkraft)** erfüllt werden kann.\n- **Nachfrage:** der Teil des Bedarfs, der als **Kaufentscheidung am Markt wirksam** wird, also das Geld, das tatsächlich für Güter ausgegeben wird.\n\n**Beispiel:** Azubi Daniel hat 750,00 € netto im Monat. Das ist sein Bedarf (Kaufkraft). Seine Wünsche (Auto, Konsole, Urlaub) liegen weit darüber. Er zahlt 60,00 € in einen Bausparvertrag. Seine Nachfrage beträgt 750,00 € − 60,00 € = 690,00 €. Gegenprobe: 690,00 € + 60,00 € = 750,00 €.\n\n**Achtung Verwechslung:** Ein Bedürfnis ist der Wunsch (ohne Geld hinterlegt), der Bedarf ist der Teil mit Kaufkraft, die Nachfrage ist der Teil, der wirklich gekauft wird. Dringlichkeit (Existenz, Kultur, Luxus), Befriedigungsart (individuell, kollektiv) und Bewusstheit (offen, latent) sind drei verschiedene Einteilungen. Offen heißt bewusst, latent heißt verborgen.\n\n**Merkhilfe:** Der Trichter wird enger: Bedürfnis, dann Bedarf, dann Nachfrage. Nachfrage ist nur das, was wirklich ausgegeben wird.\n\n**Kaufwille und marktwirksamer Bedarf (Klassenblatt, nicht im Fachbuch):** Bedürfnisse sind unbegrenzt, veränderbar und oft nicht klar voneinander abzugrenzen. Der Teil, den Du mit Deinem Geld bezahlen kannst, sind die erfüllbaren Bedürfnisse, also der Bedarf. Kommt zur Kaufkraft noch der **Kaufwille** dazu, wird der Bedarf zur Nachfrage (marktwirksamer Bedarf). Das Fachbuch sagt dasselbe ohne das Wort Kaufwille: Die Nachfrage ist der Teil des Bedarfs, der als Kaufentscheidung am Markt wirksam wird.\n\n**Beispiel Kaufwille:** Lena möchte ein Tablet für 400 € und könnte es bezahlen. Sie spart das Geld lieber. Bedürfnis: ja. Bedarf: ja, die Kaufkraft ist da. Nachfrage: nein, es gibt keine Kaufentscheidung.",
     "k": [
      "Bedürfnis = Mangelempfinden, das beseitigt werden soll",
      "Einteilungen: Dringlichkeit (Existenz, Kultur, Luxus), Gegenstand (materiell, immateriell), Art (individuell, kollektiv), Bewusstheit (offen, latent)",
      "Bedarf = Bedürfnisse mit Kaufkraft",
      "Nachfrage = Teil des Bedarfs, der am Markt tatsächlich gekauft wird",
-     "Im Dialogmarketing: Bedürfnisse im Gespräch erkennen, latente Bedürfnisse wecken"
+     "Im Dialogmarketing: Bedürfnisse im Gespräch erkennen, latente Bedürfnisse wecken",
+     "Klassenblatt: Bedarf plus Kaufwille ergibt die Nachfrage (marktwirksamer Bedarf)"
     ],
     "r": "medium"
    },
    {
     "t": "1.2 Güter als Mittel der Bedürfnisbefriedigung",
     "d": "Wie man Güter einteilt: Verfügbarkeit, Beschaffenheit, Verwendung, Nutzungsdauer und Beziehung.",
-    "c": "Bedürfnisse werden mit **Gütern** befriedigt. Ein Gut ist ein Mittel, das für den Menschen nützlich ist und ein bestehendes Mangelgefühl beseitigen kann.\n\n**Nach der Verfügbarkeit:**\n\n- **Freie Güter:** kommen in der Natur unbegrenzt vor. Sie sind nicht knapp, haben keinen Preis und jeder darf sie unentgeltlich nutzen (Wind, Sonne, Regen).\n- **Wirtschaftliche Güter:** nur begrenzt vorhanden, also knapp. Mit ihnen muss gewirtschaftet werden. Sie verursachen Kosten und erzielen einen Marktpreis (Rohöl, Getreide).\n\n**Nach der Beschaffenheit:**\n\n- **Materielle Güter:** Sachgüter (Fahrrad, Möbel).\n- **Immaterielle Güter:** Dienstleistungen und Rechte (Steuerberatung, Nutzungslizenz).\n\n**Nach der Verwendung:**\n\n- **Konsumgüter:** dienen der direkten Bedürfnisbefriedigung des Endverbrauchers (Lebensmittel, Schwimmbadbesuch).\n- **Produktionsgüter:** dienen der Herstellung anderer Güter (Maschine, Werkzeug).\n\n**Nach der Nutzungsdauer:**\n\n- **Gebrauchsgüter:** lassen sich über längere Zeit mehrfach nutzen (Computer, Kochtopf).\n- **Verbrauchsgüter:** lassen sich nur einmalig nutzen (Getränke, Energie).\n\n**Nach der Beziehung untereinander:**\n\n- **Komplementärgüter:** ergänzen sich und können nur zusammen eingesetzt werden (Spielekonsole und Konsolenspiel).\n- **Substitutionsgüter:** lassen sich gegeneinander austauschen und sind alternativ einsetzbar (Film auf Blu-Ray oder per Streaming).\n\n**Beispiel Dialogfix:** Die Headsets der Agenten sind wirtschaftliche Güter. Sie sind materiell und Produktionsgüter, denn damit erbringt Dialogfix seine Dienstleistung. Zugleich sind sie Gebrauchsgüter. Der Strom im Callcenter ist ein Verbrauchsgut. Die Kundenberatung am Telefon ist ein immaterielles Gut, eine Dienstleistung. Dasselbe Gerät kann je nach Verwendung Produktions- oder Konsumgut sein: Ein Laserdrucker ist bei Dialogfix ein Produktionsgut, bei Herrn Kohl zu Hause ein Konsumgut.\n\n**Achtung Verwechslung:** Frei (unbegrenzt, ohne Preis) ist nicht wirtschaftlich (knapp, mit Preis). Materiell heißt Sachgut, immateriell heißt Dienstleistung oder Recht. Konsumgut (Verwendung beim Endverbraucher) ist nicht Verbrauchsgut (Nutzungsdauer, nur einmal nutzbar). Komplementärgüter ergänzen sich, Substitutionsgüter ersetzen sich.\n\n**Merkhilfe:** Komplement = Ergänzung (Konsole plus Spiel). Substitut = Ersatz (Streaming statt Blu-Ray). Konsum = Endverbraucher, Verbrauch = einmal benutzt.",
+    "c": "Bedürfnisse werden mit **Gütern** befriedigt. Ein Gut ist ein Mittel, das für den Menschen nützlich ist und ein bestehendes Mangelgefühl beseitigen kann.\n\n**Nach der Verfügbarkeit:**\n\n- **Freie Güter:** kommen in der Natur unbegrenzt vor. Sie sind nicht knapp, haben keinen Preis und jeder darf sie unentgeltlich nutzen (Wind, Sonne, Regen).\n- **Wirtschaftliche Güter:** nur begrenzt vorhanden, also knapp. Mit ihnen muss gewirtschaftet werden. Sie verursachen Kosten und erzielen einen Marktpreis (Rohöl, Getreide).\n\n**Nach der Beschaffenheit:**\n\n- **Materielle Güter:** Sachgüter (Fahrrad, Möbel).\n- **Immaterielle Güter:** Dienstleistungen und Rechte (Steuerberatung, Nutzungslizenz).\n\n**Nach der Verwendung:**\n\n- **Konsumgüter:** dienen der direkten Bedürfnisbefriedigung des Endverbrauchers (Lebensmittel, Schwimmbadbesuch).\n- **Produktionsgüter:** dienen der Herstellung anderer Güter (Maschine, Werkzeug).\n\n**Nach der Nutzungsdauer:**\n\n- **Gebrauchsgüter:** lassen sich über längere Zeit mehrfach nutzen (Computer, Kochtopf).\n- **Verbrauchsgüter:** lassen sich nur einmalig nutzen (Getränke, Energie).\n\n**Nach der Beziehung untereinander:**\n\n- **Komplementärgüter:** ergänzen sich und können nur zusammen eingesetzt werden (Spielekonsole und Konsolenspiel).\n- **Substitutionsgüter:** lassen sich gegeneinander austauschen und sind alternativ einsetzbar (Film auf Blu-Ray oder per Streaming).\n\n**Beispiel Dialogfix:** Die Headsets der Agenten sind wirtschaftliche Güter. Sie sind materiell und Produktionsgüter, denn damit erbringt Dialogfix seine Dienstleistung. Zugleich sind sie Gebrauchsgüter. Der Strom im Callcenter ist ein Verbrauchsgut. Die Kundenberatung am Telefon ist ein immaterielles Gut, eine Dienstleistung. Dasselbe Gerät kann je nach Verwendung Produktions- oder Konsumgut sein: Ein Laserdrucker ist bei Dialogfix ein Produktionsgut, bei Herrn Kohl zu Hause ein Konsumgut.\n\n**Achtung Verwechslung:** Frei (unbegrenzt, ohne Preis) ist nicht wirtschaftlich (knapp, mit Preis). Materiell heißt Sachgut, immateriell heißt Dienstleistung oder Recht. Konsumgut (Verwendung beim Endverbraucher) ist nicht Verbrauchsgut (Nutzungsdauer, nur einmal nutzbar). Komplementärgüter ergänzen sich, Substitutionsgüter ersetzen sich.\n\n**Merkhilfe:** Komplement = Ergänzung (Konsole plus Spiel). Substitut = Ersatz (Streaming statt Blu-Ray). Konsum = Endverbraucher, Verbrauch = einmal benutzt.\n\n**Systemgüter (Klassenfolie, nicht im Fachbuch):** Neben Komplement und Substitut nennt Folie 5 eine dritte Beziehung. **Systemgüter** ziehen den Kauf weiterer Güter nach sich (Lego, Playmobil, Miniatureisenbahn). Bei Komplementärgütern gehören die Güter zusammen (PC und Software). Beim Systemgut löst der Erstkauf weitere Käufe aus.\n\n**Zwei Fragen aus dem Arbeitsblatt (Klassenblatt):**\n- **Warum ist die Leistung eines Agents ein Gut?** Die kundengerechte Beratung befriedigt ein Bedürfnis, ist knapp, verursacht Kosten und erzielt einen Preis. Sie ist ein immaterielles, wirtschaftliches Gut (Dienstleistung).\n- **Wie wird ein freies Gut zum wirtschaftlichen Gut?** Wird ein Gut knapp, muss mit ihm gewirtschaftet werden. Es verursacht Kosten und bekommt einen Preis. Beispiel: Trinkwasser ist in regenreichen Gegenden frei verfügbar, in der Wüste ist es knapp und kostet Geld.",
     "k": [
      "Gut = nützliches Mittel, das ein Mangelgefühl beseitigt",
      "Fünf Einteilungen: Verfügbarkeit, Beschaffenheit, Verwendung, Nutzungsdauer, Beziehung",
      "Frei = unbegrenzt, kein Preis; wirtschaftlich = knapp, Marktpreis",
      "Materiell = Sachgüter; immateriell = Dienstleistungen und Rechte",
-     "Komplementärgüter ergänzen sich, Substitutionsgüter ersetzen sich"
+     "Komplementärgüter ergänzen sich, Substitutionsgüter ersetzen sich",
+     "Klassenfolie: Systemgüter ziehen den Kauf weiterer Güter nach sich (z. B. Lego)"
     ],
     "r": "medium"
    },
    {
     "t": "1.3 Ökonomisches und ökologisches Prinzip",
     "d": "Warum man wirtschaften muss: Maximalprinzip, Minimalprinzip und der Umweltgedanke.",
-    "c": "Die Bedürfnisse sind meist unbegrenzt, die Güter nur begrenzt vorhanden. Dieser Konflikt macht **wirtschaftliches Handeln** nötig. Man nutzt die knappen Mittel so, dass die Bedürfnisse möglichst gut befriedigt werden. Dieses Verhalten heißt **ökonomisches Prinzip**. Es hat zwei Formen:\n\n- **Maximalprinzip:** Mit einem **vorgegebenen Mitteleinsatz** soll der größtmögliche Erfolg erreicht werden. Es betrachtet die **Ergiebigkeit** der Mittelverwendung.\n- **Minimalprinzip:** Ein **vorgegebener Erfolg** soll mit dem geringstmöglichen Mitteleinsatz erreicht werden. Es betrachtet die **Sparsamkeit** der Mittelverwendung.\n\n**Beispiele:** Thomas hat 200,00 € und kauft die beste Konsole, die er dafür bekommt: Maximalprinzip. Er will eine ganz bestimmte Konsole und sucht den günstigsten Preis: Minimalprinzip. Im Callcenter: „So viele Rückrufe wie möglich in einer Stunde“ ist Maximalprinzip (Zeit ist vorgegeben). „Neue Trennwände möglichst günstig anschaffen“ ist Minimalprinzip (Leistung ist vorgegeben).\n\n**Minimax-Prinzip:** Das ökonomische Prinzip funktioniert nicht, wenn Mitteleinsatz und Erfolg beide variabel sind. „Die beste Konsole zum geringsten Preis“ ist wenig sinnvoll. **Eine Größe muss immer fest vorgegeben sein.** Das Prinzip setzt Aufwand und Nutzen ins Verhältnis und sagt so etwas über den Erfolg wirtschaftlichen Handelns aus.\n\n**Ökologisches Prinzip:** Das wirtschaftliche Handeln erfolgt so, dass die **Umwelt so wenig wie möglich belastet** wird. Das geht z. B. durch sparsamen Verbrauch von Rohstoffen und Energie, durch Wiederverwerten (Recycling) oder durch umweltfreundliche Produkte.\n\n**Zielharmonie und Zielkonflikt:** Gelingt es, ökonomisches und ökologisches Prinzip gleichzeitig einzuhalten, liegt eine **Zielharmonie** vor. Gelingt das nicht, liegt ein **Zielkonflikt** vor.\n- Dialogfix tauscht die Beleuchtung gegen Energiesparlampen aus und senkt den Stromverbrauch um 20 %. Das ist ökonomisch und ökologisch sinnvoll: Zielharmonie.\n- Dialogfix wechselt zum Ökostrom-Tarif „ÖkoPlus“, die Stromkosten steigen um 15 %. Das ist ökologisch sinnvoll, aber nicht ökonomisch: Zielkonflikt.\n\n**Achtung Verwechslung:** Maximalprinzip heißt Mittel fest, Erfolg möglichst groß. Minimalprinzip heißt Erfolg fest, Mittel möglichst klein. Das ökologische Prinzip ist ein drittes, eigenes Prinzip und kein Teil des Minimal- oder Maximalprinzips. Es kommt zum ökonomischen Prinzip dazu.\n\n**Merkhilfe:** Was ist fest? Mittel fest, Erfolg möglichst groß: Maximum. Erfolg fest, Mittel möglichst klein: Minimum.",
+    "c": "Die Bedürfnisse sind meist unbegrenzt, die Güter nur begrenzt vorhanden. Dieser Konflikt macht **wirtschaftliches Handeln** nötig. Man nutzt die knappen Mittel so, dass die Bedürfnisse möglichst gut befriedigt werden. Dieses Verhalten heißt **ökonomisches Prinzip**. Es hat zwei Formen:\n\n- **Maximalprinzip:** Mit einem **vorgegebenen Mitteleinsatz** soll der größtmögliche Erfolg erreicht werden. Es betrachtet die **Ergiebigkeit** der Mittelverwendung.\n- **Minimalprinzip:** Ein **vorgegebener Erfolg** soll mit dem geringstmöglichen Mitteleinsatz erreicht werden. Es betrachtet die **Sparsamkeit** der Mittelverwendung.\n\n**Beispiele:** Thomas hat 200,00 € und kauft die beste Konsole, die er dafür bekommt: Maximalprinzip. Er will eine ganz bestimmte Konsole und sucht den günstigsten Preis: Minimalprinzip. Im Callcenter: „So viele Rückrufe wie möglich in einer Stunde“ ist Maximalprinzip (Zeit ist vorgegeben). „Neue Trennwände möglichst günstig anschaffen“ ist Minimalprinzip (Leistung ist vorgegeben).\n\n**Minimax-Prinzip:** Das ökonomische Prinzip funktioniert nicht, wenn Mitteleinsatz und Erfolg beide variabel sind. „Die beste Konsole zum geringsten Preis“ ist wenig sinnvoll. **Eine Größe muss immer fest vorgegeben sein.** Das Prinzip setzt Aufwand und Nutzen ins Verhältnis und sagt so etwas über den Erfolg wirtschaftlichen Handelns aus.\n\n**Ökologisches Prinzip:** Das wirtschaftliche Handeln erfolgt so, dass die **Umwelt so wenig wie möglich belastet** wird. Das geht z. B. durch sparsamen Verbrauch von Rohstoffen und Energie, durch Wiederverwerten (Recycling) oder durch umweltfreundliche Produkte.\n\n**Zielharmonie und Zielkonflikt:** Gelingt es, ökonomisches und ökologisches Prinzip gleichzeitig einzuhalten, liegt eine **Zielharmonie** vor. Gelingt das nicht, liegt ein **Zielkonflikt** vor.\n- Dialogfix tauscht die Beleuchtung gegen Energiesparlampen aus und senkt den Stromverbrauch um 20 %. Das ist ökonomisch und ökologisch sinnvoll: Zielharmonie.\n- Dialogfix wechselt zum Ökostrom-Tarif „ÖkoPlus“, die Stromkosten steigen um 15 %. Das ist ökologisch sinnvoll, aber nicht ökonomisch: Zielkonflikt.\n\n**Achtung Verwechslung:** Maximalprinzip heißt Mittel fest, Erfolg möglichst groß. Minimalprinzip heißt Erfolg fest, Mittel möglichst klein. Das ökologische Prinzip ist ein drittes, eigenes Prinzip und kein Teil des Minimal- oder Maximalprinzips. Es kommt zum ökonomischen Prinzip dazu.\n\n**Merkhilfe:** Was ist fest? Mittel fest, Erfolg möglichst groß: Maximum. Erfolg fest, Mittel möglichst klein: Minimum.\n\n**Zuordnungsfälle aus dem Unterricht (Folie 9 und Arbeitsblatt LB 1, Klassenmaterial):**\n- **Maximalprinzip** (Mittel fest, Erfolg möglichst groß): aus einem Stück Stoff möglichst viele Kleider nähen; in 30 Minuten möglichst viele Briefe schreiben; für 5 € möglichst viel essen; für 500 € möglichst weit reisen; aus einem Bogen Papier möglichst viele Grußkarten herstellen; das Geldvermögen bei der Bank mit dem höchsten Zinssatz anlegen.\n- **Minimalprinzip** (Erfolg fest, Mittel möglichst klein): einen Werbespot so günstig wie möglich produzieren; 200 km nach Kiel mit möglichst wenig Benzin fahren; eine CD möglichst günstig kaufen; 20 Bücher mit möglichst wenig Papier herstellen; für einen bestimmten Neuwagen den günstigsten Händler suchen; 1.000 € in möglichst kurzer Zeit verdienen.\n\n**Zeit kann das Mittel sein:** In 30 Minuten möglichst viele Briefe: Die Zeit ist fest, das ist das Maximalprinzip. 1.000 € in möglichst kurzer Zeit: Der Verdienst ist fest und die Zeit soll klein werden, das ist das Minimalprinzip. Die Frage lautet immer: Was ist fest?\n\nHinweis: Die Zuordnung folgt der Definition aus dem Fachbuch. Eine Musterlösung der Lehrkraft liegt nicht vor.",
     "k": [
      "Ökonomisches Prinzip: knappe Mittel optimal nutzen",
      "Maximalprinzip = vorgegebene Mittel, größter Erfolg (Ergiebigkeit)",
      "Minimalprinzip = vorgegebener Erfolg, geringster Mitteleinsatz (Sparsamkeit)",
      "Minimax geht nicht: eine Größe muss fest sein",
-     "Ökologisches Prinzip = Umwelt möglichst wenig belasten; beide Prinzipien erfüllt = Zielharmonie, sonst Zielkonflikt"
+     "Ökologisches Prinzip = Umwelt möglichst wenig belasten; beide Prinzipien erfüllt = Zielharmonie, sonst Zielkonflikt",
+     "Zeit kann das feste Mittel sein: 30 Minuten, möglichst viele Briefe = Maximalprinzip"
     ],
     "r": "medium"
    },
@@ -20530,15 +20533,29 @@ window.LF = [
    {
     "t": "2.1 Funktion des Marktes",
     "d": "Wo Angebot und Nachfrage zusammentreffen: Marktarten, Käufer- und Verkäufermarkt und was Angebot und Nachfrage bestimmt.",
-    "c": "Ein **Markt** ist jeder Ort, an dem Angebot und Nachfrage zusammentreffen: Wochenmarkt, Supermarkt, Börse, Internet oder Telefon. Der Markt hat zwei wesentliche Aufgaben:\n- Anbieter und Nachfrager werden **zusammengebracht**. So wird der Güteraustausch möglich.\n- Die Güter werden **bewertet**. Durch die **Preisbildung** regeln sich Angebot und Nachfrage.\n\nAnbieter und Nachfrager haben **entgegengesetzte Interessen**. Der Anbieter will einen möglichst hohen Preis, der Nachfrager möglichst wenig zahlen.\n\n**Wie die Kräfte am Markt wirken:**\n\n- **Käufermarkt:** Das Angebot ist größer als die Nachfrage. Die Nachfrager haben eine starke Verhandlungsposition. Man nennt ihn auch **gesättigter Markt** (PC, Pkw).\n- **Verkäufermarkt:** Die Nachfrage ist größer als das Angebot. Die Anbieter haben eine starke Machtposition (Benzin, Luxussportwagen).\n- **Starrer Markt:** Die Ausgleichsfunktion ist durch Regulierungen eingeschränkt. Die Preise bilden sich nicht über Angebot und Nachfrage (Buchpreisbindung, Gebührenordnung für Rechtsanwälte).\n- Praxistipp: In Käufermärkten, wie bei den meisten Konsumgütern, spielt die Gestaltung des Marketings eine entscheidende Rolle.\n\n**Bestimmungsgrößen des Angebots:**\n\n- **Erzielbarer Marktpreis:** Ein höherer Preis bedeutet mehr Gewinnspanne. Das Angebot wird attraktiver.\n- **Kosten der Produktion:** Je günstiger man produziert, desto günstiger kann man anbieten.\n- **Wettbewerbssituation:** Die Angebote der Konkurrenz beeinflussen das eigene Angebot (Marktführer, Verdrängungswettbewerb).\n- **Unternehmensziel:** Strategie und Ziele wirken auf das Angebot. Wer Marktanteile gewinnen will, bietet sehr günstig an.\n- **Externe Faktoren:** politische Maßnahmen, Naturereignisse, Jahreszeiten.\n\n**Bestimmungsgrößen der Nachfrage:**\n\n- **Preis des Gutes:** Meist steigt die Nachfrage bei sinkendem Preis und fällt bei steigendem Preis.\n- **Preise von Komplementärgütern:** Die Nachfrage ändert sich in **dieselbe Richtung**. Werden Blu-Ray-Player billiger, steigt auch die Nachfrage nach Discs.\n- **Preise von Substitutionsgütern:** Die Nachfrage ändert sich in **entgegengesetzte Richtung**. Werden Blu-Ray-Player billiger, sinkt die Nachfrage nach DVD-Playern.\n- **Verfügbares Einkommen:** Die Kaufkraft begrenzt oder erhöht die Nachfrage.\n- **Persönliche Vorlieben:** Geschmack, Mode, Alter.\n- **Externe Faktoren:** politische Maßnahmen, Naturereignisse, Jahreszeiten.\n\n**Gütermärkte** (nach Konsum- und Produktionsgütern):\n- **Konsumgütermarkt:** Unternehmen bieten Konsumgüter an, Nachfrager sind private Haushalte. Beispiel: Dialogfix verkauft einen Laserdrucker an Herrn Kohl.\n- **Produktionsgütermarkt** (auch Investitions- oder Rohstoffmarkt): Güter, mit denen andere Güter hergestellt werden. Anbieter und Nachfrager sind in der Regel Unternehmen. Beispiel: Dialogfix kauft 100 Headsets von der Acustica OHG.\n\n**Faktormärkte** (nach den Produktionsfaktoren Boden, Arbeit, Kapital):\n- **Immobilienmarkt:** Handel mit Grundstücken und Gebäuden.\n- **Arbeitsmarkt:** Privatpersonen bieten Unternehmen ihre Arbeitsleistung an. Auf eine Stellenanzeige von Dialogfix melden sich 60 Bewerber.\n- **Kapitalmarkt:** Angebot und Nachfrage von Finanzierungsleistungen, z. B. ein Kredit.\n\n**Achtung Verwechslung:** Gütermärkte (Konsum- und Produktionsgüter) sind nicht Faktormärkte (Immobilien, Arbeit, Kapital). Käufermarkt (Angebotsüberhang, Nachfrager stark) ist nicht Verkäufermarkt (Nachfrageüberhang, Anbieter stark). Eine Angebotsänderung kommt von den Anbietern, eine Nachfrageänderung von den Nachfragern. Komplementär: gleiche Richtung. Substitut: entgegengesetzte Richtung.\n\n**Merkhilfe:** Käufermarkt: viel Ware, Käufer sitzt am längeren Hebel. Verkäufermarkt: knappe Ware, Verkäufer bestimmt.",
+    "c": "Ein **Markt** ist jeder Ort, an dem Angebot und Nachfrage zusammentreffen: Wochenmarkt, Supermarkt, Börse, Internet oder Telefon. Der Markt hat zwei wesentliche Aufgaben:\n- Anbieter und Nachfrager werden **zusammengebracht**. So wird der Güteraustausch möglich.\n- Die Güter werden **bewertet**. Durch die **Preisbildung** regeln sich Angebot und Nachfrage.\n\nAnbieter und Nachfrager haben **entgegengesetzte Interessen**. Der Anbieter will einen möglichst hohen Preis, der Nachfrager möglichst wenig zahlen.\n\n**Wie die Kräfte am Markt wirken:**\n\n- **Käufermarkt:** Das Angebot ist größer als die Nachfrage. Die Nachfrager haben eine starke Verhandlungsposition. Man nennt ihn auch **gesättigter Markt** (PC, Pkw).\n- **Verkäufermarkt:** Die Nachfrage ist größer als das Angebot. Die Anbieter haben eine starke Machtposition (Benzin, Luxussportwagen).\n- **Starrer Markt:** Die Ausgleichsfunktion ist durch Regulierungen eingeschränkt. Die Preise bilden sich nicht über Angebot und Nachfrage (Buchpreisbindung, Gebührenordnung für Rechtsanwälte).\n- Praxistipp: In Käufermärkten, wie bei den meisten Konsumgütern, spielt die Gestaltung des Marketings eine entscheidende Rolle.\n\n**Bestimmungsgrößen des Angebots:**\n\n- **Erzielbarer Marktpreis:** Ein höherer Preis bedeutet mehr Gewinnspanne. Das Angebot wird attraktiver.\n- **Kosten der Produktion:** Je günstiger man produziert, desto günstiger kann man anbieten.\n- **Wettbewerbssituation:** Die Angebote der Konkurrenz beeinflussen das eigene Angebot (Marktführer, Verdrängungswettbewerb).\n- **Unternehmensziel:** Strategie und Ziele wirken auf das Angebot. Wer Marktanteile gewinnen will, bietet sehr günstig an.\n- **Externe Faktoren:** politische Maßnahmen, Naturereignisse, Jahreszeiten.\n\n**Bestimmungsgrößen der Nachfrage:**\n\n- **Preis des Gutes:** Meist steigt die Nachfrage bei sinkendem Preis und fällt bei steigendem Preis.\n- **Preise von Komplementärgütern:** Die Nachfrage ändert sich in **dieselbe Richtung**. Werden Blu-Ray-Player billiger, steigt auch die Nachfrage nach Discs.\n- **Preise von Substitutionsgütern:** Die Nachfrage ändert sich in **entgegengesetzte Richtung**. Werden Blu-Ray-Player billiger, sinkt die Nachfrage nach DVD-Playern.\n- **Verfügbares Einkommen:** Die Kaufkraft begrenzt oder erhöht die Nachfrage.\n- **Persönliche Vorlieben:** Geschmack, Mode, Alter.\n- **Externe Faktoren:** politische Maßnahmen, Naturereignisse, Jahreszeiten.\n\n**Gütermärkte** (nach Konsum- und Produktionsgütern):\n- **Konsumgütermarkt:** Unternehmen bieten Konsumgüter an, Nachfrager sind private Haushalte. Beispiel: Dialogfix verkauft einen Laserdrucker an Herrn Kohl.\n- **Produktionsgütermarkt** (auch Investitions- oder Rohstoffmarkt): Güter, mit denen andere Güter hergestellt werden. Anbieter und Nachfrager sind in der Regel Unternehmen. Beispiel: Dialogfix kauft 100 Headsets von der Acustica OHG.\n\n**Faktormärkte** (nach den Produktionsfaktoren Boden, Arbeit, Kapital):\n- **Immobilienmarkt:** Handel mit Grundstücken und Gebäuden.\n- **Arbeitsmarkt:** Privatpersonen bieten Unternehmen ihre Arbeitsleistung an. Auf eine Stellenanzeige von Dialogfix melden sich 60 Bewerber.\n- **Kapitalmarkt:** Angebot und Nachfrage von Finanzierungsleistungen, z. B. ein Kredit.\n\n**Achtung Verwechslung:** Gütermärkte (Konsum- und Produktionsgüter) sind nicht Faktormärkte (Immobilien, Arbeit, Kapital). Käufermarkt (Angebotsüberhang, Nachfrager stark) ist nicht Verkäufermarkt (Nachfrageüberhang, Anbieter stark). Eine Angebotsänderung kommt von den Anbietern, eine Nachfrageänderung von den Nachfragern. Komplementär: gleiche Richtung. Substitut: entgegengesetzte Richtung.\n\n**Merkhilfe:** Käufermarkt: viel Ware, Käufer sitzt am längeren Hebel. Verkäufermarkt: knappe Ware, Verkäufer bestimmt.\n\n**Anbieter und Nachfrager je Marktart (Klassenblatt Marktarten):**\n- **Arbeitsmarkt:** Anbieter sind Arbeitssuchende, Nachfrager sind Unternehmen.\n- **Immobilienmarkt:** Anbieter sind Eigentümer von Grundstücken und Gebäuden, Nachfrager sind Wohnraumsuchende und Gewerbetreibende.\n- **Geld- und Kapitalmarkt:** Anbieter sind Kreditinstitute, Nachfrager sind Unternehmer, Konsumenten und der Staat.\n- **Konsumgütermarkt:** Anbieter sind Unternehmen, Nachfrager sind private Haushalte.\n- **Investitionsgütermarkt:** Anbieter sind Unternehmen, Nachfrager sind Unternehmer.\n\nWeitere Gliederungen sind möglich, z. B. nach der Zeit (Wochenmarkt, Jahrmarkt) und nach dem Raum (Deutschland, EU). Die Gründe für Käufer- und Verkäufermarkt stehen im nächsten Thema.",
     "k": [
      "Markt = Ort, an dem Angebot und Nachfrage zusammentreffen; vermitteln und bewerten (Preisbildung)",
      "Käufermarkt = Angebot > Nachfrage; Verkäufermarkt = Nachfrage > Angebot; starrer Markt = reguliert",
      "Angebot bestimmt durch: Marktpreis, Kosten, Wettbewerb, Unternehmensziel, externe Faktoren",
      "Nachfrage bestimmt durch: Preis, Komplement- und Substitutionspreise, Einkommen, Vorlieben, externe Faktoren",
-     "Gütermärkte (Konsum, Produktion) und Faktormärkte (Immobilien, Arbeit, Kapital)"
+     "Gütermärkte (Konsum, Produktion) und Faktormärkte (Immobilien, Arbeit, Kapital)",
+     "Klassenblatt: Je Marktart festlegen, wer anbietet und wer nachfragt"
     ],
     "r": "medium"
+   },
+   {
+    "t": "2.1 Käufermarkt und Verkäufermarkt: Gründe und Vertragsbedingungen",
+    "d": "Warum der Käufer oder der Verkäufer die stärkere Position hat und was zu den Vertragsbedingungen gehört.",
+    "c": "Käufermarkt und Verkäufermarkt sind zwei **extreme Marktsituationen**. Gemeint ist jeweils der Markt, dessen **Vertragsbedingungen** der Käufer oder der Verkäufer festlegt. Vertragsbedingungen sind **Preisnachlässe, Zahlungsbedingungen, Lieferbedingungen, Handelszeiten und Handelsorte**.\n\nQuelle: Käufermarkt/Verkäufermarkt-Blatt (Klassenblatt). Das Fachbuch (Kap. 2.1) nennt als Kern: Käufermarkt = Angebot größer als Nachfrage, Verkäufermarkt = Nachfrage größer als Angebot.\n\n**Käufermarkt:** Der Käufer hat die günstigere Verhandlungsposition. Gründe:\n- Das Angebot übersteigt die Nachfrage.\n- Der Bedarf ist nicht dringlich, weil er zeitlich verschiebbar ist.\n- Der Kunde hat höhere Fach- und Marktkenntnisse als der Verkäufer.\n- Der Verkäufer ist vom Käufer abhängig.\n- Über Einkaufskartelle oder einen regulierten Markt gibt es keine Konkurrenz unter den Käufern.\n- Verliert das Geld mit der Zeit weniger an Wert als die Ware (z. B. bei Deflation), lohnt es sich, später oder gar nicht zu kaufen. Geld ist dann begehrter als Ware.\n\n**Verkäufermarkt:** Der Verkäufer hat die günstigere Verhandlungsposition. Gründe:\n- Die Nachfrage übersteigt das Angebot (Nachfrageüberhang).\n- Der Bedarf ist dringlich, z. B. Unfallhilfe durch Rettungsdienste.\n- Der Verkäufer hat höhere Fachkenntnisse (z. B. eine Anwaltskanzlei).\n- Der Käufer ist vom Verkäufer abhängig (z. B. Seniorenbetreuung).\n- Der Markt ist reguliert oder Kartelle schalten die Konkurrenz aus (z. B. häufig bei Verkehrsdienstleistungen).\n- Die Bezahlung übernimmt eine dritte Partei, z. B. eine Versicherung.\n\n**Beispiel Dialogfix:** Ein Kunde hat noch drei Monate Vertragslaufzeit, kennt die Tarife und vergleicht in Ruhe: Käufermarkt. Ein Kunde, bei dem das Internet im Home-Office ausfällt und der heute noch einen Techniker braucht: Der Bedarf ist dringlich, der Verkäufer hat die stärkere Position.\n\n**Achtung Verwechslung:** Käufermarkt = Käufer stark, meist Angebotsüberhang. Verkäufermarkt = Verkäufer stark, meist Nachfrageüberhang. Die Zahl der Anbieter allein entscheidet nicht: Auch bei mehreren Anbietern kann der Bedarf so dringlich sein, dass der Verkäufer die Bedingungen bestimmt.\n\n**Merkhilfe:** Wer warten kann und sich auskennt, sitzt am längeren Hebel. Wer es eilig hat oder abhängig ist, hat weniger Verhandlungsmacht.",
+    "k": [
+     "Käufermarkt: Käufer in der günstigeren Verhandlungsposition (Angebot größer als Nachfrage)",
+     "Verkäufermarkt: Verkäufer in der günstigeren Position (Nachfrage größer als Angebot)",
+     "Gründe: Dringlichkeit, Fachkenntnis, Abhängigkeit, Konkurrenz, Dritter zahlt",
+     "Vertragsbedingungen: Preisnachlässe, Zahlung, Lieferung, Handelszeiten und -orte",
+     "Quelle: Klassenblatt, Kern (Angebots- bzw. Nachfrageüberhang) im Fachbuch"
+    ],
+    "r": "high"
    },
    {
     "t": "2.2 Marktformen",
@@ -20556,12 +20573,13 @@ window.LF = [
    {
     "t": "2.2 Vollkommener und unvollkommener Markt",
     "d": "Sechs Voraussetzungen des Modells und warum die Wirklichkeit meist unvollkommen ist.",
-    "c": "Im **vollkommenen Markt** (vollständige Konkurrenz) findet die Preisbildung **ausschließlich über Angebot und Nachfrage** statt. Es bildet sich ein **Gleichgewichtspreis**, der Angebot und Nachfrage ausgleicht. Dafür müssen sechs Voraussetzungen erfüllt sein:\n- **Vielzahl von Anbietern und Nachfragern** (Polypol). Kein Marktteilnehmer kann die Preise nachhaltig beeinflussen.\n- **Keine Beschränkungen des Marktzugangs.** Jeder Anbieter und Nachfrager kann auftreten.\n- **Gleichartige (homogene) Güter.** Keine Unterschiede in Aussehen, Funktion, Qualität.\n- **Keine Präferenzen** (Bevorzugungen) der Käufer für bestimmte Verkäufer. Sie achten nur auf den Preis.\n- **Vollständige Transparenz.** Alle kennen stets alle Preise, Produkte und Angebote.\n- **Sofortige Reaktion** der Marktteilnehmer auf Änderungen der Marktsituation.\n\n**Unvollkommener Markt:** In der Regel fehlen ein oder mehrere dieser Merkmale. Dann liegt ein unvollkommener Markt vor:\n- Es gibt Oligopole oder Monopole statt eines Polypols.\n- Barrieren behindern den Marktzugang, z. B. technische Voraussetzungen oder Lizenzen.\n- Die Güter sind **verschieden (heterogen)**.\n- Käufer haben **Präferenzen**: persönliche (sympathischer Verkäufer) oder räumliche (Anbieter vor Ort).\n- Kaum ein Markt ist vollständig transparent.\n- Anbieter und Nachfrager reagieren oft **mit Zeitverzögerung**: der Nachfrager aus Gewohnheit, der Anbieter, weil er erst die Produktion umstellen muss.\n\n**Praxistipp:** In der Realität ist meist ein **unvollkommener Markt** anzutreffen. Der vollkommene Markt ist nur ein **idealtypisches, vereinfachendes Modell**. Es ist nützlich, um den Zusammenhang der Preisbildung zu erklären.\n\n**Beispiel Dialogfix:** Ein Kunde ruft immer bei „seinem“ Callcenter an, obwohl ein anderes billiger wäre (persönliche Präferenz). Ein neuer Anbieter braucht erst eine Lizenz (Marktzugang beschränkt). Auch die Kunden kennen nicht alle Preise (keine Transparenz). Der Markt ist unvollkommen.\n\n**Achtung Verwechslung:** Vollkommen heißt nicht „sehr gut“, sondern: alle sechs Voraussetzungen sind erfüllt. Fehlt auch nur eine, ist der Markt unvollkommen. Homogen = gleichartig, heterogen = verschieden. Das Polypol ist nur eine von sechs Voraussetzungen, nicht alle.\n\n**Merkhilfe:** Vollkommen heißt: viele, frei, gleich, nur Preis, gläsern, flink. Fehlt eines, ist er unvollkommen.",
+    "c": "Im **vollkommenen Markt** (vollständige Konkurrenz) findet die Preisbildung **ausschließlich über Angebot und Nachfrage** statt. Es bildet sich ein **Gleichgewichtspreis**, der Angebot und Nachfrage ausgleicht. Dafür müssen sechs Voraussetzungen erfüllt sein:\n- **Vielzahl von Anbietern und Nachfragern** (Polypol). Kein Marktteilnehmer kann die Preise nachhaltig beeinflussen.\n- **Keine Beschränkungen des Marktzugangs.** Jeder Anbieter und Nachfrager kann auftreten.\n- **Gleichartige (homogene) Güter.** Keine Unterschiede in Aussehen, Funktion, Qualität.\n- **Keine Präferenzen** (Bevorzugungen) der Käufer für bestimmte Verkäufer. Sie achten nur auf den Preis.\n- **Vollständige Transparenz.** Alle kennen stets alle Preise, Produkte und Angebote.\n- **Sofortige Reaktion** der Marktteilnehmer auf Änderungen der Marktsituation.\n\n**Unvollkommener Markt:** In der Regel fehlen ein oder mehrere dieser Merkmale. Dann liegt ein unvollkommener Markt vor:\n- Es gibt Oligopole oder Monopole statt eines Polypols.\n- Barrieren behindern den Marktzugang, z. B. technische Voraussetzungen oder Lizenzen.\n- Die Güter sind **verschieden (heterogen)**.\n- Käufer haben **Präferenzen**: persönliche (sympathischer Verkäufer) oder räumliche (Anbieter vor Ort).\n- Kaum ein Markt ist vollständig transparent.\n- Anbieter und Nachfrager reagieren oft **mit Zeitverzögerung**: der Nachfrager aus Gewohnheit, der Anbieter, weil er erst die Produktion umstellen muss.\n\n**Praxistipp:** In der Realität ist meist ein **unvollkommener Markt** anzutreffen. Der vollkommene Markt ist nur ein **idealtypisches, vereinfachendes Modell**. Es ist nützlich, um den Zusammenhang der Preisbildung zu erklären.\n\n**Beispiel Dialogfix:** Ein Kunde ruft immer bei „seinem“ Callcenter an, obwohl ein anderes billiger wäre (persönliche Präferenz). Ein neuer Anbieter braucht erst eine Lizenz (Marktzugang beschränkt). Auch die Kunden kennen nicht alle Preise (keine Transparenz). Der Markt ist unvollkommen.\n\n**Achtung Verwechslung:** Vollkommen heißt nicht „sehr gut“, sondern: alle sechs Voraussetzungen sind erfüllt. Fehlt auch nur eine, ist der Markt unvollkommen. Homogen = gleichartig, heterogen = verschieden. Das Polypol ist nur eine von sechs Voraussetzungen, nicht alle.\n\n**Merkhilfe:** Vollkommen heißt: viele, frei, gleich, nur Preis, gläsern, flink. Fehlt eines, ist er unvollkommen.\n\n**Welcher Markt kommt dem vollkommenen am nächsten?** Die Wertpapierbörse nähert sich dem Modell an: viele Teilnehmer, gleichartige Papiere, öffentliche Kurse, schnelle Reaktion. Auch sie bleibt nur eine Annäherung. Hinweis: Das Fachbuch nennt die sechs Voraussetzungen und sagt, dass meist unvollkommene Märkte vorliegen. Die Börse als Beispiel ist allgemeines Fachwissen, nicht aus dem konkreten Fachbuch geprüft.",
     "k": [
      "Vollkommener Markt: Preisbildung nur über Angebot und Nachfrage, Gleichgewichtspreis",
      "Sechs Voraussetzungen: Polypol, freier Zugang, homogene Güter, keine Präferenzen, volle Transparenz, sofortige Reaktion",
      "Unvollkommen = mindestens eine Voraussetzung fehlt (Normalfall)",
-     "Vollkommener Markt = idealtypisches Modell zur Erklärung der Preisbildung"
+     "Vollkommener Markt = idealtypisches Modell zur Erklärung der Preisbildung",
+     "Die Börse kommt dem vollkommenen Markt nahe (allgemeines Fachwissen)"
     ],
     "r": "high"
    },
@@ -20579,6 +20597,19 @@ window.LF = [
     "r": "high"
    },
    {
+    "t": "2.3 Angebot und Nachfrage im Koordinatensystem darstellen",
+    "d": "Wie Du Nachfrage- und Angebotskurve zeichnest, den Gleichgewichtspunkt abliest und Überhänge im Diagramm erkennst.",
+    "c": "Im Diagramm siehst Du Angebot und Nachfrage auf einen Blick. Üblich ist: Auf der **waagerechten Achse** steht die **Menge** (Stück), auf der **senkrechten Achse** der **Preis** (€). Das ist die gängige Darstellung (allgemeines Fachwissen). Das Fachbuch (Kap. 2.3) arbeitet in den Aufgaben mit Diagrammen, in denen Nachfrage- und Angebotskurve eingezeichnet sind.\n\n**So zeichnest Du die Kurven (Headset-Tabelle aus dem vorigen Thema):**\n- **Achsen:** Menge in Stück waagerecht, Preis in € senkrecht. Beide mit Einheit und gleichmäßiger Skala beschriften.\n- **Nachfragekurve:** Für jeden Preis die nachgefragte Menge als Punkt eintragen: 20 € | 500, 25 € | 400, 30 € | 300, 35 € | 200, 40 € | 100. Punkte verbinden. Die Kurve **fällt** von links oben nach rechts unten (Gesetz der Nachfrage).\n- **Angebotskurve:** Für jeden Preis die angebotene Menge eintragen: 20 € | 100, 25 € | 200, 30 € | 300, 35 € | 400, 40 € | 500. Die Kurve **steigt** von links unten nach rechts oben (Gesetz des Angebots).\n- **Beschriften:** Beide Kurven benennen.\n\n**So liest Du das Gleichgewicht ab:**\n- Der **Schnittpunkt** der beiden Kurven ist das Gleichgewicht, hier bei 30 € und 300 Stück.\n- Vom Schnittpunkt ziehst Du gestrichelte Linien zu den Achsen. An der **Preisachse** liest Du den **Gleichgewichtspreis** ab (30 €), an der **Mengenachse** die **Gleichgewichtsmenge** (300 Stück).\n- Gegenprobe: Beim Gleichgewichtspreis zeigen beide Kurven dieselbe Menge.\n\n**So erkennst Du Überhänge im Diagramm:**\n- **Oberhalb** des Schnittpunkts (Preis über dem Gleichgewichtspreis): Die Angebotskurve liegt weiter rechts als die Nachfragekurve. Es wird mehr angeboten als nachgefragt: **Angebotsüberhang**, Käufermarkt. Bei 35 € sind es 400 Stück Angebot und 200 Stück Nachfrage, also 200 Stück Überhang.\n- **Unterhalb** des Schnittpunkts (Preis unter dem Gleichgewichtspreis): Die Nachfragekurve liegt weiter rechts. Es wird mehr nachgefragt als angeboten: **Nachfrageüberhang**, Verkäufermarkt. Bei 25 € sind es 400 Stück Nachfrage und 200 Stück Angebot, also 200 Stück Überhang.\n- Der **waagerechte Abstand** der beiden Kurven bei einem Preis ist die Größe des Überhangs.\n\n**Achtung Verwechslung:** Preis (senkrecht) und Menge (waagerecht) nicht vertauschen. Den Gleichgewichtspreis liest Du an der Preisachse ab, die Gleichgewichtsmenge an der Mengenachse. Oben ist der Preis hoch: Angebotsüberhang. Unten ist der Preis niedrig: Nachfrageüberhang.\n\n**Merkhilfe:** Nachfrage fällt, Angebot steigt, der Treffpunkt ist das Gleichgewicht. Oben viel Ware (Angebotsüberhang), unten viel Wunsch (Nachfrageüberhang).",
+    "k": [
+     "Menge waagerecht, Preis senkrecht (übliche Darstellung)",
+     "Nachfragekurve fällt, Angebotskurve steigt",
+     "Schnittpunkt = Gleichgewichtspreis (Preisachse) und Gleichgewichtsmenge (Mengenachse)",
+     "Oberhalb des Schnittpunkts: Angebotsüberhang. Unterhalb: Nachfrageüberhang",
+     "Waagerechter Abstand der Kurven = Größe des Überhangs"
+    ],
+    "r": "high"
+   },
+   {
     "t": "2.3 Veränderungen von Angebot und Nachfrage",
     "d": "Vier Fälle: Wohin sich Kurve, Gleichgewichtspreis und Gleichgewichtsmenge verschieben.",
     "c": "Der Gleichgewichtspreis hat normalerweise nur kurz Bestand. Die Bestimmungsgrößen von Angebot und Nachfrage schwanken ständig. Dann **verschiebt sich die Angebots- oder die Nachfragekurve**. Es gibt vier Fälle. Dabei bleibt jeweils die andere Seite unverändert.\n\n**1. Angebotserhöhung:** Die Angebotskurve verschiebt sich **nach rechts**. Die Gleichgewichtsmenge **steigt**, der Gleichgewichtspreis **sinkt**.\n- Beispiel: Bessere Produktionsabläufe bei den Herstellern. Es kommt mehr Ware auf den Markt.\n\n**2. Angebotsrückgang:** Die Angebotskurve verschiebt sich **nach links**. Die Gleichgewichtsmenge **sinkt**, der Gleichgewichtspreis **steigt**.\n- Beispiel: Ein großer Hersteller gibt wegen des Konkurrenzdrucks die Produktion auf.\n\n**3. Nachfrageerhöhung:** Die Nachfragekurve verschiebt sich **nach rechts**. Gleichgewichtsmenge **und** Gleichgewichtspreis **steigen**.\n- Beispiel: Immer mehr private Nutzer steigen vom stationären PC auf den Laptop (Substitutionsgut) um.\n\n**4. Nachfragerückgang:** Die Nachfragekurve verschiebt sich **nach links**. Gleichgewichtsmenge **und** Gleichgewichtspreis **sinken**.\n- Beispiel: Anbieter stationärer PCs (Substitutionsgut) machen günstige Angebote. Die Nachfrage nach Laptops sinkt.\n\n**So ordnest Du Ursachen zu:**\n\n- Die Kosten sinken (z. B. Bauteil wird billiger, neues Fertigungsverfahren): Das **Angebot** steigt.\n- Die Kosten steigen oder ein Anbieter steigt aus: Das **Angebot** sinkt.\n- Das verfügbare Einkommen steigt, ein Produkt kommt in Mode oder ein Komplementärgut wird billiger: Die **Nachfrage** steigt.\n- Mitbewerber (Substitut) senken ihre Preise: Die **Nachfrage** nach dem eigenen Gut sinkt.\n\n**Fall Dialogfix:** Die Headsets werden in der Home-Office-Zeit stark nachgefragt. Das ist eine Nachfrageerhöhung. Menge und Preis steigen. Ein Hersteller kann wegen Lieferproblemen weniger liefern. Das ist ein Angebotsrückgang. Die Menge sinkt, der Preis steigt.\n\n**Achtung Verwechslung:** Bei einer **Nachfrageänderung** bewegen sich Preis und Menge in dieselbe Richtung. Bei einer **Angebotsänderung** bewegen sie sich in entgegengesetzte Richtung. Eine Verschiebung der Kurve (neue Bestimmungsgröße) ist nicht dasselbe wie ein Preis, der sich entlang der Kurve verändert.\n\n**Merkhilfe:** Nachfrage und Preis laufen im Gleichschritt. Beim Angebot ist es umgekehrt: mehr Angebot, Preis runter.",
@@ -20588,6 +20619,19 @@ window.LF = [
      "Nachfrage steigt = Kurve rechts, Menge und Preis steigen",
      "Nachfrage sinkt = Kurve links, Menge und Preis sinken",
      "Ursache zuordnen: Kosten, Anbieterzahl = Angebot; Einkommen, Mode, Substitute, Komplemente = Nachfrage"
+    ],
+    "r": "high"
+   },
+   {
+    "t": "2.3 Folgen beurteilen: Das Beurteilungsschema",
+    "d": "Wie Du die Folgen eines Ereignisses für Angebot, Nachfrage, Preis und Menge Schritt für Schritt beurteilst.",
+    "c": "In Prüfungsaufgaben sollst Du oft **beurteilen**, was ein Ereignis für den Markt bedeutet. Dafür hilft ein festes Vorgehen. Es beruht auf den vier Fällen aus dem Fachbuch (Kap. 2.3). Das Schema selbst ist eine Lernhilfe und steht so nicht im Fachbuch.\n\n**Das Beurteilungsschema:**\n- **Schritt 1, Ereignis lesen:** Betrifft es die Anbieter oder die Nachfrager?\n- **Schritt 2, Bestimmungsgröße benennen:** Was ändert sich? Kosten, Einkommen, Mode, Preis eines Substituts, Steuer, Zuschuss, Wetter ...\n- **Schritt 3, Kurve festlegen:** Angebot oder Nachfrage, nach rechts (mehr) oder nach links (weniger)?\n- **Schritt 4, Ergebnis ablesen:** Wie ändern sich Gleichgewichtspreis und Gleichgewichtsmenge?\n- **Schritt 5, Urteil formulieren:** Wer profitiert, wer verliert? Was bedeutet das für das Unternehmen?\n\n**Die vier Ergebnisse auf einen Blick:**\n- Angebot steigt (rechts): Menge steigt, Preis sinkt.\n- Angebot sinkt (links): Menge sinkt, Preis steigt.\n- Nachfrage steigt (rechts): Menge und Preis steigen.\n- Nachfrage sinkt (links): Menge und Preis sinken.\n\n**Beispiel Dialogfix:** Ein Hersteller meldet, dass er wegen Lieferproblemen weniger Headsets liefern kann. Ereignis: betrifft die Anbieter. Bestimmungsgröße: Lieferfähigkeit. Kurve: Das Angebot sinkt, die Angebotskurve verschiebt sich nach links. Ergebnis: Menge sinkt, Preis steigt. Urteil: Dialogfix muss mit höheren Einkaufspreisen rechnen und sollte früh bestellen oder Alternativen prüfen.\n\n**Bewegung auf der Kurve oder Verschiebung?** (allgemeines Fachwissen, nicht aus dem konkreten Fachbuch geprüft)\n- Ändert sich der **Preis des Gutes selbst**, bewegst Du Dich **auf** der Kurve: Bei sinkendem Preis wird mehr nachgefragt. Die Kurve bleibt.\n- Ändert sich eine **andere Bestimmungsgröße** (Einkommen, Mode, Preis eines Substituts, Kosten ...), **verschiebt sich die ganze Kurve**.\n\n**Wenn sich Angebot und Nachfrage gleichzeitig ändern** (allgemeines Fachwissen, aus den vier Fällen abgeleitet): Steigen beide, steigt die Menge sicher. Beim Preis wirken die Effekte gegeneinander, das Ergebnis hängt davon ab, welche Verschiebung stärker ist. Sinken beide, sinkt die Menge sicher.\n\n**Achtung Verwechslung:** Nachfrageänderung: Preis und Menge laufen gleich. Angebotsänderung: Preis und Menge laufen entgegengesetzt. Die Kurve verschiebt sich nur, wenn sich eine andere Größe ändert, nicht wenn sich der eigene Preis ändert.\n\n**Merkhilfe:** Erst fragen: Wer ist betroffen? Dann: Welche Kurve, wohin? Dann: Preis und Menge ablesen. Zuletzt: urteilen.",
+    "k": [
+     "Schema: Ereignis, Bestimmungsgröße, Kurve und Richtung, Preis und Menge, Urteil",
+     "Nachfrageänderung: Preis und Menge laufen gleich. Angebotsänderung: entgegengesetzt",
+     "Eigener Preis bewegt auf der Kurve, andere Größen verschieben die Kurve",
+     "Beide Kurven steigen: Menge sicher größer, Preis offen (allgemeines Fachwissen)",
+     "Urteil immer begründen: Wer profitiert, wer verliert, was folgt für das Unternehmen"
     ],
     "r": "high"
    },
@@ -20605,15 +20649,29 @@ window.LF = [
     "r": "high"
    },
    {
+    "t": "2.3 Staatliche Maßnahmen im Überblick: Ziel, Folge, marktkonform?",
+    "d": "Die Maßnahmen von Folie 11 mit Ziel, Folge und der Einordnung marktkonform oder nicht marktkonform.",
+    "c": "Die Checkliste verlangt, **marktkonforme** und **nicht marktkonforme** Maßnahmen zu unterscheiden und ihre **Ziele und Folgen** zu beurteilen. Die sieben Maßnahmen stammen von Folie 11 (Klassenfolie). Ziele und Folgen von Subvention, Mindest- und Höchstpreis stehen im Fachbuch (Kap. 2.3) und auf Folie 12. Wo die Zuordnung abgeleitet ist, steht es dabei.\n\n**Die Prüffrage (Folie 13):** Findet sich auch mit der Maßnahme ein Gleichgewichtspreis über Angebot und Nachfrage? Dann ist sie **marktkonform**. Gibt der Staat den Preis direkt vor, ist sie **nicht marktkonform**.\n\n**Marktkonform:**\n- **Subventionen für Unternehmen.** Ziel: Unternehmen fördern, Arbeitsplätze sichern, heimische Unternehmen im Wettbewerb stärken. Folge: Die Produktion wird günstiger, die Angebotskurve verschiebt sich nach rechts, Menge steigt, Preis sinkt. Mögliche Nebenfolgen: **Mitnahmeeffekte** (das Unternehmen hätte auch ohne Förderung so gehandelt) und **Wettbewerbsverzerrungen** (Vor- oder Nachteile gegenüber der Konkurrenz).\n- **Steuersenkungen** (abgeleitet). Ziel: Haushalte entlasten und die Nachfrage stärken oder Unternehmen entlasten. Folge: Die Kaufkraft steigt oder das Angebot wird billiger, der Preis wird aber nicht festgelegt. Risiko: Haushalte sparen das Geld, die Nachfrage steigt weniger als erhofft (Fachbuch, Kritik an der nachfrageorientierten Konjunkturpolitik).\n- **Wohngeld für Haushalte** (abgeleitet). Wohngeld ist eine **Transferzahlung** an Privatpersonen (Fachbuch, Kapitel zur Umverteilung). Ziel: Haushalte mit niedrigem Einkommen bei den Wohnkosten unterstützen. Folge: Die Kaufkraft steigt, der Preis wird nicht vorgegeben.\n- **Verbrauchsteuer** (Fachbuch, nicht auf Folie 11). Ziel: zusätzliche Einnahmen für den Staat. Folge: Das Angebot verteuert sich, die Angebotskurve verschiebt sich nach links, Menge sinkt, Preis steigt.\n\n**Nicht marktkonform (politische Preise):**\n- **Gesetzlicher Höchstpreis, z. B. für Mieten.** Ziel: Nachfrager vor zu hohen Preisen schützen. Folge: Der Preis liegt unter dem Marktpreis. Es wird mehr nachgefragt als angeboten (**Nachfrageüberhang**). Oft entsteht ein **Schwarzmarkt**.\n- **Gesetzlicher Mindestpreis, z. B. für Agrarprodukte.** Ziel: Anbieter vor zu niedrigen Preisen schützen. Folge: Der Preis liegt über dem Marktpreis. Es wird mehr angeboten als nachgefragt (**Angebotsüberhang**). Der Staat braucht Produktionsobergrenzen oder muss aufkaufen. Auch der Mindestlohn ist ein Mindestpreis.\n- **Staatlich festgelegte Preise** ist der Oberbegriff für Höchst- und Mindestpreise (politische Preise). Der Marktmechanismus wird ganz oder teilweise ausgeschaltet. Wichtige Funktionen des Marktpreises können nicht wirken.\n\n**Förderung erneuerbarer Energien** (abgeleitet, auf Folie 11 ohne Angabe der Form): Ein **Zuschuss** an Anlagenbetreiber ist eine Subvention (marktkonform). Ein **vorgeschriebener Abnahmepreis** über dem Marktpreis wirkt wie ein Mindestpreis (nicht marktkonform). Welche Form die Lehrkraft meint, ist offen.\n\n**Achtung Verwechslung:** Dass der Staat eingreift, macht eine Maßnahme nicht automatisch nicht marktkonform. Entscheidend ist, ob er den Preis vorgibt. Subvention (Geld an Unternehmen) ist nicht Transferzahlung (Geld an Privatpersonen). Mindestpreis (über dem Marktpreis, Angebotsüberhang) ist nicht Höchstpreis (unter dem Marktpreis, Nachfrageüberhang).\n\n**Merkhilfe:** Gibt der Staat den Preis vor? Ja: nicht marktkonform. Nein, er verschiebt nur eine Kurve oder stärkt die Kaufkraft: marktkonform.\n\nHinweis: Eine Musterlösung der Lehrkraft zu Folie 12 liegt nicht vor. Ziele und Folgen bei Steuersenkung, Wohngeld und erneuerbaren Energien sind abgeleitet.",
+    "k": [
+     "Prüffrage: Gibt der Staat den Preis vor? Ja = nicht marktkonform",
+     "Subvention: Unternehmen fördern, Produktion günstiger, Mitnahmeeffekte und Wettbewerbsverzerrungen möglich",
+     "Höchstpreis: Nachfrager schützen, Nachfrageüberhang, Schwarzmarkt",
+     "Mindestpreis: Anbieter schützen, Angebotsüberhang, Staat kauft auf oder begrenzt die Produktion",
+     "Steuersenkung, Wohngeld, erneuerbare Energien: Einordnung abgeleitet, Musterlösung offen"
+    ],
+    "r": "high"
+   },
+   {
     "t": "2.3 Funktionen des Marktpreises",
     "d": "Fünf Aufgaben der freien Preisbildung: Ausgleich, Signal, Lenkung, Erziehung, Ausschaltung.",
-    "c": "Eine freie Preisbildung über den Markt hat volkswirtschaftlich wertvolle Funktionen. Es sind fünf:\n- **Ausgleichsfunktion:** Über den Marktpreis gleichen sich Angebot und Nachfrage aus. Beispiel: Ein steigender Benzinpreis lässt die Nachfrage zurückgehen.\n- **Signalfunktion:** Der Marktpreis zeigt die **Knappheit** eines Gutes an. Preisänderungen signalisieren Änderungen der Knappheit. Beispiel: Ein steigender Benzinpreis zeigt Knappheit an.\n- **Lenkungsfunktion:** Anbieter lenken Produktion und Verkauf dorthin, wo die größte Nachfrage und der höchste Preis zu erwarten sind. So wird nur angeboten, was auch nachgefragt wird. Beispiel: Ein steigender Benzinpreis löst Anstrengungen zur Gewinnung neuer Förderquellen aus.\n- **Erziehungsfunktion:** Ein hoher Preis motiviert die Nachfrager zu einem **sparsamen Umgang** mit dem knappen Gut. Beispiel: Ein steigender Benzinpreis führt zu einer ökonomischen Fahrweise.\n- **Ausschaltungsfunktion:** Marktteilnehmer, die bei hohen Preisen nicht nachfragen oder bei niedrigen Preisen nicht anbieten wollen, **scheiden aus dem Markt aus**. Beispiel: Wegen des steigenden Benzinpreises fahren manche mit dem öffentlichen Nahverkehr statt mit dem Pkw.\n\n**Fall Dialogfix:** Der Preis für Headsets steigt stark.\n- Der Preis zeigt, dass Headsets knapp sind (Signalfunktion).\n- Hersteller bauen mehr Headsets, weil sich das jetzt lohnt (Lenkungsfunktion).\n- Dialogfix repariert alte Headsets, statt neue zu kaufen (Erziehungsfunktion).\n- Ein kleines Callcenter ohne Budget kauft gar nicht mehr (Ausschaltungsfunktion).\n- Die Nachfrage sinkt, das Angebot steigt, der Markt nähert sich wieder dem Gleichgewicht (Ausgleichsfunktion).\n\n**Achtung Verwechslung:** Die fünf Funktionen sind verschiedene Aufgaben des Preises und nicht beliebig austauschbar. Signal heißt: Der Preis informiert über Knappheit. Lenkung heißt: Anbieter reagieren und lenken ihr Angebot. Erziehung heißt: Nachfrager sparen. Ausschaltung heißt: Teilnehmer scheiden aus. Bei Mindest- und Höchstpreisen (nicht marktkonform) können wichtige Funktionen des Marktpreises nicht wirken.\n\n**Merkhilfe:** Der Preis gleicht aus, zeigt an, lenkt, erzieht und siebt aus.",
+    "c": "Eine freie Preisbildung über den Markt hat volkswirtschaftlich wertvolle Funktionen. Es sind fünf:\n- **Ausgleichsfunktion:** Über den Marktpreis gleichen sich Angebot und Nachfrage aus. Beispiel: Ein steigender Benzinpreis lässt die Nachfrage zurückgehen.\n- **Signalfunktion:** Der Marktpreis zeigt die **Knappheit** eines Gutes an. Preisänderungen signalisieren Änderungen der Knappheit. Beispiel: Ein steigender Benzinpreis zeigt Knappheit an.\n- **Lenkungsfunktion:** Anbieter lenken Produktion und Verkauf dorthin, wo die größte Nachfrage und der höchste Preis zu erwarten sind. So wird nur angeboten, was auch nachgefragt wird. Beispiel: Ein steigender Benzinpreis löst Anstrengungen zur Gewinnung neuer Förderquellen aus.\n- **Erziehungsfunktion:** Ein hoher Preis motiviert die Nachfrager zu einem **sparsamen Umgang** mit dem knappen Gut. Beispiel: Ein steigender Benzinpreis führt zu einer ökonomischen Fahrweise.\n- **Ausschaltungsfunktion:** Marktteilnehmer, die bei hohen Preisen nicht nachfragen oder bei niedrigen Preisen nicht anbieten wollen, **scheiden aus dem Markt aus**. Beispiel: Wegen des steigenden Benzinpreises fahren manche mit dem öffentlichen Nahverkehr statt mit dem Pkw.\n\n**Fall Dialogfix:** Der Preis für Headsets steigt stark.\n- Der Preis zeigt, dass Headsets knapp sind (Signalfunktion).\n- Hersteller bauen mehr Headsets, weil sich das jetzt lohnt (Lenkungsfunktion).\n- Dialogfix repariert alte Headsets, statt neue zu kaufen (Erziehungsfunktion).\n- Ein kleines Callcenter ohne Budget kauft gar nicht mehr (Ausschaltungsfunktion).\n- Die Nachfrage sinkt, das Angebot steigt, der Markt nähert sich wieder dem Gleichgewicht (Ausgleichsfunktion).\n\n**Achtung Verwechslung:** Die fünf Funktionen sind verschiedene Aufgaben des Preises und nicht beliebig austauschbar. Signal heißt: Der Preis informiert über Knappheit. Lenkung heißt: Anbieter reagieren und lenken ihr Angebot. Erziehung heißt: Nachfrager sparen. Ausschaltung heißt: Teilnehmer scheiden aus. Bei Mindest- und Höchstpreisen (nicht marktkonform) können wichtige Funktionen des Marktpreises nicht wirken.\n\n**Merkhilfe:** Der Preis gleicht aus, zeigt an, lenkt, erzieht und siebt aus.\n\n**Erziehungsfunktion in der Fassung des Arbeitsblatts (Klassenblatt):** Der Gleichgewichtspreis ist für den einzelnen Anbieter und Nachfrager nicht beeinflussbar. Der **Anbieter** muss kostengünstig produzieren, wenn er rentabel arbeiten will. Der **Nachfrager** muss sparsam einkaufen, wenn er seinen Nutzen maximieren will. Das Fachbuch nennt nur die Nachfrager. In der Prüfung am besten beide Seiten nennen.",
     "k": [
      "Fünf Funktionen: Ausgleich, Signal, Lenkung, Erziehung, Ausschaltung",
      "Signal = Preis zeigt Knappheit; Lenkung = Anbieter richten Angebot nach Preis und Nachfrage",
      "Erziehung = Nachfrager gehen sparsam mit knappem Gut um",
      "Ausschaltung = Teilnehmer scheiden bei zu hohen oder zu niedrigen Preisen aus",
-     "Nicht marktkonforme Eingriffe schalten Funktionen des Marktpreises aus"
+     "Nicht marktkonforme Eingriffe schalten Funktionen des Marktpreises aus",
+     "Klassenblatt: Erziehung wirkt auf Anbieter (kostengünstig produzieren) und Nachfrager (sparsam einkaufen)"
     ],
     "r": "high"
    },
@@ -20828,43 +20886,23 @@ window.LF = [
     "k": "Bedürfnisse"
    },
    {
-    "f": "Existenz-, Kultur- oder Luxusbedürfnis?",
-    "b": "Frage dich: Wie dringend ist es? Existenzbedürfnis: lebensnotwendig, z. B. Essen. Kulturbedürfnis: geht darüber hinaus, z. B. Bildung. Luxusbedürfnis: überhöht und entbehrlich, nur wenige können es erfüllen, z. B. Sportwagen.",
+    "f": "Bedürfnisse einteilen – nach welchen 4 Kriterien?",
+    "b": "Dringlichkeit: Existenz (Essen), Kultur (Bildung), Luxus (Sportwagen). Gegenstand: materiell (Auto) oder immateriell (Anerkennung). Art: individuell (Kleidung) oder kollektiv (Umweltschutz). Bewusstheit: offen (Durst) oder latent (Altersvorsorge, muss geweckt werden).",
     "k": "Bedürfnisse"
    },
    {
-    "f": "Offenes oder latentes Bedürfnis?",
-    "b": "Offen: Du spürst es gerade bewusst, z. B. Durst. Latent: Es ist versteckt und muss erst geweckt werden, z. B. Altersvorsorge. Am Telefon erkennst und weckst du die Bedürfnisse deiner Kunden.",
-    "k": "Bedürfnisse"
-   },
-   {
-    "f": "Individual- oder Kollektivbedürfnis?",
-    "b": "Individualbedürfnis: Eine Person kann es selbst erfüllen, z. B. Kleidung. Kollektivbedürfnis: Es lässt sich nur in einer Gemeinschaft erfüllen, z. B. Umweltschutz oder äußere Sicherheit.",
-    "k": "Bedürfnisse"
-   },
-   {
-    "f": "Freies oder wirtschaftliches Gut?",
-    "b": "Freie Güter gibt es unbegrenzt, sie haben keinen Preis, z. B. Wind und Sonne. Wirtschaftliche Güter sind knapp, kosten etwas und haben einen Marktpreis, z. B. Rohöl oder Getreide. Die Knappheit entscheidet.",
+    "f": "Güter einteilen – nach welchen 5 Kriterien?",
+    "b": "Verfügbarkeit: frei (Sonne) oder wirtschaftlich (Rohöl). Beschaffenheit: materiell (Fahrrad) oder immateriell (Beratung). Verwendung: Konsumgut oder Produktionsgut (Headset im Callcenter). Nutzungsdauer: Gebrauchsgut (Computer) oder Verbrauchsgut (Strom). Beziehung: siehe nächste Karte.",
     "k": "Güter"
    },
    {
-    "f": "Konsumgut oder Produktionsgut?",
-    "b": "Konsumgut: Der Endverbraucher stillt damit direkt ein Bedürfnis, z. B. Lebensmittel. Produktionsgut: Es dient dazu, andere Güter herzustellen, z. B. eine Maschine. Die Headsets im Callcenter sind Produktionsgüter.",
-    "k": "Güter"
-   },
-   {
-    "f": "Gebrauchsgut oder Verbrauchsgut?",
-    "b": "Gebrauchsgut: Du nutzt es über längere Zeit mehrfach, z. B. Computer. Verbrauchsgut: Du kannst es nur einmal nutzen, z. B. Getränke oder Energie. Das Headset am Platz ist ein Gebrauchsgut, der Strom dafür ein Verbrauchsgut.",
-    "k": "Güter"
-   },
-   {
-    "f": "Komplementärgut oder Substitutionsgut?",
-    "b": "Komplementärgüter ergänzen sich und werden nur zusammen genutzt, z. B. Spielekonsole und Spiel. Substitutionsgüter kannst du austauschen, z. B. Film auf Blu-Ray oder im Stream. Merkhilfe: Komplement = Ergänzung, Substitut = Ersatz.",
+    "f": "Komplement, Substitut oder Systemgut – wie reagiert deine Nachfrage?",
+    "b": "Komplement ergänzt (Konsole + Spiel): Nachfrage läuft in dieselbe Richtung. Substitut ersetzt (Blu-Ray ↔ Stream): entgegengesetzt. Systemgut (nur Klassenfolie): zieht weitere Käufe nach sich, z. B. Lego. Billigere Blu-Ray-Player: Discs mehr, DVD-Player weniger gefragt.",
     "k": "Güter"
    },
    {
     "f": "Maximal- oder Minimalprinzip – woran erkennst du es?",
-    "b": "Maximalprinzip: Das Geld ist vorgegeben, du holst das Beste heraus (200 € → beste Konsole). Minimalprinzip: Das Ziel ist vorgegeben, du zahlst möglichst wenig (diese Konsole → günstigster Preis). Merkhilfe: Max = Mittel fest.",
+    "b": "Maximalprinzip: Die Mittel sind vorgegeben (Geld, auch Zeit), du holst das Beste heraus (200 € → beste Konsole). Minimalprinzip: Das Ziel ist vorgegeben, du setzt möglichst wenig ein (diese Konsole → günstigster Preis). Merkhilfe: Max = Mittel fest.",
     "k": "Wirtschaftsprinzipien"
    },
    {
@@ -20883,8 +20921,18 @@ window.LF = [
     "k": "Märkte"
    },
    {
+    "f": "Warum sitzt der Käufer oder der Verkäufer am längeren Hebel?",
+    "b": "Käufermarkt: Angebot > Nachfrage, Bedarf nicht dringlich, Käufer kennt sich besser aus. Verkäufermarkt: Nachfrage > Angebot, Bedarf dringlich (Unfallhilfe), Käufer abhängig oder Dritter zahlt. Vertragsbedingungen: Preisnachlass, Zahlung, Lieferung, Zeit, Ort (Klassenblatt).",
+    "k": "Märkte"
+   },
+   {
     "f": "Monopol, Oligopol oder Polypol?",
     "b": "Monopol: nur ein Anbieter, große Marktmacht, z. B. Bahn für Pendler. Oligopol: wenige Anbieter, relative Marktmacht. Polypol: viele Anbieter und Nachfrager, flexible Preise. Merkhilfe: monos = einer, oligos = wenige, polys = viele.",
+    "k": "Marktformen"
+   },
+   {
+    "f": "Wie bestimmst du die Marktform im Fall?",
+    "b": "Erst die Anbieter zählen (einer, wenige, viele), dann die Nachfrager. Das Wort vorn zeigt die Marktmacht: Angebots- oder Nachfrage-. Viele Anbieter, ein Nachfrager: Nachfragemonopol. Wenige Anbieter, viele Nachfrager: Angebotsoligopol. Gleiche Zahl auf beiden Seiten: zweiseitig.",
     "k": "Marktformen"
    },
    {
@@ -20898,6 +20946,11 @@ window.LF = [
     "k": "Preisbildung"
    },
    {
+    "f": "Folgen beurteilen: Kurve verschiebt sich oder du bewegst dich auf ihr?",
+    "b": "Ändert sich der Preis des Gutes selbst, wanderst du auf der Kurve. Ändert sich eine andere Größe (Einkommen, Mode, Substitutpreis, Kosten), verschiebt sich die ganze Kurve. Schema: Ereignis → Angebot oder Nachfrage → Richtung → neuer Preis und neue Menge → Urteil (allg. Fachwissen).",
+    "k": "Preisbildung"
+   },
+   {
     "f": "Höchstpreis oder Mindestpreis?",
     "b": "Höchstpreis (unter dem Marktpreis): Nachfrageüberhang, oft entsteht ein Schwarzmarkt. Mindestpreis (über dem Marktpreis): Angebotsüberhang, z. B. der Mindestlohn als Preis für Arbeit. Beide sind politische Preise.",
     "k": "Preisbildung"
@@ -20908,13 +20961,18 @@ window.LF = [
     "k": "Preisbildung"
    },
    {
+    "f": "Staatliche Maßnahme: Ziel, Folge, marktkonform?",
+    "b": "Subvention: Unternehmen fördern, Produktion günstiger, Mitnahmeeffekte möglich (marktkonform). Höchstpreis: Nachfrager schützen, Nachfrageüberhang, Schwarzmarkt (nicht marktkonform). Mindestpreis: Anbieter schützen, Angebotsüberhang (nicht marktkonform).",
+    "k": "Preisbildung"
+   },
+   {
     "f": "Signalfunktion oder Lenkungsfunktion des Marktpreises?",
     "b": "Signalfunktion: Der Preis zeigt, wie knapp ein Gut ist. Lenkungsfunktion: Anbieter gehen dorthin, wo Nachfrage und Preis am höchsten sind. Benzin: Preis steigt (Signal), neue Förderquellen werden gesucht (Lenkung).",
     "k": "Preisfunktionen"
    },
    {
     "f": "Ausgleichs-, Erziehungs- oder Ausschaltungsfunktion?",
-    "b": "Ausgleich: Angebot und Nachfrage werden abgeglichen. Erziehung: Ein hoher Preis bringt dich zum Sparen, z. B. sparsames Fahren. Ausschaltung: Wer zu diesem Preis nicht kaufen oder verkaufen will, scheidet aus dem Markt aus.",
+    "b": "Ausgleich: Angebot und Nachfrage werden abgeglichen. Erziehung: Ein hoher Preis bringt Nachfrager zum Sparen (laut Arbeitsblatt müssen auch Anbieter kostengünstig produzieren). Ausschaltung: Wer zu diesem Preis nicht kaufen oder verkaufen will, scheidet aus.",
     "k": "Preisfunktionen"
    },
    {
@@ -20923,9 +20981,9 @@ window.LF = [
     "k": "Preisbildung"
    },
    {
-    "f": "Komplementär- oder Substitutionsgut – wie reagiert deine Nachfrage?",
-    "b": "Komplementärgut: Die Nachfrage bewegt sich in dieselbe Richtung. Substitutionsgut: entgegengesetzt. Billige Blu-Ray-Player → mehr Nachfrage nach Discs (Komplement), weniger nach DVD-Playern (Substitut).",
-    "k": "Märkte"
+    "f": "Wie liest du Angebot und Nachfrage im Koordinatensystem?",
+    "b": "Waagerecht die Menge, senkrecht der Preis. Nachfragekurve fällt, Angebotskurve steigt. Schnittpunkt = Gleichgewicht: Preis und Menge an den Achsen ablesen. Oberhalb des Schnittpunkts: Angebotsüberhang. Unterhalb: Nachfrageüberhang.",
+    "k": "Preisbildung"
    },
    {
     "f": "Was ist ein starrer Markt?",
@@ -22046,9 +22104,13 @@ window.LF = [
      [
       "Ein sehr milder Winter erzwingt Preissenkungen bei Winterjacken.",
       "Externe Faktoren"
+     ],
+     [
+      "Der Marktpreis für Headsets steigt. Mehr Hersteller wollen deshalb Headsets anbieten.",
+      "Erzielbarer Marktpreis"
      ]
     ],
-    "e": "Orientierung an Konkurrenten = Wettbewerbssituation. Marktanteil als Ziel = Unternehmensziel. Günstigere Herstellung = Kosten der Produktion. Wetter, Politik, Jahreszeit = externe Faktoren.",
+    "e": "Orientierung an Konkurrenten = Wettbewerbssituation. Marktanteil als Ziel = Unternehmensziel. Günstigere Herstellung = Kosten der Produktion. Wetter, Politik, Jahreszeit = externe Faktoren. Ein höherer erzielbarer Marktpreis bedeutet mehr Gewinnspanne, das Angebot wird attraktiver.",
     "k": "Bestimmungsgrößen",
     "d": "medium",
     "s": "LF6 2.1",
@@ -26688,6 +26750,835 @@ window.LF = [
     "d": "hard",
     "s": "LF6 3.3.2",
     "m": "Interleaving"
+   },
+   {
+    "t": "mc",
+    "q": "Arbeitsblatt-Frage: Warum wird die Leistung einer Agentin, z. B. eine kundengerechte Beratung am Telefon, als Gut betrachtet?",
+    "a": [
+     "Sie deckt ein Bedürfnis und kostet etwas: ein immaterielles, wirtschaftliches Gut.",
+     "Sie ist ein freies Gut, weil man sie nicht anfassen kann und deshalb nichts kostet.",
+     "Sie ist ein Sachgut, weil die Agentin dafür Headset und Computer benutzt.",
+     "Sie ist kein Gut, weil nur Dinge Güter sein können, die man anfassen kann."
+    ],
+    "c": 0,
+    "e": "Lösung: Die Beratung ist ein immaterielles, wirtschaftliches Gut (Dienstleistung). Warum: Ein Gut ist ein Mittel, das ein Mangelgefühl beseitigen kann (Kap. 1.2). Die Beratung tut das, z. B. bei Unsicherheit vor einem Tarifwechsel. Sie ist knapp, verursacht Kosten (Gehalt, Technik) und erzielt einen Preis. Abgrenzung: Das Headset ist ein materielles Gut (Sachgut). Dienstleistungen gehören zu den immateriellen Gütern. Die Frage stammt aus dem Arbeitsblatt (Klassenblatt), die Antwort folgt dem Fachbuch.",
+    "k": "Güter",
+    "d": "medium",
+    "s": "LF6 1.2 · Klassenblatt",
+    "m": "Elaboratives Befragen"
+   },
+   {
+    "t": "mc",
+    "q": "Trinkwasser ist in einer regenreichen Region reichlich da und kostet nichts. In einer Wüstenstadt wird es knapp, muss aufbereitet werden und bekommt einen Preis. Was ist mit dem Gut passiert?",
+    "a": [
+     "Aus einem Sachgut ist ein Verbrauchsgut geworden, weil man das Wasser trinkt und damit verbraucht.",
+     "Es bleibt ein freies Gut, nur der Preis hat sich wegen der Aufbereitung geändert.",
+     "Aus einem freien Gut wurde ein wirtschaftliches Gut: Es ist knapp und hat jetzt einen Preis.",
+     "Aus einem Konsumgut ist ein Produktionsgut geworden, weil die Stadt das Wasser aufbereitet."
+    ],
+    "c": 2,
+    "e": "Lösung: Das freie Gut ist zu einem wirtschaftlichen Gut geworden. Warum: Freie Güter sind unbegrenzt da, haben keinen Preis und jeder darf sie unentgeltlich nutzen. Wirtschaftliche Güter sind knapp, verursachen Kosten und erzielen einen Marktpreis (Kap. 1.2). Wird ein Gut knapp, muss mit ihm gewirtschaftet werden. Abgrenzung: Verbrauchs- und Gebrauchsgut betrifft die Nutzungsdauer, Konsum- und Produktionsgut die Verwendung, nicht die Knappheit. Das Trinkwasser-Beispiel wendet die Definition an. Die Frage „Wie wird ein freies Gut zum wirtschaftlichen Gut?“ stammt aus dem Arbeitsblatt (Klassenblatt).",
+    "k": "Güter",
+    "d": "medium",
+    "s": "LF6 1.2 · Klassenblatt",
+    "m": "Konkrete Beispiele"
+   },
+   {
+    "t": "match",
+    "q": "Güter stehen in verschiedenen Beziehungen zueinander. Ordne jedes Beispiel der richtigen Beziehung zu.",
+    "pairs": [
+     [
+      "PC und die passende Software",
+      "Komplementärgüter"
+     ],
+     [
+      "Diskette, DVD, USB-Stick und Cloud",
+      "Substitutionsgüter"
+     ],
+     [
+      "Lego-Grundset: Wer es kauft, kauft später weitere Bausteine",
+      "Systemgut"
+     ]
+    ],
+    "e": "Komplementärgüter ergänzen einander (Fachbuch Kap. 1.2: Spielekonsole und Spiel). Substitutionsgüter ersetzen einander. Systemgüter ziehen den Kauf weiterer Güter nach sich. Abgrenzung: Beim Komplement gehören die Güter zusammen. Beim Systemgut löst der Erstkauf weitere Käufe aus. Hinweis: Das Systemgut steht auf Folie 5 (Klassenfolie), nicht im Fachbuch.",
+    "k": "Güter",
+    "d": "medium",
+    "s": "LF6 1.2 · Klassenfolie",
+    "m": "Kontrastierende Fälle"
+   },
+   {
+    "t": "type",
+    "q": "Eine Grundausstattung, z. B. ein Lego-Set oder eine Miniatureisenbahn, zieht den Kauf weiterer Güter nach sich. Wie nennt man solche Güter? (Ein Wort, Mehrzahl)",
+    "ans": [
+     "Systemgüter",
+     "Systemgueter",
+     "Systemgut"
+    ],
+    "hint": "Das Wort beginnt mit „System“",
+    "e": "Richtig sind die Systemgüter. Sie ziehen den Kauf weiterer Güter nach sich (Folie 5, Klassenfolie). Komplementärgüter ergänzen sich (Konsole und Spiel), Substitutionsgüter ersetzen sich (DVD und Stream). Das Systemgut steht nicht im Fachbuch.",
+    "k": "Güter",
+    "d": "medium",
+    "s": "LF6 1.2 · Klassenfolie",
+    "m": "Generierungseffekt"
+   },
+   {
+    "t": "cloze",
+    "q": "Vom Wunsch zum Kauf: Ergänze die Lücken.",
+    "txt": "Du hast viele Wünsche. Das ist dein {{1}}. Den Teil, den du mit deinem Geld bezahlen kannst, nennt man {{2}}. Kommt zur Kaufkraft noch der {{3}} dazu, wird der Bedarf zur {{4}}. Man sagt dazu auch: marktwirksamer Bedarf.",
+    "gaps": [
+     {
+      "s": "Bedürfnis",
+      "o": [
+       "Bedarf",
+       "Marktpreis"
+      ]
+     },
+     {
+      "s": "Bedarf",
+      "o": [
+       "Bedürfnis",
+       "Angebot"
+      ]
+     },
+     {
+      "s": "Kaufwille",
+      "o": [
+       "Marktpreis",
+       "Gleichgewicht"
+      ]
+     },
+     {
+      "s": "Nachfrage",
+      "o": [
+       "Bedürfnis",
+       "Angebot"
+      ]
+     }
+    ],
+    "e": "Bedürfnis = Mangelempfinden, unbegrenzt. Bedarf = der Teil, den die Kaufkraft erfüllen kann (erfüllbare Bedürfnisse). Kommt der Kaufwille dazu, wird der Bedarf zur Nachfrage, also zum marktwirksamen Bedarf. Das Fachbuch sagt dasselbe so: Die Nachfrage ist der Teil des Bedarfs, der als Kaufentscheidung am Markt wirksam wird. Das Wort „Kaufwille“ stammt aus dem Arbeitsblatt (Klassenblatt).",
+    "k": "Bedarf & Nachfrage",
+    "d": "medium",
+    "s": "LF6 1.1 · Klassenblatt",
+    "m": "Generierungseffekt"
+   },
+   {
+    "t": "mc",
+    "q": "Lena möchte ein Tablet für 400 €. Sie könnte es von ihrer Ausbildungsvergütung bezahlen. Sie entscheidet sich aber, das Geld zu sparen. Was gilt für das Tablet?",
+    "a": [
+     "Es ist nur ein Bedürfnis, weil sie das Geld nicht für das Tablet ausgibt.",
+     "Es ist Nachfrage, weil sie das Tablet haben will und das Geld dafür hat.",
+     "Es ist weder Bedürfnis noch Bedarf noch Nachfrage, weil sie nichts kauft.",
+     "Es ist Bedürfnis und Bedarf, aber keine Nachfrage, weil sie nicht kauft."
+    ],
+    "c": 3,
+    "e": "Lösung: Bedürfnis und Bedarf, aber keine Nachfrage. Warum: Das Tablet ist ein Wunsch (Bedürfnis). Mit ihrer Kaufkraft kann Lena es bezahlen, also gehört es zum Bedarf. Nachfrage wird es erst mit der Kaufentscheidung am Markt (Kaufwille). Abgrenzung: „Nur Bedürfnis“ wäre es, wenn das Geld fehlte. Die Nachfrage ist immer nur der Teil, der wirklich ausgegeben wird.",
+    "k": "Bedarf & Nachfrage",
+    "d": "medium",
+    "s": "LF6 1.1",
+    "m": "Kontrastierende Fälle"
+   },
+   {
+    "t": "multi",
+    "q": "Maximal- oder Minimalprinzip? Welche dieser Sachverhalte folgen dem MAXIMALprinzip? Wähle alle richtigen Antworten.",
+    "a": [
+     "Aus einem Stück Stoff sollen so viele Kleider wie möglich genäht werden.",
+     "Der neue Werbespot soll so günstig wie möglich produziert werden.",
+     "Für die 200 km lange Fahrt nach Kiel will Max so wenig Benzin wie möglich verbrauchen.",
+     "Eine Schreibkraft will innerhalb von 30 Minuten möglichst viele Briefe schreiben.",
+     "Ein Notar legt sein Vermögen bei der Bank an, die ihm den höchsten Zinssatz bietet."
+    ],
+    "cs": [
+     0,
+     3,
+     4
+    ],
+    "e": "Lösung: Kleider, Briefe und Geldanlage. Warum: Beim Maximalprinzip sind die Mittel vorgegeben und der Erfolg soll möglichst groß werden. Stoff, 30 Minuten und das Vermögen sind fest. Kleider, Briefe und Zinsen sollen möglichst groß werden. Beim Minimalprinzip ist der Erfolg vorgegeben und der Einsatz soll möglichst klein werden: Der Werbespot und die Fahrt nach Kiel stehen fest, die Kosten bzw. der Benzinverbrauch sollen sinken. Hinweis: Die Sachverhalte stammen von Folie 9 (Klassenfolie). Die Zuordnung folgt der Definition aus Kap. 1.3. Eine Musterlösung der Lehrkraft liegt nicht vor.",
+    "k": "Ökonomisches Prinzip",
+    "d": "medium",
+    "s": "LF6 1.3 · Klassenfolie",
+    "m": "Kontrastierende Fälle"
+   },
+   {
+    "t": "multi",
+    "q": "Bei welchen Situationen wird nach dem MINIMALprinzip gehandelt? Wähle alle richtigen Antworten.",
+    "a": [
+     "Du willst die neue CD deiner Lieblingskünstlerin möglichst günstig kaufen.",
+     "Ein Unternehmer stellt möglichst viele Grußkarten aus einem Bogen Papier her.",
+     "Ein Unternehmen will für die Herstellung von 20 Büchern möglichst wenig Papier verbrauchen.",
+     "Du willst in den Ferien für 500 € möglichst weit reisen.",
+     "Frau Obermeier hat sich für einen bestimmten Neuwagen entschieden und sucht den günstigsten Preis."
+    ],
+    "cs": [
+     0,
+     2,
+     4
+    ],
+    "e": "Lösung: CD, 20 Bücher und Neuwagen. Warum: Hier ist das Ziel vorgegeben (genau diese CD, 20 Bücher, genau dieses Auto) und der Einsatz soll möglichst klein sein. Bei den Grußkarten (ein Bogen Papier) und der Reise (500 €) sind die Mittel fest und der Erfolg soll möglichst groß sein: Maximalprinzip. Merkhilfe: Ziel fest = Minimum, Mittel fest = Maximum. Die Situationen stammen aus dem Arbeitsblatt LB 1 (Klassenblatt).",
+    "k": "Ökonomisches Prinzip",
+    "d": "medium",
+    "s": "LF6 1.3 · Klassenblatt",
+    "m": "Kontrastierende Fälle"
+   },
+   {
+    "t": "mc",
+    "q": "Eine Auszubildende möchte für eine Ferienreise 1.000 € in möglichst kurzer Zeit verdienen. Welches Prinzip liegt vor?",
+    "a": [
+     "Maximalprinzip, weil sie möglichst viel verdienen will und die Zeit egal ist.",
+     "Minimalprinzip: Der Verdienst ist fest, die Zeit soll möglichst klein sein.",
+     "Maximalprinzip, weil die Zeit vorgegeben ist und der Verdienst groß werden soll.",
+     "Kein ökonomisches Prinzip, weil Zeit kein Mittel ist und nur Geld zählt."
+    ],
+    "c": 1,
+    "e": "Lösung: Minimalprinzip. Warum: Der Erfolg ist vorgegeben (genau 1.000 €). Eingesetzt wird Arbeitszeit als Mittel, und die soll möglichst klein sein. Abgrenzung: Auch Zeit kann das Mittel sein. Bei der Schreibkraft sind 30 Minuten vorgegeben (Mittel fest) und die Briefe sollen möglichst viele sein: Maximalprinzip. Entscheidend ist immer, was fest ist. Die Aufgabe stammt aus dem Arbeitsblatt LB 1 (Klassenblatt). Die Zuordnung folgt Kap. 1.3.",
+    "k": "Ökonomisches Prinzip",
+    "d": "hard",
+    "s": "LF6 1.3 · Klassenblatt",
+    "m": "Kontrastierende Fälle"
+   },
+   {
+    "t": "odd",
+    "q": "Drei Fälle folgen dem Maximalprinzip, einer dem Minimalprinzip. Welcher Fall passt nicht?",
+    "a": [
+     "Dialogfix hat 2.000 € für Kundengeschenke und will damit möglichst viele Kunden bedenken.",
+     "Eine Agentin will in ihrer 8-Stunden-Schicht möglichst viele Anrufe bearbeiten.",
+     "Die Teamleiterin will genau 40 Headsets der gleichen Sorte möglichst günstig einkaufen.",
+     "Ein Azubi will mit 100 € möglichst viele Fachbücher kaufen."
+    ],
+    "c": 2,
+    "e": "Lösung: Der Einkauf der 40 Headsets. Warum: Die Leistung ist vorgegeben (40 Stück, gleiche Sorte), der Preis soll möglichst klein sein: Minimalprinzip. In den anderen Fällen sind die Mittel fest (2.000 €, 8 Stunden, 100 €) und der Erfolg soll möglichst groß sein: Maximalprinzip. Merkhilfe: Mittel fest = Maximum.",
+    "k": "Ökonomisches Prinzip",
+    "d": "easy",
+    "s": "LF6 1.3",
+    "m": "Chunking"
+   },
+   {
+    "t": "match",
+    "q": "Wer bietet an, wer fragt nach? Ordne jeder Marktart die richtigen Marktteilnehmer zu.",
+    "pairs": [
+     [
+      "Arbeitsmarkt",
+      "Anbieter: Arbeitssuchende. Nachfrager: Unternehmen."
+     ],
+     [
+      "Geld- und Kapitalmarkt",
+      "Anbieter: Kreditinstitute. Nachfrager: Unternehmer, Konsumenten, Staat."
+     ],
+     [
+      "Konsumgütermarkt",
+      "Anbieter: Unternehmen. Nachfrager: private Haushalte."
+     ],
+     [
+      "Investitionsgütermarkt",
+      "Anbieter: Unternehmen. Nachfrager: Unternehmer."
+     ],
+     [
+      "Immobilienmarkt",
+      "Anbieter: Eigentümer von Grundstücken und Gebäuden. Nachfrager: Wohnraumsuchende, Gewerbetreibende."
+     ]
+    ],
+    "e": "Faktormärkte: Arbeitsmarkt, Immobilienmarkt, Geld- und Kapitalmarkt. Gütermärkte: Konsumgütermarkt (Unternehmen bieten, private Haushalte fragen nach) und Investitionsgütermarkt (Unternehmen bieten, Unternehmer fragen nach). Achtung: Auf dem Arbeitsmarkt sind die Rollen umgekehrt, die Menschen bieten ihre Arbeitskraft an. Quelle: Marktarten-Blatt (Klassenblatt). Das Fachbuch (Kap. 2.1) nennt den Arbeitsmarkt ebenso: Privatpersonen bieten Unternehmen ihre Arbeitsleistung an.",
+    "k": "Marktarten",
+    "d": "medium",
+    "s": "LF6 2.1 · Klassenblatt",
+    "m": "Chunking"
+   },
+   {
+    "t": "match",
+    "q": "Das Fachbuch nennt Beispiele für die neun Marktformen. Ordne jedes Beispiel der richtigen Marktform zu.",
+    "pairs": [
+     [
+      "Staat und Straßenbauunternehmen",
+      "Nachfragemonopol"
+     ],
+     [
+      "Staat und Hersteller von Polizeiuniformen",
+      "beschränktes Nachfragemonopol"
+     ],
+     [
+      "Telekommunikationsunternehmen und Staat bei der UMTS-Netzvergabe",
+      "beschränktes Angebotsmonopol"
+     ],
+     [
+      "Bundeswehr und spezialisierter Rüstungsanbieter",
+      "zweiseitiges Monopol"
+     ],
+     [
+      "Hersteller und Anbieter von spezieller Bergbautechnik",
+      "zweiseitiges Oligopol"
+     ]
+    ],
+    "e": "Erst die Anbieter zählen, dann die Nachfrager. Viele Anbieter, ein Nachfrager (Staat, Straßenbau): Nachfragemonopol. Wenige Anbieter, ein Nachfrager (Polizeiuniformen): beschränktes Nachfragemonopol. Ein Anbieter, wenige Nachfrager (UMTS-Lizenzen): beschränktes Angebotsmonopol. Ein Anbieter, ein Nachfrager (Bundeswehr): zweiseitiges Monopol. Wenige und wenige (Bergbautechnik): zweiseitiges Oligopol. „Beschränkt“ heißt: ein Monopol auf einer Seite, wenige Marktteilnehmer auf der anderen.",
+    "k": "Marktformen",
+    "d": "hard",
+    "s": "LF6 2.2",
+    "m": "Konkrete Beispiele"
+   },
+   {
+    "t": "mc",
+    "q": "Welcher dieser Märkte kommt dem vollkommenen Markt am nächsten?",
+    "a": [
+     "Die Wertpapierbörse: Viele handeln gleichartige Papiere, alle sehen die Kurse.",
+     "Ein Wochenmarkt: Die Händler kennen ihre Stammkunden und bieten verschiedene Waren an.",
+     "Der Markt für Handyverträge: Die Tarife sind kaum zu vergleichen und unterschiedlich.",
+     "Der einzige Bäcker im Dorf: Er hat vor Ort keine Konkurrenz und bietet eigenes Brot an."
+    ],
+    "c": 0,
+    "e": "Lösung: die Börse. Warum: Sie erfüllt mehrere der sechs Voraussetzungen fast: viele Teilnehmer, gleichartige (homogene) Güter, hohe Transparenz durch öffentliche Kurse, sofortige Reaktion und kaum persönliche oder räumliche Präferenzen. Abgrenzung: Auch die Börse ist nur eine Annäherung. Beim Wochenmarkt und beim Dorfbäcker wirken persönliche bzw. räumliche Präferenzen, bei den Handyverträgen fehlt die Transparenz. Quelle: Das Fachbuch (Kap. 2.2) nennt die sechs Voraussetzungen und sagt, dass in der Realität meist unvollkommene Märkte vorliegen. Dass die Börse dem Modell am nächsten kommt, ist allgemeines Fachwissen, nicht aus dem konkreten Fachbuch geprüft.",
+    "k": "Vollkommener Markt",
+    "d": "medium",
+    "s": "LF6 2.2",
+    "m": "Konkrete Beispiele"
+   },
+   {
+    "t": "match",
+    "q": "Welche Bestimmungsgröße der NACHFRAGE passt zu welcher Situation?",
+    "pairs": [
+     [
+      "Blu-Ray-Player werden billiger. Die Nachfrage nach Blu-Ray-Discs steigt.",
+      "Preis eines Komplementärguts"
+     ],
+     [
+      "Blu-Ray-Player werden billiger. Die Nachfrage nach DVD-Playern sinkt.",
+      "Preis eines Substitutionsguts"
+     ],
+     [
+      "Die Nachfrager haben mehr Geld zur Verfügung und kaufen mehr.",
+      "Verfügbares Einkommen"
+     ],
+     [
+      "Ein Gerät ist plötzlich in Mode. Die Nachfrage steigt.",
+      "Persönliche Vorlieben"
+     ],
+     [
+      "Der Preis für Konsolenspiele steigt. Weniger Kunden kaufen sie.",
+      "Preis des Gutes"
+     ],
+     [
+      "Ein heißer Sommer lässt die Nachfrage nach Ventilatoren steigen.",
+      "Externe Faktoren"
+     ]
+    ],
+    "e": "Komplementärgut: Die Nachfrage ändert sich in dieselbe Richtung. Substitutionsgut: in die entgegengesetzte Richtung. Dazu kommen der Preis des Gutes selbst, das verfügbare Einkommen (Kaufkraft), persönliche Vorlieben (Geschmack, Mode, Alter) und externe Faktoren (politische Maßnahmen, Naturereignisse, Jahreszeiten). So listet es das Fachbuch in Kap. 2.1.",
+    "k": "Bestimmungsgrößen",
+    "d": "medium",
+    "s": "LF6 2.1",
+    "m": "Konkrete Beispiele"
+   },
+   {
+    "t": "mc",
+    "q": "Der Preis für Headsets sinkt von 30 € auf 25 €. Es werden mehr Headsets nachgefragt. Was zeigt das im Diagramm?",
+    "a": [
+     "Eine Verschiebung der Nachfragekurve nach rechts, weil mehr nachgefragt wird.",
+     "Eine Verschiebung der Angebotskurve nach links, weil der Preis gesunken ist.",
+     "Eine Bewegung entlang der Nachfragekurve, die Kurve selbst bleibt.",
+     "Die Nachfragekurve kippt, deshalb ist der Markt nicht mehr im Gleichgewicht."
+    ],
+    "c": 2,
+    "e": "Lösung: Bewegung entlang der Kurve. Warum: Ändert sich der Preis des Gutes selbst, wanderst du auf der Nachfragekurve zu einer größeren Menge (Gesetz der Nachfrage). Verschoben wird die ganze Kurve nur, wenn sich eine andere Bestimmungsgröße ändert, z. B. Einkommen, Mode, Preis eines Substitutionsguts oder die Kosten (Kap. 2.3). Merkhilfe: Der eigene Preis bewegt dich auf der Kurve, alles andere verschiebt sie. Hinweis: Das Fachbuch beschreibt die Verschiebung der Kurven. Die Begriffe „Bewegung entlang der Kurve“ und „Verschiebung“ sind in dieser Gegenüberstellung allgemeines Fachwissen, nicht aus dem konkreten Fachbuch geprüft.",
+    "k": "Bestimmungsgrößen",
+    "d": "hard",
+    "s": "LF6 2.3",
+    "m": "Kontrastierende Fälle"
+   },
+   {
+    "t": "order",
+    "q": "Du sollst die Nachfragekurve aus der Tabelle zeichnen. Preis in €: 20 | 25 | 30 | 35 | 40. Nachfrage in Stück: 500 | 400 | 300 | 200 | 100. Bringe die Schritte in die richtige Reihenfolge.",
+    "items": [
+     "Koordinatensystem anlegen: Die Menge (Stück) kommt auf die waagerechte Achse, der Preis (€) auf die senkrechte Achse.",
+     "Die Achsen mit Einheiten und einer gleichmäßigen Skala beschriften.",
+     "Für jeden Preis die nachgefragte Menge ablesen und als Punkt eintragen, z. B. 20 € | 500 Stück und 40 € | 100 Stück.",
+     "Die Punkte zu einer Linie verbinden: Sie fällt von links oben nach rechts unten.",
+     "Die Linie als „Nachfrage“ beschriften."
+    ],
+    "e": "Erst das Koordinatensystem, dann die Skala, dann die Punkte, dann die Kurve. Die Nachfragekurve fällt: Je höher der Preis, desto kleiner die nachgefragte Menge (Gesetz der Nachfrage, Kap. 2.3). Die Angebotskurve zeichnest du genauso. Sie steigt aber von links unten nach rechts oben. Preis senkrecht und Menge waagerecht ist die übliche Darstellung (allgemeines Fachwissen).",
+    "k": "Koordinatensystem",
+    "d": "medium",
+    "s": "LF6 2.3",
+    "m": "Selbsterklärung"
+   },
+   {
+    "t": "order",
+    "q": "Angebots- und Nachfragekurve sollen in einem Diagramm den Gleichgewichtspunkt zeigen. Bringe die Schritte in die richtige Reihenfolge.",
+    "items": [
+     "Beide Kurven zeichnen: die Nachfrage fallend, das Angebot steigend.",
+     "Den Schnittpunkt der beiden Kurven markieren.",
+     "Vom Schnittpunkt gestrichelte Linien zu beiden Achsen ziehen.",
+     "An der Preisachse den Gleichgewichtspreis und an der Mengenachse die Gleichgewichtsmenge ablesen.",
+     "Gegenprobe: Beim Gleichgewichtspreis müssen Angebot und Nachfrage dieselbe Menge zeigen."
+    ],
+    "e": "Im Schnittpunkt stimmen angebotene und nachgefragte Menge überein (Kap. 2.3). Dort liegen Gleichgewichtspreis und Gleichgewichtsmenge. Die Gegenprobe zeigt, dass beim Gleichgewichtspreis weder ein Angebots- noch ein Nachfrageüberhang besteht.",
+    "k": "Koordinatensystem",
+    "d": "medium",
+    "s": "LF6 2.3",
+    "m": "Lösungsbeispiel"
+   },
+   {
+    "t": "match",
+    "q": "Im Preis-Mengen-Diagramm (Preis senkrecht, Menge waagerecht) sind Linien und Bereiche eingezeichnet. Ordne jeder Beschreibung den richtigen Begriff zu.",
+    "pairs": [
+     [
+      "Fallende Gerade",
+      "Nachfragekurve"
+     ],
+     [
+      "Steigende Gerade",
+      "Angebotskurve"
+     ],
+     [
+      "Gestrichelte Linie vom Schnittpunkt zur Preisachse",
+      "Gleichgewichtspreis"
+     ],
+     [
+      "Bereich oberhalb des Schnittpunkts (Preis zu hoch)",
+      "Angebotsüberhang"
+     ],
+     [
+      "Bereich unterhalb des Schnittpunkts (Preis zu niedrig)",
+      "Nachfrageüberhang"
+     ]
+    ],
+    "e": "Die Nachfragekurve fällt, die Angebotskurve steigt. Die gestrichelte Linie vom Schnittpunkt zur Preisachse zeigt den Gleichgewichtspreis. Über dem Gleichgewichtspreis liegt die Angebotskurve weiter rechts als die Nachfragekurve: Es wird mehr angeboten als nachgefragt (Angebotsüberhang, Käufermarkt). Darunter liegt die Nachfragekurve weiter rechts: Nachfrageüberhang (Verkäufermarkt). Der waagerechte Abstand der beiden Kurven ist die Größe des Überhangs.",
+    "k": "Koordinatensystem",
+    "d": "medium",
+    "s": "LF6 2.3",
+    "m": "Chunking"
+   },
+   {
+    "t": "mc",
+    "q": "Im Diagramm (Preis senkrecht, Menge waagerecht) schneiden sich Angebots- und Nachfragekurve bei 60 € und 500 Stück. Beim Preis von 70 € liest du an der Angebotskurve 700 Stück ab und an der Nachfragekurve 300 Stück. Was zeigt das Diagramm bei 70 €?",
+    "a": [
+     "Einen Nachfrageüberhang von 400 Stück, weil der Preis über dem Gleichgewichtspreis liegt.",
+     "Einen Angebotsüberhang von 400 Stück, weil der Preis über dem Gleichgewichtspreis liegt.",
+     "Einen Angebotsüberhang von 1.000 Stück, weil beide Mengen zusammengezählt werden.",
+     "Das Gleichgewicht, weil beide Kurven bei 70 € eine Menge anzeigen."
+    ],
+    "c": 1,
+    "e": "Lösung: Angebotsüberhang von 400 Stück. Rechnung: 700 − 300 = 400 Stück. Warum: Bei 70 € liegt der Preis über dem Gleichgewichtspreis von 60 €. Die Anbieter wollen mehr verkaufen, als die Nachfrager kaufen: Käufermarkt, der Preis fällt Richtung 60 €. Gegenprobe: Bei 60 € sind es 500 und 500, also kein Überhang. Abgrenzung: Der Überhang ist der Unterschied der beiden Mengen, nicht ihre Summe.",
+    "k": "Koordinatensystem",
+    "d": "medium",
+    "s": "LF6 2.3",
+    "m": "Lösungsbeispiel"
+   },
+   {
+    "t": "tf",
+    "q": "Mia sagt: „Liegt der Preis im Diagramm oberhalb des Schnittpunkts, wird mehr nachgefragt als angeboten. Es gibt einen Nachfrageüberhang.“ Stimmt das?",
+    "v": false,
+    "e": "Falsch. Oberhalb des Schnittpunkts ist der Preis höher als der Gleichgewichtspreis. Dort wird mehr angeboten als nachgefragt: Angebotsüberhang, Käufermarkt. Der Nachfrageüberhang liegt unterhalb des Schnittpunkts, wenn der Preis zu niedrig ist.",
+    "k": "Koordinatensystem",
+    "d": "easy",
+    "s": "LF6 2.3",
+    "m": "Fehler finden"
+   },
+   {
+    "t": "multi",
+    "q": "Auf dem Markt für Ladekabel gilt: Preis in €: 40 | 50 | 60 | 70 | 80. Nachfrage in Stück: 900 | 700 | 500 | 300 | 100. Angebot in Stück: 100 | 300 | 500 | 700 | 900. Welche Aussagen sind richtig? Wähle alle richtigen Antworten.",
+    "a": [
+     "Der Gleichgewichtspreis beträgt 500 €.",
+     "Die Gleichgewichtsmenge beträgt 500 Stück.",
+     "Bei 70 € gibt es einen Nachfrageüberhang.",
+     "Bei 80 € werden 800 Stück mehr angeboten als nachgefragt.",
+     "Beim Gleichgewichtspreis gibt es weder Angebots- noch Nachfrageüberhang."
+    ],
+    "cs": [
+     1,
+     3,
+     4
+    ],
+    "e": "Lösung: Gleichgewichtsmenge 500 Stück, 800 Stück Angebotsüberhang bei 80 € und kein Überhang beim Gleichgewichtspreis. Warum: Nachfrage und Angebot sind bei 60 € gleich (500 = 500). Gleichgewichtspreis ist also 60 €, Gleichgewichtsmenge 500 Stück. Die Aussage mit 500 € verwechselt Preis und Menge. Bei 70 € ist das Angebot (700) größer als die Nachfrage (300): Angebotsüberhang, nicht Nachfrageüberhang. Bei 80 € gilt 900 − 100 = 800 Stück Angebotsüberhang. Gegenprobe: 100 + 800 = 900. Beim Gleichgewichtspreis ist der Überhang 0.",
+    "k": "Gleichgewicht",
+    "d": "hard",
+    "s": "LF6 2.3",
+    "m": "Interleaving"
+   },
+   {
+    "t": "mc",
+    "q": "Auf dem Markt für Laserdrucker verschiebt sich die Nachfragekurve nach LINKS. Welche Ursache passt dazu?",
+    "a": [
+     "Die Haushalte haben mehr Geld zur Verfügung und kaufen mehr.",
+     "Ein wichtiges Bauteil wird billiger, die Produktion verbilligt sich.",
+     "Mehrere Hersteller geben die Produktion von Laserdruckern auf.",
+     "Hersteller von Tintenstrahldruckern (Substitut) senken ihre Preise."
+    ],
+    "c": 3,
+    "e": "Lösung: Die Preissenkung beim Substitutionsgut. Warum: Werden Substitute billiger, weichen Nachfrager aus. Die Nachfrage nach dem eigenen Gut sinkt, die Nachfragekurve verschiebt sich nach links (Kap. 2.3). Mehr Einkommen verschiebt die Nachfragekurve nach rechts. Billigere Bauteile und aufgegebene Produktion betreffen die Anbieter: Dann verschiebt sich die Angebotskurve, nicht die Nachfragekurve. Merkhilfe: Wer ändert sich? Anbieter: Angebotskurve. Nachfrager: Nachfragekurve.",
+    "k": "Angebot & Nachfrage",
+    "d": "medium",
+    "s": "LF6 2.3",
+    "m": "Kontrastierende Fälle"
+   },
+   {
+    "t": "order",
+    "q": "Ein ungewöhnlich heißer Sommer: Bringe die Folgen auf dem Markt für Ventilatoren in die richtige Reihenfolge.",
+    "items": [
+     "Wegen der Hitze steigt die Nachfrage: Die Nachfragekurve verschiebt sich nach rechts.",
+     "Beim bisherigen Preis wird mehr nachgefragt als angeboten: Es entsteht ein Nachfrageüberhang.",
+     "Die Anbieter erhöhen die Preise, weil die Ware knapp ist.",
+     "Zum höheren Preis bieten mehr Anbieter mehr an: Es stellt sich ein neues Gleichgewicht ein mit höherem Preis und größerer Menge."
+    ],
+    "e": "Eine Nachfrageerhöhung verschiebt die Nachfragekurve nach rechts. Beim alten Preis entsteht ein Nachfrageüberhang (Verkäufermarkt), der Preis steigt und die Anbieter bieten mehr an. Ergebnis: Gleichgewichtspreis und Gleichgewichtsmenge steigen beide (Kap. 2.3, Fall 3). Merkhilfe: Bei einer Nachfrageänderung laufen Preis und Menge gleich.",
+    "k": "Angebot & Nachfrage",
+    "d": "medium",
+    "s": "LF6 2.3",
+    "m": "Story-Methode"
+   },
+   {
+    "t": "cloze",
+    "q": "Folgen beurteilen: Das Substitutionsgut wird billiger.",
+    "txt": "Hersteller von DVD-Playern (Substitutionsgut) senken ihre Preise. Die Nachfrage nach Blu-Ray-Playern {{1}}. Die Nachfragekurve verschiebt sich nach {{2}}. Beim bisherigen Preis gibt es einen {{3}}. Im neuen Gleichgewicht {{4}} Preis und Menge.",
+    "gaps": [
+     {
+      "s": "sinkt",
+      "o": [
+       "steigt",
+       "bleibt gleich"
+      ]
+     },
+     {
+      "s": "links",
+      "o": [
+       "rechts",
+       "oben"
+      ]
+     },
+     {
+      "s": "Angebotsüberhang",
+      "o": [
+       "Nachfrageüberhang",
+       "Verkäufermarkt"
+      ]
+     },
+     {
+      "s": "sinken",
+      "o": [
+       "steigen",
+       "bleiben gleich"
+      ]
+     }
+    ],
+    "e": "Substitut billiger: Die Nachfrage nach dem eigenen Gut sinkt. Die Nachfragekurve verschiebt sich nach links. Beim alten Preis wird mehr angeboten als nachgefragt (Angebotsüberhang, Käufermarkt). Im neuen Gleichgewicht sinken Preis und Menge (Kap. 2.3, Fall 4: Nachfragerückgang).",
+    "k": "Folgen beurteilen",
+    "d": "medium",
+    "s": "LF6 2.3",
+    "m": "Elaboratives Befragen"
+   },
+   {
+    "t": "mc",
+    "q": "Gleichzeitig steigt die Nachfrage nach Headsets (Home-Office-Boom) und es drängen mehr Hersteller auf den Markt (das Angebot steigt). Was kannst du über den neuen Gleichgewichtspunkt sicher sagen?",
+    "a": [
+     "Die Menge steigt sicher. Beim Preis zählt die stärkere Verschiebung.",
+     "Der Preis steigt sicher, weil die Nachfrage steigt und mehr Käufer da sind.",
+     "Der Preis sinkt sicher, weil das Angebot steigt und mehr Ware da ist.",
+     "Die Menge bleibt gleich, weil sich Angebots- und Nachfragewirkung aufheben."
+    ],
+    "c": 0,
+    "e": "Lösung: Die Menge steigt sicher, der Preis ist offen. Warum: Mehr Nachfrage allein: Menge und Preis steigen. Mehr Angebot allein: Menge steigt, Preis sinkt (vier Fälle, Kap. 2.3). Bei der Menge zeigen beide Wirkungen nach oben. Beim Preis wirken sie gegeneinander, das Ergebnis hängt von der stärkeren Verschiebung ab. Hinweis: Die Kombination zweier Verschiebungen steht nicht im Fachbuch. Sie ist aus den vier Fällen abgeleitet (allgemeines Fachwissen, nicht aus dem konkreten Fachbuch geprüft).",
+    "k": "Folgen beurteilen",
+    "d": "hard",
+    "s": "LF6 2.3",
+    "m": "Elaboratives Befragen"
+   },
+   {
+    "t": "order",
+    "q": "Du sollst die Folgen eines Ereignisses für einen Markt beurteilen. Bringe die Schritte in die richtige Reihenfolge.",
+    "items": [
+     "Das Ereignis lesen und fragen: Betrifft es die Anbieter oder die Nachfrager?",
+     "Die Bestimmungsgröße benennen, die sich ändert, z. B. Kosten, Einkommen oder der Preis eines Substitutionsguts.",
+     "Festlegen, welche Kurve sich in welche Richtung verschiebt: Angebot oder Nachfrage, nach rechts oder nach links.",
+     "Die neue Lage ablesen: Gleichgewichtspreis und Gleichgewichtsmenge steigen oder sinken.",
+     "Das Urteil formulieren und begründen: Wer profitiert, wer verliert, was folgt für das Unternehmen?"
+    ],
+    "e": "Dieses Schema hilft bei Beurteilungsaufgaben: Ereignis, Betroffene, Bestimmungsgröße, Kurve und Richtung, neuer Preis und neue Menge, Urteil. Hinweis: Das Schema ist eine Lernhilfe auf Basis der vier Fälle im Fachbuch (Kap. 2.3). Das Fachbuch selbst gibt keine solche Schrittfolge vor.",
+    "k": "Folgen beurteilen",
+    "d": "medium",
+    "s": "LF6 2.3",
+    "m": "Lösungsbeispiel"
+   },
+   {
+    "t": "mc",
+    "q": "Zeitungsmeldung: „Die großen Ölförderländer kürzen ihre Fördermenge. Der Ölpreis steigt, Tanken wird teurer.“ Welche Aussage beurteilt die Lage richtig?",
+    "a": [
+     "Die Nachfrage sinkt, deshalb fällt der Preis. Das zeigt die Erziehungsfunktion des Preises.",
+     "Das Angebot sinkt, deshalb steigt der Preis. Das zeigt die Knappheit (Signalfunktion).",
+     "Das Angebot steigt, deshalb steigt der Preis. Das zeigt die Ausschaltungsfunktion des Preises.",
+     "Die Nachfrage steigt, deshalb sinkt der Preis. Das zeigt die Lenkungsfunktion des Preises."
+    ],
+    "c": 1,
+    "e": "Lösung: Angebotsrückgang und Signalfunktion. Warum: Die Förderkürzung betrifft die Anbieter. Die Angebotskurve verschiebt sich nach links, die Menge sinkt, der Preis steigt (Kap. 2.3). Der steigende Preis zeigt, dass Öl knapper geworden ist: Signalfunktion des Marktpreises. Weitere Folgen: Nachfrager sparen (Erziehungsfunktion), neue Förderquellen lohnen sich (Lenkungsfunktion). Hinweis: Die Meldung ist ein eigenes Beispiel. Das Fachbuch hat zu seiner Zeitungsaufgabe keine Musterlösung, die Deutung ist abgeleitet.",
+    "k": "Folgen beurteilen",
+    "d": "medium",
+    "s": "LF6 2.3",
+    "m": "Problembasiertes Lernen"
+   },
+   {
+    "t": "match",
+    "q": "Der Staat greift in den Markt ein. Ordne jeder Maßnahme die passende Folge zu.",
+    "pairs": [
+     [
+      "Der Staat erhöht die Tabaksteuer.",
+      "Die Angebotskurve verschiebt sich nach links: Preis steigt, Menge sinkt."
+     ],
+     [
+      "Der Staat zahlt Zuschüsse für den Wohnungsneubau.",
+      "Die Angebotskurve verschiebt sich nach rechts: Preis sinkt, Menge steigt."
+     ],
+     [
+      "Der Staat setzt den Brotpreis auf 0,50 € je Kilo fest. Der Marktpreis liegt höher.",
+      "Nachfrageüberhang: Brot gibt es eher auf dem Schwarzmarkt."
+     ],
+     [
+      "Der Staat garantiert Milchbauern 1 € je Liter. Der Marktpreis liegt niedriger.",
+      "Angebotsüberhang: Der Staat muss aufkaufen oder die Produktion begrenzen."
+     ]
+    ],
+    "e": "Tabaksteuer (Verbrauchsteuer) und Zuschüsse (Subvention) sind marktkonform: Die Angebotskurve verschiebt sich, der Markt gleicht weiter aus. Ein Höchstpreis unter dem Marktpreis führt zu einem Nachfrageüberhang und oft zu einem Schwarzmarkt. Ein Mindestpreis über dem Marktpreis führt zu einem Angebotsüberhang, den der Staat durch Käufe oder Produktionsobergrenzen begrenzen muss (Kap. 2.3). Die Beispiele sind eigene Formulierungen im Stil der Fachbuch-Aufgabe.",
+    "k": "Folgen beurteilen",
+    "d": "hard",
+    "s": "LF6 2.3",
+    "m": "Interleaving"
+   },
+   {
+    "t": "match",
+    "q": "Der Preis für Headsets steigt stark. Ordne jede Folge der richtigen Funktion des Marktpreises zu.",
+    "pairs": [
+     [
+      "Der hohe Preis zeigt allen: Headsets sind knapp geworden.",
+      "Signalfunktion"
+     ],
+     [
+      "Hersteller bauen mehr Headsets, weil sich das jetzt lohnt.",
+      "Lenkungsfunktion"
+     ],
+     [
+      "Dialogfix repariert alte Headsets, statt neue zu kaufen.",
+      "Erziehungsfunktion"
+     ],
+     [
+      "Ein kleines Callcenter ohne Budget kauft gar keine Headsets mehr.",
+      "Ausschaltungsfunktion"
+     ],
+     [
+      "Die Nachfrage sinkt, das Angebot steigt: Der Markt nähert sich dem Gleichgewicht.",
+      "Ausgleichsfunktion"
+     ]
+    ],
+    "e": "Signalfunktion: Der Preis zeigt die Knappheit. Lenkungsfunktion: Anbieter lenken Produktion dorthin, wo die Nachfrage und der Preis hoch sind. Erziehungsfunktion: Der hohe Preis motiviert die Nachfrager zum sparsamen Umgang. Ausschaltungsfunktion: Wer zu diesem Preis nicht kaufen oder anbieten will, scheidet aus. Ausgleichsfunktion: Angebot und Nachfrage gleichen sich aus (Kap. 2.3).",
+    "k": "Marktpreisfunktionen",
+    "d": "medium",
+    "s": "LF6 2.3",
+    "m": "Konkrete Beispiele"
+   },
+   {
+    "t": "mc",
+    "q": "Laut Arbeitsblatt wirkt die Erziehungsfunktion des Preises auf beide Marktseiten. Welche Aussage beschreibt sie richtig?",
+    "a": [
+     "Anbieter dürfen ihre Preise frei erhöhen. Nachfrager müssen die höheren Preise zahlen.",
+     "Anbieter müssen kostengünstig produzieren und Nachfrager sparsam einkaufen.",
+     "Zu teure Anbieter scheiden aus dem Markt aus, sparsame Nachfrager bleiben.",
+     "Der Staat zwingt Anbieter und Nachfrager, sich an Preisvorgaben zu halten."
+    ],
+    "c": 1,
+    "e": "Lösung: Beide Seiten werden „erzogen“. Warum: Der Gleichgewichtspreis ist für den einzelnen Anbieter und Nachfrager nicht beeinflussbar. Also muss der Anbieter kostengünstig produzieren und der Nachfrager sparsam einkaufen. Abgrenzung: Wer zu teuer ist und ausscheidet, zeigt die Ausschaltungsfunktion. Staatliche Preisvorgaben sind politische Preise (nicht marktkonform). Das Fachbuch nennt bei der Erziehungsfunktion nur die Nachfrager: Ein hoher Preis motiviert zu sparsamem Umgang. Die Anbieterseite stammt aus dem Arbeitsblatt (Klassenblatt). Tipp: In der Prüfung beide Seiten nennen.",
+    "k": "Marktpreisfunktionen",
+    "d": "hard",
+    "s": "LF6 2.3 · Klassenblatt",
+    "m": "Kontrastierende Fälle"
+   },
+   {
+    "t": "multi",
+    "q": "Der Staat greift in den Markt ein (Folie 11). Welche Maßnahmen sind MARKTKONFORM, d. h. Angebot und Nachfrage finden sich auch mit der Maßnahme im Gleichgewichtspreis? Wähle alle richtigen Antworten.",
+    "a": [
+     "Subventionen für Unternehmen",
+     "Steuersenkungen",
+     "Wohngeld für Haushalte",
+     "Gesetzlicher Höchstpreis für Mieten",
+     "Gesetzlicher Mindestpreis für Agrarprodukte",
+     "Staatlich festgelegte Preise"
+    ],
+    "cs": [
+     0,
+     1,
+     2
+    ],
+    "e": "Lösung: Subventionen, Steuersenkungen und Wohngeld. Warum: Marktkonform heißt: Der Preis bildet sich weiter über Angebot und Nachfrage, nur Kurven oder Kaufkraft verändern sich. Die Subvention verschiebt die Angebotskurve nach rechts (Fachbuch Kap. 2.3). Eine Steuersenkung verbilligt das Angebot oder stärkt die Kaufkraft. Wohngeld ist eine Transferzahlung und stärkt die Kaufkraft. Beide setzen keinen Preis fest. Höchst-, Mindest- und festgelegte Preise sind politische Preise und schalten den Marktmechanismus ganz oder teilweise aus. Hinweis: Steuersenkung und Wohngeld sind nach der Definition auf Folie 13 abgeleitet. Eine Musterlösung der Lehrkraft liegt nicht vor.",
+    "k": "Staatliche Eingriffe",
+    "d": "hard",
+    "s": "LF6 2.3 · Klassenfolie",
+    "m": "Interleaving"
+   },
+   {
+    "t": "match",
+    "q": "Wozu greift der Staat ein? Ordne jeder Maßnahme das passende Ziel zu.",
+    "pairs": [
+     [
+      "Höchstpreis (z. B. für Mieten)",
+      "Nachfrager vor zu hohen Preisen schützen"
+     ],
+     [
+      "Mindestpreis (z. B. für Agrarprodukte)",
+      "Anbieter vor zu niedrigen Preisen schützen"
+     ],
+     [
+      "Verbrauchsteuer (z. B. Energiesteuer)",
+      "Zusätzliche Einnahmen für den Staat"
+     ],
+     [
+      "Subvention für Unternehmen",
+      "Unternehmen fördern und Arbeitsplätze sichern"
+     ],
+     [
+      "Wohngeld für Haushalte",
+      "Haushalte mit niedrigem Einkommen bei den Wohnkosten unterstützen"
+     ]
+    ],
+    "e": "Das Fachbuch (Kap. 2.3) nennt als Gründe: Nachfrager aus sozialpolitischen Gründen vor zu hohen Preisen schützen, Anbieter vor zu niedrigen Preisen schützen, zusätzliche Einnahmequellen für den Staat und Vorteile für heimische Unternehmen. Das Ziel der Subvention („Unternehmen fördern, Arbeitsplätze sichern“) steht auf Folie 12 (Klassenfolie). Das Ziel des Wohngelds ist abgeleitet: Es ist eine Transferzahlung des Staates an Privatpersonen (Fachbuch, Kapitel zur Umverteilung). Eine Musterlösung der Lehrkraft liegt nicht vor.",
+    "k": "Staatliche Eingriffe",
+    "d": "medium",
+    "s": "LF6 2.3 · Klassenfolie",
+    "m": "Chunking"
+   },
+   {
+    "t": "multi",
+    "q": "Welche Folgen können Subventionen für Unternehmen haben? Wähle alle richtigen Antworten.",
+    "a": [
+     "Die Produktion wird für die Unternehmen günstiger.",
+     "Es können Mitnahmeeffekte entstehen.",
+     "Es kann zu Wettbewerbsverzerrungen kommen.",
+     "Der Marktmechanismus wird ganz ausgeschaltet.",
+     "Es entsteht automatisch ein Nachfrageüberhang."
+    ],
+    "cs": [
+     0,
+     1,
+     2
+    ],
+    "e": "Lösung: günstigere Produktion, Mitnahmeeffekte, Wettbewerbsverzerrungen. Warum: Die Subvention verschiebt die Angebotskurve nach rechts: Die Menge steigt, der Preis sinkt (Kap. 2.3). Folie 12 nennt zusätzlich Mitnahmeeffekte und Wettbewerbsverzerrungen, also Vor- oder Nachteile gegenüber der Konkurrenz. Mitnahmeeffekt: Ein Unternehmen nimmt die Förderung mit, obwohl es auch ohne sie so gehandelt hätte (allgemeines Fachwissen, nicht aus dem konkreten Fachbuch geprüft). Abgrenzung: Die Subvention ist marktkonform, der Marktmechanismus bleibt erhalten. Ein Nachfrageüberhang entsteht bei einem Höchstpreis.",
+    "k": "Staatliche Eingriffe",
+    "d": "medium",
+    "s": "LF6 2.3 · Klassenfolie",
+    "m": "Chunking"
+   },
+   {
+    "t": "mc",
+    "q": "Ein Bundesland zahlt einem Callcenter-Betreiber einen Zuschuss, wenn er in einer strukturschwachen Region 200 neue Arbeitsplätze schafft. Wie ist die Maßnahme einzuordnen?",
+    "a": [
+     "Mindestpreis: nicht marktkonform, Ziel ist, Anbieter vor zu niedrigen Preisen zu schützen.",
+     "Höchstpreis: nicht marktkonform, Ziel ist, Nachfrager vor zu hohen Preisen zu schützen.",
+     "Verbrauchsteuer: marktkonform, Ziel sind zusätzliche Einnahmen für den Staat.",
+     "Subvention: marktkonform, Ziel sind Arbeitsplätze, Folge können Mitnahmeeffekte sein."
+    ],
+    "c": 3,
+    "e": "Lösung: Subvention. Warum: Der Staat gibt einem Unternehmen Geld, um Arbeitsplätze zu schaffen oder zu sichern. Ein Preis wird nicht festgelegt. Die Angebotskurve verschiebt sich nach rechts: marktkonform. Folgen: Die Produktion wird günstiger. Möglich sind aber auch Mitnahmeeffekte (der Betreiber hätte vielleicht auch ohne Zuschuss investiert) und Wettbewerbsverzerrungen gegenüber Callcentern ohne Zuschuss. Abgrenzung: Mindest- und Höchstpreis legen den Preis fest. Eine Verbrauchsteuer nimmt dem Unternehmen Geld und gibt keins. Der Fall ist ein eigenes Anwendungsbeispiel.",
+    "k": "Staatliche Eingriffe",
+    "d": "medium",
+    "s": "LF6 2.3",
+    "m": "Problembasiertes Lernen"
+   },
+   {
+    "t": "multi",
+    "q": "Der Staat legt für Mieten einen gesetzlichen Höchstpreis fest. Er liegt unter der Marktmiete. Welche Aussagen sind richtig? Wähle alle richtigen Antworten.",
+    "a": [
+     "Es wird mehr Wohnraum nachgefragt als angeboten: Nachfrageüberhang.",
+     "Es kann ein Schwarzmarkt entstehen.",
+     "Ziel ist, Mieter (Nachfrager) vor zu hohen Preisen zu schützen.",
+     "Die Maßnahme ist marktkonform, weil sich Angebot und Nachfrage weiter ausgleichen.",
+     "Es entsteht ein Angebotsüberhang an Wohnungen."
+    ],
+    "cs": [
+     0,
+     1,
+     2
+    ],
+    "e": "Lösung: Nachfrageüberhang, Schwarzmarkt, Mieterschutz. Warum: Ein Höchstpreis liegt unter dem Marktpreis. Mehr Menschen fragen Wohnungen nach, weniger Eigentümer bieten an (Kap. 2.3). Es bildet sich oft ein Schwarzmarkt, der zu marktkonformen Preisen ausgleicht. Das Ziel ist sozialpolitisch: Nachfrager vor zu hohen Preisen schützen. Abgrenzung: Der Höchstpreis ist nicht marktkonform, der Preis wird von außen vorgegeben. Ein Angebotsüberhang gehört zum Mindestpreis. Das Beispiel Miete stammt von Folie 11. Die Folgen sind aus dem Fachbuch-Abschnitt zum Höchstpreis abgeleitet.",
+    "k": "Staatliche Eingriffe",
+    "d": "medium",
+    "s": "LF6 2.3 · Klassenfolie",
+    "m": "Fehler finden"
+   },
+   {
+    "t": "mc",
+    "q": "Der Staat will erneuerbare Energien fördern. Variante 1: Er zahlt Betreibern von Solaranlagen einen Zuschuss. Variante 2: Er schreibt vor, dass der Strom aus diesen Anlagen mindestens zu einem festgelegten, hohen Preis abgenommen werden muss. Welche Einordnung stimmt?",
+    "a": [
+     "Variante 1: Subvention (marktkonform). Variante 2: Mindestpreis (nicht marktkonform).",
+     "Beide Varianten sind marktkonform, weil sie dem Klimaschutz dienen und Anlagen fördern.",
+     "Variante 1: Höchstpreis (nicht marktkonform). Variante 2: Subvention (marktkonform).",
+     "Beide Varianten sind nicht marktkonform, weil der Staat überhaupt eingreift und zahlt."
+    ],
+    "c": 0,
+    "e": "Lösung: Zuschuss = Subvention (marktkonform), vorgeschriebener Mindestabnahmepreis = Mindestpreis (nicht marktkonform). Warum: Der Zuschuss verschiebt die Angebotskurve nach rechts, der Preis bildet sich weiter über Angebot und Nachfrage. Ein vorgeschriebener Preis über dem Marktpreis legt den Preis von außen fest und schaltet den Marktmechanismus teilweise aus. Abgrenzung: „Der Staat greift ein“ macht eine Maßnahme nicht automatisch nicht marktkonform. Entscheidend ist, ob der Preis vorgegeben wird. Hinweis: Auf Folie 11 steht nur „Förderung erneuerbarer Energien“ ohne Angabe der Form. Beide Einordnungen sind abgeleitet. Welche Form die Lehrkraft meint, ist offen.",
+    "k": "Staatliche Eingriffe",
+    "d": "hard",
+    "s": "LF6 2.3 · Klassenfolie",
+    "m": "Kontrastierende Fälle"
+   },
+   {
+    "t": "multi",
+    "q": "Welche Gründe führen zu einem KÄUFERmarkt? Wähle alle richtigen Antworten.",
+    "a": [
+     "Das Angebot übersteigt die Nachfrage.",
+     "Der Bedarf ist nicht dringlich, weil man den Kauf verschieben kann.",
+     "Der Käufer ist vom Verkäufer abhängig.",
+     "Der Kunde hat höhere Fach- und Marktkenntnisse als der Verkäufer.",
+     "Eine dritte Partei, z. B. eine Versicherung, bezahlt die Ware."
+    ],
+    "cs": [
+     0,
+     1,
+     3
+    ],
+    "e": "Lösung: Angebot größer als Nachfrage, nicht dringlicher Bedarf, besser informierter Käufer. Warum: Im Käufermarkt steht der Käufer in der günstigeren Verhandlungsposition. Das ist der Fall, wenn er warten kann, die Auswahl hat und sich auskennt. Abgrenzung: Abhängigkeit des Käufers und Bezahlung durch Dritte (z. B. Versicherung) sprechen für einen Verkäufermarkt. Quelle: Käufermarkt/Verkäufermarkt-Blatt (Klassenblatt). Das Fachbuch (Kap. 2.1) nennt als Kern: Angebot größer als Nachfrage.",
+    "k": "Funktion des Marktes",
+    "d": "medium",
+    "s": "LF6 2.1 · Klassenblatt",
+    "m": "Kontrastierende Fälle"
+   },
+   {
+    "t": "mc",
+    "q": "Dein Auto bleibt nachts auf der Autobahn liegen. Du brauchst sofort einen Abschleppdienst. In der Gegend gibt es mehrere Anbieter. Welche Marktsituation liegt vor?",
+    "a": [
+     "Käufermarkt, weil du als Kunde über Preis und Bedingungen bestimmen kannst.",
+     "Käufermarkt, weil es mehrere Anbieter gibt und du den besten auswählen kannst.",
+     "Verkäufermarkt, weil der Bedarf dringlich ist und du kaum verhandeln kannst.",
+     "Gleichgewicht, weil der Preis für Abschleppdienste ohnehin schon feststeht."
+    ],
+    "c": 2,
+    "e": "Lösung: Verkäufermarkt. Warum: Der Bedarf ist dringlich (Unfallhilfe) und kann nicht verschoben werden. Der Verkäufer ist in der besseren Verhandlungsposition und kann Preis und Bedingungen eher vorgeben. Abgrenzung: Die Zahl der Anbieter allein entscheidet nicht. Dringlichkeit und Abhängigkeit können die Macht zum Verkäufer verschieben. Quelle: Klassenblatt (dringlicher Bedarf, z. B. Unfallhilfe). Der Fall ist ein eigenes Beispiel.",
+    "k": "Funktion des Marktes",
+    "d": "medium",
+    "s": "LF6 2.1 · Klassenblatt",
+    "m": "Problembasiertes Lernen"
+   },
+   {
+    "t": "multi",
+    "q": "Käufermarkt und Verkäufermarkt zeigen, wer die Vertragsbedingungen bestimmt. Welche Punkte gehören zu den Vertragsbedingungen? Wähle alle richtigen Antworten.",
+    "a": [
+     "Preisnachlässe",
+     "Zahlungsbedingungen",
+     "Lieferbedingungen",
+     "Handelszeiten und Handelsorte",
+     "Einkommensteuer des Verkäufers",
+     "Rechtsform des Verkäufers (GmbH oder AG)"
+    ],
+    "cs": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "e": "Lösung: Preisnachlässe, Zahlungs- und Lieferbedingungen sowie Handelszeiten und Handelsorte. Warum: Käufer- und Verkäufermarkt sagen, wer diese Vertragsbedingungen festlegen kann: der Käufer (Käufermarkt) oder der Verkäufer (Verkäufermarkt). Steuern und Rechtsform des Verkäufers gehören nicht dazu. Die Aufzählung stammt aus dem Käufermarkt/Verkäufermarkt-Blatt (Klassenblatt), nicht aus dem Fachbuch.",
+    "k": "Funktion des Marktes",
+    "d": "easy",
+    "s": "LF6 2.1 · Klassenblatt",
+    "m": "Chunking"
+   },
+   {
+    "t": "tf",
+    "q": "Tom sagt: „Bei Deflation lohnt es sich, Ware möglichst früh zu kaufen, weil das Geld weniger wert wird. Das stärkt den Verkäufer.“ Stimmt das?",
+    "v": false,
+    "e": "Falsch. Bei Deflation sinken die Preise, das Geld gewinnt gegenüber der Ware an Wert. Dann ist es vorteilhaft, die Ware möglichst spät oder gar nicht zu kaufen. Geld ist begehrter als Ware, und das stärkt den Käufer (Käufermarkt). Quelle: Käufermarkt/Verkäufermarkt-Blatt (Klassenblatt). Deflation und Inflation erklärt das Fachbuch im Kapitel zum Preisniveau.",
+    "k": "Funktion des Marktes",
+    "d": "medium",
+    "s": "LF6 2.1 · Klassenblatt",
+    "m": "Fehler finden"
    }
   ]
  },
