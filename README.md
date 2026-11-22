@@ -109,7 +109,7 @@ Details und das Feldschema stehen in [`graph/README.md`](graph/README.md).
 
 ## Inhalte der Lernecke
 
-**9 Lernfelder (LF1–LF9), 238 Themen, 450 Flashcards, 2.162 Aufgaben** (Kaufleute für
+**9 Lernfelder (LF1–LF9), 238 Themen, 450 Flashcards, 2.175 Aufgaben** (Kaufleute für
 Dialogmarketing). Bearbeitet wird in [`content/lernfelder/`](content/lernfelder/README.md),
 gebaut mit `npm run lern`.
 
@@ -120,7 +120,7 @@ Zuordnungsfragen mussten früher als Flashcards mitlaufen, weil das Quiz sie
 nicht darstellen konnte — dafür gibt es jetzt eigene Typen. Das ist der
 Grund, warum die Kartenzahl von 528 auf 250 gesunken und die Aufgabenzahl
 von 299 auf 606 gestiegen ist: derselbe Stoff, in der passenden Form. LF1–LF3
-sind seither überarbeitet, LF6–LF9 neu hinzugekommen (je 277–316 Aufgaben mit
+sind seither überarbeitet, LF6–LF9 neu hinzugekommen (je 282–316 Aufgaben mit
 14 Lernmethoden, 50 Karten). Die Zwischenprüfung umfasst weiterhin LF1–LF5;
 für LF6–LF9 liefert `themengebiet()` bewusst `null`.
 
