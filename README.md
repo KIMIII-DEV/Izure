@@ -51,6 +51,9 @@ src/motion.js               Scroll-Reveals, Typewriter, Navigation
 private/index.html          Private Layer (eigenes Dokument)
 private/private.css         Oberfläche des Private Layers
 private/ios-core/           Tokens und Inter aus dem Design System iOS Core v4.1
+private/desktop.css         Schreibtisch: Hintergrund, Menüleiste, Dock, Fenster, Widgets
+private/src/desktop.js      Schreibtisch-Rahmen um die Ansichten, Uhr, Rückmeldungen
+private/src/game.js         Level, XP, Tagesziele und Abzeichen (lokal)
 private/src/boot.js         Wurzelelement, Abmelden
 private/src/graph-data.js   erzeugt aus graph/ — nicht von Hand ändern
 private/src/graph-core.js   Graph: Modell, Kanten, Suche
@@ -174,6 +177,8 @@ und danebenliegt, bekommt die Aufgabe bevorzugt zurück.
 Der Fortschrittsbalken zeigt den Anteil der Aufgaben, die in diesem Sinne
 sitzen, gemittelt mit dem besten Kartendurchlauf. Er kann fallen. Das ist
 Absicht: ein Wert, der nur steigt, sagt nichts über den Wissensstand.
+
+Level und XP (`izure.game.v1`) zählen Arbeit statt Wissen: jede Antwort, jeder Kartendurchlauf und jede Prüfung bringt XP, die nie fallen. Was sitzt, entscheidet weiter die Lernmechanik.
 
 Alles liegt im `localStorage` (`izure.learn.v3` für den Aufgabenzustand,
 `izure.privat.progress` für die Karten, `izure.pruefung.v1` für den
