@@ -1,9 +1,10 @@
 /* Erzeugt von scripts/build-lernfelder.mjs — nicht von Hand ändern.
    Quelle: content/lernfelder/c1.js–c9.js (Karten, Aufgaben)
+           content/lernfelder/klausur.js (Klausurumfang)
            content/lernfelder/themen.js  (Themen, Lernfeldnamen)
    Neu bauen mit: npm run lern
 
-   window.LF = [{ code, name, themen, cards, quiz }]
+   window.LF = [{ code, name, themen, cards, quiz, klausur? }]
    Aufgabentypen: mc · multi · tf · cloze · type · calc · order · match · odd */
 
 window.LF = [
@@ -17988,7 +17989,10 @@ window.LF = [
     "d": "easy",
     "s": "LF4 6"
    }
-  ]
+  ],
+  "klausur": {
+   "themen": false
+  }
  },
  {
   "code": "05",
@@ -20470,7 +20474,10 @@ window.LF = [
     "d": "medium",
     "s": "LF5 5.1"
    }
-  ]
+  ],
+  "klausur": {
+   "themen": false
+  }
  },
  {
   "code": "06",
@@ -27580,7 +27587,14 @@ window.LF = [
     "s": "LF6 2.1 · Klassenblatt",
     "m": "Fehler finden"
    }
-  ]
+  ],
+  "klausur": {
+   "umfang": [
+    "1",
+    "2"
+   ],
+   "quelle": "Checkliste KA 1: die 12 Kompetenzen liegen in Kapitel 1 und 2"
+  }
  },
  {
   "code": "07",
@@ -34365,7 +34379,17 @@ window.LF = [
     "s": "LF7 2.2",
     "m": "Konkrete Beispiele"
    }
-  ]
+  ],
+  "klausur": {
+   "umfang": [
+    "2.1",
+    "2.2",
+    "2.3",
+    "2.4.1",
+    "2.4.2"
+   ],
+   "quelle": "Klausurumfang laut Lücken-Übergabe: Kapitel 2.1 bis 2.4.2"
+  }
  },
  {
   "code": "08",
@@ -40665,7 +40689,14 @@ window.LF = [
     "s": "LF8 1.3.3",
     "m": "Problembasiertes Lernen"
    }
-  ]
+  ],
+  "klausur": {
+   "umfang": [
+    "1",
+    "2.1"
+   ],
+   "quelle": "abgeleitet aus dem Klausur-Abgleich (Kap. 1.2.2, 1.3.3, 1.4.3, 2.1.7) – bitte prüfen"
+  }
  },
  {
   "code": "09",

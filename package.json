@@ -14,7 +14,8 @@
     "lern": "node scripts/build-lernfelder.mjs && node scripts/build-pruefung.mjs",
     "test:learn": "node scripts/test-learn.mjs",
     "test:pruefung": "node scripts/test-pruefung.mjs",
-    "test": "npm run test:learn && npm run test:pruefung"
+    "test": "npm run test:learn && npm run test:pruefung && npm run test:klausur",
+    "test:klausur": "node scripts/test-klausur.mjs"
   },
   "devDependencies": {
     "vite": "^7.1.7",
