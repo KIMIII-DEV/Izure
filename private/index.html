@@ -317,6 +317,13 @@
 <div class="dgrid">
 <section class="panel" style="--i:0">
 <div class="chd"><span class="ico"><svg width="15" height="15" viewBox="0 0 24 24"><use href="#i-book"></use></svg></span><h2>Themen</h2><span class="x" id="thCount">—</span></div>
+<div class="kbar" id="kbar">
+<div class="kseg" role="group" aria-label="Lernumfang">
+<button class="kopt" type="button" data-m="pruefung" aria-pressed="true"><b>Prüfung</b><small>alle Aufgaben</small></button>
+<button class="kopt" type="button" data-m="klausur" aria-pressed="false"><b>Klausur</b><small>nächste Klausur</small></button>
+</div>
+<div class="kline"><span class="kinfo" id="kinfo">—</span><button class="klink" id="kedit" type="button" hidden>Umfang festlegen</button></div>
+</div>
 <div class="thlist scry" id="thlist"></div>
 <div class="modes" id="modes">
 <button class="mode on" data-tab="cards"><svg width="17" height="17" viewBox="0 0 24 24"><use href="#i-cards"></use></svg><span>Flashcards<small id="mCards">—</small></span></button>
@@ -328,6 +335,19 @@
 <div id="practice" class="prwrap"></div>
 </section>
 </div>
+<dialog class="kdlg" id="kdlg" aria-labelledby="kdT">
+<h2 id="kdT">Klausurumfang festlegen</h2>
+<p class="kd-sub" id="kdSub">—</p>
+<div class="kd-tools">
+<button class="pill" type="button" id="kdAll">Alle</button>
+<button class="pill" type="button" id="kdNone">Keine</button>
+<button class="pill" type="button" id="kdPreset" hidden>Vorschlag</button>
+</div>
+<div class="kd-list" id="kdList" role="group" aria-label="Kapitel"></div>
+<div class="kd-foot"><span class="mono" id="kdCount">—</span>
+<button class="btn ghost sm" type="button" id="kdCancel">Abbrechen</button>
+<button class="btn sm" type="button" id="kdOk">Übernehmen</button></div>
+</dialog>
 </section>
 
 <!-- ══ VIEW · ZWISCHENPRÜFUNG ══ -->
@@ -414,6 +434,7 @@
 <script type="module" src="/private/src/lern-data.js"></script>
 <script type="module" src="/private/src/zp-data.js"></script>
 <script type="module" src="/private/src/learn.js"></script>
+<script type="module" src="/private/src/klausur.js"></script>
 <script type="module" src="/private/src/progress.js"></script>
 <script type="module" src="/private/src/news.js"></script>
 <script type="module" src="/private/src/widgets.js"></script>

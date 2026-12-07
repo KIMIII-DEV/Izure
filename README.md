@@ -8,7 +8,7 @@ Zwei Layer, ein Cloudflare Worker. Ersetzt die Vorgängerversion
   Abschnitte in derselben Seite und werden über `#privacy`, `#terms` und
   `#imprint` eingeblendet.
 - **Private Layer** (`/private/`) — eigenes Dokument, eigene Bundles.
-  Dashboard mit Lernecke (Themen, Flashcards, Quiz, Klausur),
+  Dashboard mit Lernecke (Themen, Flashcards, Quiz — wahlweise für die Klausur oder die ganze Prüfung),
   Wissensgraph, Wetter, Nachrichten, Pomodoro, Ambiance und Einstellungen.
   Erreichbar nur nach Anmeldung.
 
@@ -58,6 +58,7 @@ private/src/graph-view.js   Graph: Darstellung, Detailfläche
 private/src/lern-data.js    erzeugt aus content/lernfelder/ — nicht ändern
 private/src/zp-data.js      erzeugt aus content/pruefung/ — nicht ändern
 private/src/learn.js        Lernmechanik: Auswahl, Mischung, Bewertung, Leitner
+private/src/klausur.js      Lernumfang je Lernfeld: Prüfung (alles) oder Klausur
 private/src/items.js        Darstellung einer Aufgabe — alle neun Typen
 private/src/pruefung.js     Zwischenprüfung: Themengebiete, Bogen, Bewertung
 private/src/pruefung-ui.js  Zwischenprüfung: Start, Bogen, Auswertung
@@ -68,7 +69,7 @@ private/src/v2.js           Punchy, Wetter-Ansicht, Nachrichten-Ansicht
 private/src/v2-shell.js     Router, Dashboard, Pomodoro, Ambiance, Einstellungen
 private/src/practice.js     Themen, Flashcards, Quiz
 
-content/lernfelder/         Karten und Aufgaben als bearbeitbare Quellen
+content/lernfelder/         Karten, Aufgaben, Themen und Klausurumfang (klausur.js)
 content/pruefung/           Prüfungssätze der Zwischenprüfung (5 Nachbauten + Übungssatz)
 graph/                      Wissens-Vault als Markdown (siehe unten)
 scripts/build-lernfelder.mjs  content/lernfelder/ → private/src/lern-data.js
@@ -76,6 +77,7 @@ scripts/build-pruefung.mjs  content/pruefung/ → private/src/zp-data.js
 scripts/build-graph.mjs     graph/ → graph/META/graph.json + graph-data.js
 scripts/test-learn.mjs      Funktionstests der Lernmechanik
 scripts/test-pruefung.mjs   Funktionstests der Zwischenprüfung
+scripts/test-klausur.mjs    Funktionstests des Lernumfangs Prüfung/Klausur
 
 worker/index.ts             Zugang, Sicherheits-Header, API-Proxys
 wrangler.jsonc              Cloudflare-Konfiguration
@@ -124,6 +126,28 @@ von 299 auf 606 gestiegen ist: derselbe Stoff, in der passenden Form. LF1–LF3
 sind seither überarbeitet, LF6–LF9 neu hinzugekommen (je 282–316 Aufgaben mit
 14 Lernmethoden, 50 Karten). Die Zwischenprüfung umfasst weiterhin LF1–LF5;
 für LF6–LF9 liefert `themengebiet()` bewusst `null`.
+
+### Prüfung oder Klausur
+
+Jedes Lernfeld hat zwei Umfänge, umschaltbar über der Themenliste:
+
+- **Prüfung** (Standard): alle Aufgaben des Lernfelds.
+- **Klausur**: nur die Kapitel, die in der nächsten Klausur dran sind. Das
+  Quiz zieht dann ausschließlich aus diesen Kapiteln, die Themenliste zeigt
+  nur die passenden Themen, und die Auswertung zeigt den Pool im Umfang.
+
+Der Klausurumfang ist eine Menge von Kapitelnummern (die aus dem Feld `s`
+jeder Aufgabe, z. B. `LF7 2.4.2`; „2.4“ schließt 2.4.1, 2.4.2 … ein). Über
+„Umfang festlegen“ hakt man die Kapitel ab; die Auswahl liegt im
+`localStorage` (`izure.klausur.v1`) und hat Vorrang. Einen **Vorschlag**
+liefert `content/lernfelder/klausur.js` — dort sind LF6, LF7 und LF8
+vorbelegt (Quelle steht in der App); für die übrigen fragt die App beim ersten
+Wechsel auf „Klausur“ nach dem Umfang. Der Lernstand eines Lernfelds zählt
+immer alle Aufgaben, auch nach einer Klausurrunde.
+
+Grenzen: Flashcards tragen keine Kapitelnummer und bleiben vollständig. Bei
+LF4 und LF5 folgen die Themennummern einer anderen Zählung als die Aufgaben;
+dort filtert die Klausur nur das Quiz (`themen: false` in `klausur.js`).
 
 ### Warum man sich hier nichts auswendig merken kann
 
@@ -248,7 +272,7 @@ npm run dev        # nur statische Seiten
 npm run cf:dev     # mit Worker (Login/APIs), DEV_BYPASS aktiv
 npm run lern       # Karten und Aufgaben neu bauen, Schema prüfen
 npm run graph      # Vault neu einlesen
-npm test           # Funktionstests: Lernmechanik und Zwischenprüfung
+npm test           # Funktionstests: Lernmechanik, Zwischenprüfung, Lernumfang
 npm run build
 ```
 

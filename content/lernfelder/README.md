@@ -8,6 +8,7 @@ jedem Build überschrieben — Änderungen darin sind beim nächsten
 ```
 c1.js … c9.js   Karten und Aufgaben je Lernfeld (LF4/5 mit je 107/117 Aufgaben)
 themen.js       Themen des Lernen-Tabs + amtliche Lernfeldnamen
+klausur.js      Klausurumfang je Lernfeld (Vorschlag für „Klausur“ statt „Prüfung“)
 ```
 
 Nach jeder Änderung:

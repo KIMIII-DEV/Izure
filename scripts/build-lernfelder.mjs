@@ -22,6 +22,7 @@ const OUT = path.join(ROOT, 'private', 'src', 'lern-data.js');
 const load = async (f) => (await import(pathToFileURL(path.join(SRC, f)).href)).default;
 const META = await load('themen.js');
 const themenOf = (code) => (META[code] || {}).themen || [];
+const KLAUSUR = await load('klausur.js');
 
 /* Der Rahmenlehrplan-Name hat Vorrang vor dem Arbeitstitel im Inhaltspaket:
    „Informations- und kommunikationstechnische Systeme nutzen“ steht so im
@@ -103,21 +104,45 @@ for (const p of packs) {
 }
 
 /* ── Ausgabe bauen ── */
-const LF = packs.map(p => ({
-  code: p.code,
-  name: nameOf(p.code, p.name),
-  themen: themenOf(p.code),
-  cards: p.cards,
-  quiz: p.quiz
-}));
+/* Kapitelnummern einer Aufgabe aus dem Feld `s` — dieselbe Regel wie in
+   private/src/klausur.js: „LF6 1.1 · Klassenblatt“ → 1.1, „LF4 5/6“ → 5, 6. */
+const chaptersOf = (s) => String(s || '').replace(/^LF\d+\s*/, '').split('·')[0]
+  .split('/').map(x => x.trim()).filter(x => /^\d+(\.\d+)*$/.test(x));
+
+const LF = packs.map(p => {
+  const lf = {
+    code: p.code,
+    name: nameOf(p.code, p.name),
+    themen: themenOf(p.code),
+    cards: p.cards,
+    quiz: p.quiz
+  };
+  const k = KLAUSUR[p.code];
+  if (k) {
+    const have = new Set(p.quiz.flatMap(q => chaptersOf(q.s)));
+    (k.umfang || []).forEach(u => {
+      if (![...have].some(c => c === u || c.startsWith(u + '.')))
+        errors.push(`LF${p.code} Klausurumfang „${u}“: kein Kapitel mit dieser Nummer in den Aufgaben`);
+    });
+    lf.klausur = {};
+    if (k.umfang && k.umfang.length) lf.klausur.umfang = k.umfang;
+    if (k.themen === false) lf.klausur.themen = false;
+    if (k.quelle) lf.klausur.quelle = k.quelle;
+  }
+  return lf;
+});
+Object.keys(KLAUSUR).forEach(c => {
+  if (!packs.some(p => p.code === c)) errors.push(`klausur.js: Lernfeld „${c}“ gibt es nicht`);
+});
 
 const header =
 `/* Erzeugt von scripts/build-lernfelder.mjs — nicht von Hand ändern.
    Quelle: content/lernfelder/c1.js–c9.js (Karten, Aufgaben)
+           content/lernfelder/klausur.js (Klausurumfang)
            content/lernfelder/themen.js  (Themen, Lernfeldnamen)
    Neu bauen mit: npm run lern
 
-   window.LF = [{ code, name, themen, cards, quiz }]
+   window.LF = [{ code, name, themen, cards, quiz, klausur? }]
    Aufgabentypen: mc · multi · tf · cloze · type · calc · order · match · odd */\n\n`;
 
 fs.writeFileSync(OUT, header + 'window.LF = ' + JSON.stringify(LF, null, 1) + ';\n');

@@ -1,27 +1,29 @@
 /* ── private/practice.js ── */
-/* Privat Layer · Lernfeld — Themen, Flashcards, Quiz, Klausur.
+/* Privat Layer · Lernfeld — Themen, Flashcards, Quiz.
 
-   Quiz und Klausur laufen über window.LEARN (private/learn.js): das
-   Ziehen der Runde, das Mischen der Optionen und die Bewertung stehen
-   dort, hier steht nur die Darstellung. Diese Trennung ist der Grund,
-   warum die Mechanik ohne Browser testbar ist (npm run test:learn).
+   Das Quiz läuft über window.LEARN (private/learn.js): das Ziehen der
+   Runde, das Mischen der Optionen und die Bewertung stehen dort, hier steht
+   nur die Darstellung. Diese Trennung ist der Grund, warum die Mechanik ohne
+   Browser testbar ist (npm run test:learn).
+
+   Je Lernfeld gibt es zwei Umfänge (private/klausur.js, npm run
+   test:klausur): „Prüfung“ = alle Aufgaben, „Klausur“ = nur die Kapitel der
+   nächsten Klausur. Der Umfang gilt für Quiz und Themenliste; die
+   Flashcards tragen keine Kapitelnummer und bleiben vollständig.
 
    Neun Aufgabentypen: mc · multi · tf · cloze · type · calc · order ·
    match · odd. Sie teilen sich einen Körper-Renderer und eine
-   Verdrahtung, weil Quiz und Klausur dieselben Aufgaben anzeigen — nur
-   die Klausur hält die Rückmeldung bis zum Ende zurück. */
+   Verdrahtung mit der Zwischenprüfung. */
 (function(){
 var $=window.$q,$$=window.$qa,LF=window.LF||[];
-var cur=null,tab='cards';
+var cur=null,tab='cards',K=window.KLAUSUR,ks=null;
 /* Die Darstellung der Aufgaben selbst steht in items.js — sie wird auch von
    der Zwischenprüfung gebraucht. */
 var IT=window.ITEMS,
     body=IT.body, wire=IT.wire, markBody=IT.markBody,
     answerText=IT.answerText, solutionText=IT.solutionText, tagRow=IT.tagRow;
 
-/* Aufgaben je Quizrunde — der Rest des Pools rotiert nach. Eine Klausur je
-   Lernfeld gibt es nicht mehr: geprüft wird in der Zwischenprüfung über alle
-   Lernfelder hinweg, so wie in der echten Prüfung auch. */
+/* Aufgaben je Quizrunde — der Rest des Pools rotiert nach. */
 var QUIZ_N=25;
 
 var esc=IT.esc;
@@ -60,19 +62,22 @@ function topicBody(t){
   return html;
 }
 
-/* ─────────── Lernfeld öffnen ─────────── */
-window.openLF=function(i){
-  cur=LF[i];tab='cards';
-  var pool=cur.quiz||[];
-  $('#lfTitle').textContent='LF '+cur.code+' — '+cur.name;
-  $('#lfSub').textContent=cur.themen.length+' Themen · '+cur.cards.length+' Flashcards · '+pool.length+' Aufgaben · '+cur.state;
-  $('#lfProg').textContent=cur.pct+' %';
-  $('#thCount').textContent=cur.themen.length+' Einträge';
-  $('#mCards').textContent=cur.cards.length+' Karten';
-  $('#mQuiz').textContent=Math.min(QUIZ_N,pool.length)+' aus '+pool.length;
-  $('#thlist').innerHTML=cur.themen.map(function(t,n){
+/* ─────────── Umfang: Prüfung oder Klausur ─────────── */
+/* Aufgaben im gewählten Umfang. „Prüfung“ = alle, „Klausur“ = nur die Kapitel
+   der nächsten Klausur. */
+function pool(){
+  if(!cur)return [];
+  if(ks.mode!=='klausur')return cur.quiz||[];
+  return K.filterQuiz(cur,ks.leaves);
+}
+
+function renderThemen(){
+  var all=cur.themen,list=all;
+  if(ks.mode==='klausur'&&ks.leaves.length)list=K.filterThemen(cur,ks.leaves);
+  $('#thCount').textContent=list.length===all.length?all.length+' Einträge':list.length+' von '+all.length;
+  $('#thlist').innerHTML=list.map(function(t,n){
     return '<div class="th"><button type="button" aria-expanded="false"><span class="n">'+(n<9?'0':'')+(n+1)+'</span>'+
-      esc(t.t)+(t.r==='high'?'<span class="rel" title="hohe Klausurrelevanz">Klausur</span>':'')+
+      esc(t.t)+(t.r==='high'?'<span class="rel" title="Schwerpunkt: hohe Prüfungsrelevanz">Wichtig</span>':'')+
       '<span class="pm"><i></i><b></b></span></button>'+
       // Der Text liegt in einer eigenen Hülle, weil die Aufklapp-Animation
       // über `grid-template-rows: 0fr → 1fr` läuft und dafür genau ein Kind
@@ -80,10 +85,58 @@ window.openLF=function(i){
       // lange Themen abgeschnitten.
       '<div class="a"><div class="ain">'+topicBody(t)+'</div></div></div>';
   }).join('');
+}
+
+/* Kurzschrift für den gewählten Umfang: „2.1–2.3, 2.4.2“ wird als die
+   kleinste Liste ganzer Kapitel gezeigt, z. B. „1, 2.1“. */
+function scopeText(){
+  var cov=K.cover(cur,ks.leaves);
+  return 'Kap. '+(cov.length>5?cov.slice(0,5).join(", ")+" +"+(cov.length-5):cov.join(', '));
+}
+
+function renderBar(){
+  var all=(cur.quiz||[]).length,k=ks.mode==='klausur',p=pool().length;
+  $$('#kbar .kopt').forEach(function(b){b.setAttribute('aria-pressed',String((b.dataset.m==='klausur')===k))});
+  var info;
+  if(!k)info='Alle '+all+' Aufgaben';
+  else if(!ks.leaves.length)info='Noch kein Klausurumfang festgelegt';
+  else info=scopeText()+' · '+p+' von '+all+' Aufgaben'+(ks.custom?'':' · Vorschlag')+
+    (tab==='cards'?' · Flashcards immer vollständig':'');
+  $('#kinfo').textContent=info;
+  var ed=$('#kedit');ed.hidden=!k;
+  ed.textContent=ks.leaves.length?'Umfang ändern':'Umfang festlegen';
+  $('#mQuiz').textContent=Math.min(QUIZ_N,p)+' aus '+p;
+}
+
+function refreshScope(){
+  renderBar();renderThemen();
+  reset();render();
+}
+
+window.openLF=function(i){
+  cur=LF[i];tab='cards';
+  ks=K.get(cur);
+  $('#lfTitle').textContent='LF '+cur.code+' — '+cur.name;
+  $('#lfSub').textContent=cur.themen.length+' Themen · '+cur.cards.length+' Flashcards · '+(cur.quiz||[]).length+' Aufgaben · '+cur.state;
+  $('#lfProg').textContent=cur.pct+' %';
+  $('#mCards').textContent=cur.cards.length+' Karten';
+  $('#prTitle').textContent='Flashcards';
+  renderBar();renderThemen();
   $$('#modes .mode').forEach(function(b){b.classList.toggle('on',b.dataset.tab==='cards')});
   reset();render();
   window.goView('lf');
 };
+
+$$('#kbar .kopt').forEach(function(b){
+  b.addEventListener('click',function(){
+    var m=b.dataset.m;
+    if(!cur||ks.mode===m)return;
+    K.setMode(cur,m);ks=K.get(cur);
+    refreshScope();
+    if(m==='klausur'&&!ks.leaves.length)openDlg();
+  });
+});
+$('#kedit').addEventListener('click',function(){openDlg()});
 
 $('#thlist').addEventListener('click',function(e){
   var b=e.target.closest('.th > button');if(!b)return;
@@ -117,6 +170,7 @@ function goTab(name){
   tab=name;
   $$('#modes .mode').forEach(function(x){x.classList.toggle('on',x.dataset.tab===name)});
   $('#prTitle').textContent=name==='cards'?'Flashcards':'Quiz';
+  renderBar();
   reset();render();
 }
 
@@ -159,7 +213,7 @@ function cards(){
   '<div class="prbar"><i id="pb"></i></div>'+
   '<div class="deck">'+
     '<span class="ghost2 g2"></span><span class="ghost2 g1"></span>'+
-    '<div class="fc" id="fc" tabindex="0" role="button" aria-label="Karte umdrehen">'+
+    '<div class="fc" id="fc" tabindex="0" role="button">'+
       '<div class="fcin">'+
         '<div class="fcf"><span class="hint">Frage '+(fi+1)+'/'+order.length+'</span><p>'+esc(c.f)+'</p><span class="tapme">Tippen zum Umdrehen</span></div>'+
         '<div class="fcb"><span class="hint">Antwort</span><p>'+esc(c.b)+'</p></div>'+
@@ -216,10 +270,26 @@ function cardsDone(){
 
 function quizRound(){
   if(!qItems.length){
-    qItems=window.LEARN.buildSession(cur.code,cur.quiz||[],QUIZ_N);
+    var p=pool();
+    if(!p.length)return quizEmpty();
+    qItems=window.LEARN.buildSession(cur.code,p,QUIZ_N);
     qi=0;qScore=0;qWrong=[];
   }
   quizItem();
+}
+
+/* Klausur gewählt, aber noch kein Umfang: erst festlegen lassen. */
+function quizEmpty(){
+  $('#prMeta').textContent='';
+  $('#practice').innerHTML='<div class="prdone start"><span class="mono">Klausur</span>'+
+    '<b>Umfang fehlt</b><span class="ds">Für dieses Lernfeld ist noch nicht festgelegt, welche Kapitel in der nächsten Klausur dran sind. '+
+    'Lege sie fest, dann kommen im Quiz nur diese Aufgaben.</span>'+
+    '<div class="dbtns"><button class="btn" id="qscope" type="button">Umfang festlegen</button>'+
+    '<button class="btn ghost" id="qall" type="button">Alle Aufgaben üben</button></div></div>';
+  $('#qscope').addEventListener('click',openDlg);
+  $('#qall').addEventListener('click',function(){
+    K.setMode(cur,'pruefung');ks=K.get(cur);refreshScope();
+  });
 }
 
 function quizItem(){
@@ -283,14 +353,17 @@ function quizCheck(it){
 function quizDone(){
   var p=$('#practice');
   window.LEARN.endSession(cur.code);
-  var st=window.LEARN.stats(cur.code,cur.quiz||[]),
+  /* Der Fortschritt des Lernfelds zählt immer alle Aufgaben, auch nach einer
+     Klausurrunde. Die Anzeige unten zeigt den Pool im gewählten Umfang. */
+  var full=window.LEARN.stats(cur.code,cur.quiz||[]),
+      st=ks.mode==='klausur'?window.LEARN.stats(cur.code,pool()):full,
       pct=qItems.length?Math.round(qScore/qItems.length*100):0;
-  if(window.PROGRESS&&window.PROGRESS.quiz)window.PROGRESS.quiz(cur.code,st.mastered,st.total);
+  if(window.PROGRESS&&window.PROGRESS.quiz)window.PROGRESS.quiz(cur.code,full.mastered,full.total);
   $('#prMeta').textContent='Auswertung';
   p.innerHTML='<div class="prdone scry"><span class="mono">Runde '+st.sessions+'</span><b>'+qScore+' / '+qItems.length+'</b>'+
     '<div class="ring2" style="--p:'+pct+'"><svg viewBox="0 0 100 100"><circle class="b" cx="50" cy="50" r="44"/>'+
       '<circle class="f" cx="50" cy="50" r="44" style="stroke-dashoffset:'+(276.5*(1-pct/100)).toFixed(1)+'"/></svg><em>'+pct+'%</em></div>'+
-    '<div class="poolbar"><span class="mono">Pool · LF '+cur.code+'</span><div class="pbars">'+
+    '<div class="poolbar"><span class="mono">Pool · LF '+cur.code+(ks.mode==='klausur'?' · Klausur':'')+'</span><div class="pbars">'+
       seg('sitzt',st.mastered,st.total,'ok')+
       seg('fällig',st.due,st.total,'due')+
       seg('neu',st.fresh,st.total,'new')+
@@ -309,5 +382,62 @@ function seg(label,v,total,cls){
   var p=total?Math.round(v/total*100):0;
   return '<div class="pseg '+cls+'"><i style="--w:'+p+'%"></i><span class="mono">'+label+' '+v+'</span></div>';
 }
+
+/* ═══════════ Klausurumfang festlegen ═══════════ */
+var dlg=$('#kdlg'),draft={},dtree=[],dOk=false;
+
+function draftLeaves(){return Object.keys(draft)}
+function openDlg(){
+  dtree=K.tree(cur);
+  draft={};ks.leaves.forEach(function(c){draft[c]=1});
+  var q=cur.klausur&&cur.klausur.quelle;
+  $('#kdSub').textContent='LF '+cur.code+': Welche Kapitel kommen in der nächsten Klausur dran? Hake sie an.'+
+    (q?' Vorschlag: '+q+'.':'');
+  $('#kdPreset').hidden=!K.preset(cur).length;
+  dOk=false;
+  $('#kdList').innerHTML=dtree.map(function(nd){
+    return '<label class="kd-row" style="--d:'+nd.depth+'"><input type="checkbox" data-c="'+esc(nd.c)+'">'+
+      '<span class="kd-n">'+esc(nd.c)+'</span><span class="kd-t">'+esc(nd.label)+'</span>'+
+      '<span class="kd-c">'+nd.n+'</span></label>';
+  }).join('');
+  syncDlg();
+  if(typeof dlg.showModal==='function')dlg.showModal();else dlg.setAttribute('open','');
+  var first=$('#kdList input');if(first)first.focus();
+}
+function syncDlg(){
+  dtree.forEach(function(nd){
+    var el=$('#kdList input[data-c="'+nd.c+'"]');if(!el)return;
+    var n=nd.leaves.filter(function(c){return draft[c]}).length;
+    el.checked=n===nd.leaves.length;
+    el.indeterminate=n>0&&n<nd.leaves.length;
+  });
+  var sel=draftLeaves(),
+      n=sel.length?K.filterQuiz(cur,sel).length:0;
+  $('#kdCount').textContent=n+' von '+(cur.quiz||[]).length+' Aufgaben';
+}
+$('#kdList').addEventListener('change',function(e){
+  var el=e.target.closest('input[data-c]');if(!el)return;
+  var nd=dtree.filter(function(x){return x.c===el.dataset.c})[0];if(!nd)return;
+  var all=nd.leaves.every(function(c){return draft[c]});
+  nd.leaves.forEach(function(c){if(all)delete draft[c];else draft[c]=1});
+  syncDlg();
+});
+$('#kdAll').addEventListener('click',function(){draft={};dtree.forEach(function(n){n.leaves.forEach(function(c){draft[c]=1})});syncDlg()});
+$('#kdNone').addEventListener('click',function(){draft={};syncDlg()});
+$('#kdPreset').addEventListener('click',function(){draft={};K.preset(cur).forEach(function(c){draft[c]=1});syncDlg()});
+$('#kdOk').addEventListener('click',function(){
+  dOk=true;
+  K.setScope(cur,draftLeaves());ks=K.get(cur);
+  dlg.close();
+  refreshScope();
+});
+$('#kdCancel').addEventListener('click',function(){dlg.close()});
+dlg.addEventListener('close',function(){
+  /* Abbruch ohne jeden Umfang: zurück zu „Prüfung“, statt eine leere Klausur
+     stehen zu lassen. */
+  if(!dOk&&cur&&ks.mode==='klausur'&&!ks.leaves.length){
+    K.setMode(cur,'pruefung');ks=K.get(cur);refreshScope();
+  }
+});
 
 })();
