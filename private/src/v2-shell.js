@@ -232,6 +232,10 @@ function apply(){
      durch. Mit dem Merker am Dokument deckt auch der Überzug beim Weiterziehen
      (Overscroll) in der richtigen Farbe. */
   document.documentElement.dataset.surface=cfg.surface;
+  /* iOS Core: Hell und Warm nutzen die hellen Tokens, Dunkel die dunklen;
+     bei erhöhtem Kontrast die -ic-Varianten. */
+  document.documentElement.dataset.theme=(cfg.surface==='dark'?'dark':'light')+
+    (matchMedia('(prefers-contrast: more)').matches?'-ic':'');
   PVROOT.dataset.density=cfg.density;
   PVROOT.dataset.motion=cfg.motion;
   $$('#setwrap [data-set]').forEach(function(g){
