@@ -32,5 +32,9 @@ export default {
   "08": {
     umfang: ["1", "2.1"],
     quelle: "abgeleitet aus dem Klausur-Abgleich (Kap. 1.2.2, 1.3.3, 1.4.3, 2.1.7) – bitte prüfen"
+  },
+  "09": {
+    umfang: ["1"],
+    quelle: "Checkliste „Projekte verstehen“ (KD 51): alle 9 Kompetenzen liegen in Kapitel 1"
   }
 };

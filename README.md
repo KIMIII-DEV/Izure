@@ -115,7 +115,7 @@ Details und das Feldschema stehen in [`graph/README.md`](graph/README.md).
 
 ## Inhalte der Lernecke
 
-**9 Lernfelder (LF1–LF9), 238 Themen, 450 Flashcards, 2.175 Aufgaben** (Kaufleute für
+**9 Lernfelder (LF1–LF9), 238 Themen, 450 Flashcards, 2.225 Aufgaben** (Kaufleute für
 Dialogmarketing). Bearbeitet wird in [`content/lernfelder/`](content/lernfelder/README.md),
 gebaut mit `npm run lern`.
 
@@ -126,7 +126,7 @@ Zuordnungsfragen mussten früher als Flashcards mitlaufen, weil das Quiz sie
 nicht darstellen konnte — dafür gibt es jetzt eigene Typen. Das ist der
 Grund, warum die Kartenzahl von 528 auf 250 gesunken und die Aufgabenzahl
 von 299 auf 606 gestiegen ist: derselbe Stoff, in der passenden Form. LF1–LF3
-sind seither überarbeitet, LF6–LF9 neu hinzugekommen (je 282–316 Aufgaben mit
+sind seither überarbeitet, LF6–LF9 neu hinzugekommen (je 290–332 Aufgaben mit
 14 Lernmethoden, 50 Karten). Die Zwischenprüfung umfasst weiterhin LF1–LF5;
 für LF6–LF9 liefert `themengebiet()` bewusst `null`.
 
@@ -143,7 +143,7 @@ Der Klausurumfang ist eine Menge von Kapitelnummern (die aus dem Feld `s`
 jeder Aufgabe, z. B. `LF7 2.4.2`; „2.4“ schließt 2.4.1, 2.4.2 … ein). Über
 „Umfang festlegen“ hakt man die Kapitel ab; die Auswahl liegt im
 `localStorage` (`izure.klausur.v1`) und hat Vorrang. Einen **Vorschlag**
-liefert `content/lernfelder/klausur.js` — dort sind LF6, LF7 und LF8
+liefert `content/lernfelder/klausur.js` — dort sind LF6, LF7, LF8 und LF9
 vorbelegt (Quelle steht in der App); für die übrigen fragt die App beim ersten
 Wechsel auf „Klausur“ nach dem Umfang. Der Lernstand eines Lernfelds zählt
 immer alle Aufgaben, auch nach einer Klausurrunde.
