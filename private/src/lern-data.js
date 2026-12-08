@@ -46999,7 +46999,1000 @@ window.LF = [
     "d": "hard",
     "s": "LF9 5.1",
     "m": "Problembasiertes Lernen"
+   },
+   {
+    "t": "match",
+    "q": "DIN-Merkmal oder Praxismerkmal? Ordne jede Beobachtung aus der Autohaus-Aktion dem passenden Merkmal zu.",
+    "pairs": [
+     [
+      "Die Aktion startet am 2. März und endet am 30. April.",
+      "Zeitliche Begrenzung (DIN-Merkmal)"
+     ],
+     [
+      "Es kommen mehrere Lösungsalternativen in Frage. Ihre Erfolgsaussichten müssen erst geprüft werden.",
+      "Komplex (Praxismerkmal)"
+     ],
+     [
+      "Die Aktion bindet viel Zeit, Personal und Geld.",
+      "Aufwendig (Praxismerkmal)"
+     ],
+     [
+      "Mitarbeiter aus Vertrieb, Backoffice und Callcenter tauschen sich laufend aus.",
+      "Teamarbeit (Praxismerkmal)"
+     ]
+    ],
+    "e": "Der definierte Start und das definierte Ende gehören zu den vier DIN-Merkmalen (zeitliche Begrenzung). Komplexität (mehrere Lösungsalternativen, Risiken), hoher Aufwand und Teamarbeit sind laut Fachbuch Merkmale aus der Praxis. Sie wiederholen sich meist, gehören aber nicht zur DIN-Definition. (Fachbuch S. 277)",
+    "k": "Projektmerkmale",
+    "d": "medium",
+    "s": "LF9 1.1",
+    "m": "Kontrastierende Fälle"
+   },
+   {
+    "t": "multi",
+    "q": "Die KommunikativAktiv KG plant eine Rückgewinnungsaktion für die Dialogfix GmbH. Welche Aussagen aus der Projektbeschreibung belegen ein Merkmal nach DIN 69901? Wähle alle richtigen.",
+    "a": [
+     "Die Aktion startet am 2. März und endet am 30. April.",
+     "Es sollen 2 000 ehemalige Kunden zurückgewonnen werden.",
+     "Im Team arbeiten Mitarbeiter aus drei Abteilungen eng zusammen.",
+     "Die Aktion bindet viel Personal und Geld.",
+     "Die Aktion hat ein eigenes Team und ein eigenes Ergebnis. Sie ist vom Tagesgeschäft getrennt."
+    ],
+    "cs": [
+     0,
+     1,
+     4
+    ],
+    "e": "Belege für DIN-Merkmale: Start und Ende (zeitliche Begrenzung), ein eindeutig formuliertes Ziel (klar definiertes Ziel) und eigenes Team mit eigenem Ergebnis (klare Abgrenzung). „Mitarbeiter aus verschiedenen Abteilungen“ ist Teamarbeit und „viel Personal und Geld“ ist Aufwand. Beides sind Merkmale aus der Praxis, aber keine DIN-Merkmale. (Fachbuch S. 277)",
+    "k": "Projektmerkmale",
+    "d": "hard",
+    "s": "LF9 1.1",
+    "m": "Kontrastierende Fälle"
+   },
+   {
+    "t": "tf",
+    "q": "Azubi Tom sagt: „Dieses Vorhaben ist sehr komplex und aufwendig. Es erfüllt zwar nur drei der vier DIN-Merkmale, aber das reicht für ein Projekt.“ Stimmt das?",
+    "v": false,
+    "e": "Falsch. Die DIN-Merkmale sind laut Fachbuch nötig, damit es sich um ein Projekt handelt, und sie sind abprüfbar. Komplexität und Aufwand sind nur Merkmale aus der Praxis. Sie können ein fehlendes DIN-Merkmal nicht ersetzen. (Fachbuch S. 277)",
+    "k": "Projektmerkmale",
+    "d": "medium",
+    "s": "LF9 1.1",
+    "m": "Fehler finden"
+   },
+   {
+    "t": "type",
+    "q": "Ein Projekt hat ein klar definiertes Ziel: ein eindeutig formuliertes Ziel, „welches … zu erreichen ist“. Ergänze die drei fehlenden Wörter aus dem Fachbuch.",
+    "ans": [
+     "unter allen Umständen",
+     "allen Umständen"
+    ],
+    "hint": "Das Ziel gilt, egal wie die Lage ist. Die Lösung hat drei Wörter.",
+    "e": "Merke dir den Wortlaut: Das Ziel ist eindeutig formuliert und „unter allen Umständen zu erreichen“. Das ist das zweite der vier DIN-Merkmale. (Fachbuch S. 277)",
+    "k": "Projektmerkmale",
+    "d": "medium",
+    "s": "LF9 1.1",
+    "m": "Generierungseffekt"
+   },
+   {
+    "t": "mc",
+    "q": "Warum bergen Projekte laut Fachbuch stets Risiken?",
+    "a": [
+     "Projekte sind sehr komplex. Meist kommen mehrere Lösungsalternativen in Betracht, deren Erfolgsaussichten erst geprüft werden müssen.",
+     "Jedes Projekt wird teurer als geplant.",
+     "Im Projektteam arbeiten Mitarbeiter verschiedener Abteilungen.",
+     "Projekte haben kein klar definiertes Ziel."
+    ],
+    "c": 0,
+    "e": "Die Risiken kommen aus der Komplexität. Es gibt viele zusammenhängende Faktoren und oft mehrere Lösungswege, deren Erfolgsaussichten zuerst geprüft werden müssen. Komplexität ist ein Merkmal aus der Praxis, kein DIN-Merkmal. (Fachbuch S. 277)",
+    "k": "Projektmerkmale",
+    "d": "medium",
+    "s": "LF9 1.1",
+    "m": "Elaboratives Befragen"
+   },
+   {
+    "t": "tf",
+    "q": "Azubi Julia sagt: „Projekte im Callcenter sind Non-Profit-Projekte, weil das Team nur Kundenaufträge abarbeitet.“ Stimmt das?",
+    "v": false,
+    "e": "Falsch. Projekte im Callcenter sind Wirtschaftsprojekte mit dem klaren Ziel, Gewinn zu erwirtschaften. Non-Profit-Projekte plant eine Organisation ohne kommerziellen Hintergrund, zum Beispiel ein Verein. Im Callcenter werden einzelne Kundenaufträge oder Telefonaktionen häufig als Projekte bezeichnet. (Fachbuch S. 279)",
+    "k": "Projektarten",
+    "d": "easy",
+    "s": "LF9 1.2",
+    "m": "Fehler finden"
+   },
+   {
+    "t": "odd",
+    "q": "Fremd-, Eigen- und Mischprojekt: Welche Aussage ist FALSCH?",
+    "a": [
+     "Ein Eigenprojekt hat einen Auftraggeber, der nicht zum ausführenden Unternehmen gehört.",
+     "Ein Fremdprojekt heißt auch externes Projekt oder Dienstleistungsprojekt.",
+     "Ein Eigenprojekt heißt auch Inhouse-Projekt.",
+     "Bei einem Mischprojekt lagert der Auftraggeber einen Teil der Aufgaben aus und erledigt einen Teil selbst."
+    ],
+    "c": 0,
+    "e": "Falsch ist die Aussage zum Eigenprojekt. Dort gehört der Auftraggeber zum ausführenden Unternehmen. Gehört der Auftraggeber nicht dazu, ist es ein Fremdprojekt (Outsourcing). Beim Mischprojekt arbeiten externe und interne Mitarbeiter gemeinsam. (Fachbuch S. 279–280)",
+    "k": "Projektarten",
+    "d": "medium",
+    "s": "LF9 1.2",
+    "m": "Fehler finden"
+   },
+   {
+    "t": "match",
+    "q": "Die KommunikativAktiv KG bearbeitet mehrere Aktionen zugleich. Ordne jede Situation der richtigen Aussage zu.",
+    "pairs": [
+     [
+      "Alle acht Agents arbeiten ausschließlich an der Autohaus-Aktion.",
+      "Vollzeitprojekt"
+     ],
+     [
+      "Die Agents bearbeiten die Aktion zusätzlich. Ihre sonstigen Tätigkeiten werden dafür reduziert.",
+      "Teilzeitprojekt"
+     ],
+     [
+      "Je nach Projektfortschritt werden Mitarbeiter ab- oder hinzugezogen, weil mehrere Projekte parallel laufen.",
+      "In der Praxis oft kombiniert"
+     ]
+    ],
+    "e": "Vollzeitprojekt: Projektarbeit ist die Hauptaufgabe, alle beschäftigen sich nur mit diesem Projekt. Teilzeitprojekt: Projektarbeit ist eine Zusatzaufgabe, die sonstigen Tätigkeiten werden reduziert. Praxistipp: Beide Arten werden oft kombiniert. Das verlangt hohen Organisationsaufwand von der Projektleitung und Flexibilität von den Mitarbeitern. (Fachbuch S. 280)",
+    "k": "Projektarten",
+    "d": "medium",
+    "s": "LF9 1.2",
+    "m": "Konkrete Beispiele"
+   },
+   {
+    "t": "match",
+    "q": "Ordne jedes Vorhaben aus dem Fachbuch der richtigen Projektart zu.",
+    "pairs": [
+     [
+      "Einführung eines neuen Prämienmodells",
+      "Organisationsprojekt"
+     ],
+     [
+      "Entwicklung eines neuen Impfstoffes",
+      "FuE-Projekt"
+     ],
+     [
+      "Kauf eines größeren Bürogebäudes",
+      "Investitionsprojekt"
+     ],
+     [
+      "Bau einer Bewässerungsanlage in Äthiopien",
+      "Non-Profit-Projekt"
+     ]
+    ],
+    "e": "Prämienmodell: organisatorische Prozesse im Unternehmen planen und umsetzen = Organisationsprojekt. Impfstoff: neue Erkenntnisse und Produkte, Inhalt oft nicht exakt definiert = FuE-Projekt. Bürogebäude: Geld für Sachanlagen = Investitionsprojekt. Bewässerungsanlage: Organisation ohne kommerziellen Hintergrund = Non-Profit-Projekt (Entwicklungsprojekt). (Fachbuch S. 278)",
+    "k": "Projektarten",
+    "d": "medium",
+    "s": "LF9 1.2",
+    "m": "Interleaving"
+   },
+   {
+    "t": "multi",
+    "q": "Was gilt für die Grenzen des Phasenmodells? Wähle alle richtigen Aussagen.",
+    "a": [
+     "Es ist nur ein Modell, in dem die Wirklichkeit vereinfacht wird.",
+     "Es ist nur ein grober Plan und kann den tatsächlichen Ablauf nie vollständig im Voraus abbilden.",
+     "Es muss bei veränderten Umständen angepasst werden.",
+     "Es ist für Projekte im Callcenter unbrauchbar.",
+     "Es sagt den Ablauf genau voraus und darf nicht verändert werden."
+    ],
+    "cs": [
+     0,
+     1,
+     2
+    ],
+    "e": "Das Phasenmodell vereinfacht die Wirklichkeit. Es ist ein grober Plan für Nachvollziehbarkeit und Kontrolle und wird bei der realen Durchführung verändert. Trotzdem hilft es bei der Strukturierung. Es ist nicht unbrauchbar und nicht unveränderlich. (Fachbuch S. 282)",
+    "k": "Projektphasen",
+    "d": "medium",
+    "s": "LF9 1.3",
+    "m": "Elaboratives Befragen"
+   },
+   {
+    "t": "match",
+    "q": "Review oder Report? In der Abschlussphase werden die Ergebnisse besprochen. Ordne zu.",
+    "pairs": [
+     [
+      "Das Team bespricht die Ergebnisse intern im eigenen Unternehmen.",
+      "Review"
+     ],
+     [
+      "Das Team bespricht und präsentiert die Ergebnisse dem Auftraggeber.",
+      "Report"
+     ],
+     [
+      "In dieser Phase finden Review und Report statt.",
+      "Abschlussphase"
+     ]
+    ],
+    "e": "In der Abschlussphase werden die Projektergebnisse festgehalten, aufgearbeitet und intern (Review) sowie mit dem Auftraggeber (Report) besprochen und präsentiert. Eselsbrücke: Review = Rückblick im eigenen Haus. Report = Bericht an den Auftraggeber. (Fachbuch S. 281)",
+    "k": "Projektphasen",
+    "d": "medium",
+    "s": "LF9 1.3",
+    "m": "Kontrastierende Fälle"
+   },
+   {
+    "t": "odd",
+    "q": "Die Projektphasen werden in der Praxis unterschiedlich festgelegt. Wovon hängt das laut Fachbuch NICHT ab?",
+    "a": [
+     "Von der Anzahl der Kundenbeschwerden im Vorjahr",
+     "Von der Branche",
+     "Von der Projektbedeutung",
+     "Von der Projektherkunft"
+    ],
+    "c": 0,
+    "e": "Die Definition der Projektphasen hängt ab von Branche, Projektart, Projektziel, Projektbedeutung und Projektherkunft. Wegen dieser vielen Einflussfaktoren gibt es in der Praxis viele Phasenmodelle. Das Buch stellt ein allgemeines Modell vor, das grundsätzlich auf alle Projekte anwendbar ist. (Fachbuch S. 281)",
+    "k": "Projektphasen",
+    "d": "medium",
+    "s": "LF9 1.3",
+    "m": "Fehler finden"
+   },
+   {
+    "t": "cloze",
+    "q": "Ergänze die Definition des Phasenmodells nach dem Fachbuch.",
+    "txt": "Ein Phasenmodell {{1}} das Projekt in einzelne {{2}} und bildet den {{3}} Grundstein eines Projekts.",
+    "gaps": [
+     {
+      "s": "gliedert",
+      "o": [
+       "plant",
+       "kontrolliert"
+      ]
+     },
+     {
+      "s": "Abschnitte",
+      "o": [
+       "Budgets",
+       "Teams"
+      ]
+     },
+     {
+      "s": "sachlogischen",
+      "o": [
+       "zeitlichen",
+       "finanziellen"
+      ]
+     }
+    ],
+    "e": "Wortlaut: „Ein Phasenmodell gliedert das Projekt in einzelne Abschnitte und bildet den sachlogischen Grundstein eines Projekts.“ Das Modell legt die inhaltliche Reihenfolge der Projektschritte fest. (Fachbuch S. 281)",
+    "k": "Projektphasen",
+    "d": "medium",
+    "s": "LF9 1.3",
+    "m": "Abrufübung"
+   },
+   {
+    "t": "tf",
+    "q": "Das allgemeine Phasenmodell mit vier Phasen ist nur für Projekte im Callcenter gedacht.",
+    "v": false,
+    "e": "Falsch. Das Buch stellt ein allgemeines Phasenmodell vor, das grundsätzlich auf alle Projekte anwendbar ist. Es gibt in der Praxis viele weitere Phasenmodelle, je nach Branche, Projektart, Projektziel, Projektbedeutung und Projektherkunft. (Fachbuch S. 281)",
+    "k": "Projektphasen",
+    "d": "easy",
+    "s": "LF9 1.3",
+    "m": "Abrufübung"
+   },
+   {
+    "t": "order",
+    "q": "Julia begleitet die Autohaus-Aktion. Bringe die Ereignisse in die Reihenfolge, in der sie im Phasenmodell stattfinden.",
+    "items": [
+     "Frau Borg und das Autohaus legen die Ziele fest und prüfen die Machbarkeit.",
+     "Der Projektauftrag wird erteilt.",
+     "Das Team erstellt die Projektpläne und bereitet den Projektstart vor.",
+     "Die Agents rufen an, die Teamleiterin überwacht die Zielerreichung.",
+     "Das Team bespricht die Ergebnisse intern und präsentiert sie dem Autohaus."
+    ],
+    "e": "Definitionsphase: Ziele festlegen und Machbarkeit prüfen. Der Projektauftrag schließt diese Phase ab. Planungsphase: Pläne erstellen, Start vorbereiten. Durchführungsphase: durchführen, überwachen, steuern. Abschlussphase: Review intern, Report mit dem Auftraggeber. (Fachbuch S. 281)",
+    "k": "Projektphasen",
+    "d": "medium",
+    "s": "LF9 1.3",
+    "m": "Story-Methode"
+   },
+   {
+    "t": "match",
+    "q": "Vorteile des Phasenmodells in der Praxis: Ordne jede Situation dem passenden Vorteil zu.",
+    "pairs": [
+     [
+      "Das Team arbeitet von Anfang an geordnet, weil eine grobe Struktur vorhanden ist.",
+      "Hilfe bei der schrittweisen, zielgerichteten Bearbeitung"
+     ],
+     [
+      "In der Planung tritt ein Problem auf. Das Team sieht sofort, welche Folgeaufgaben betroffen sind.",
+      "Hilfe bei Problemlösungen"
+     ],
+     [
+      "Nach jeder abgeschlossenen Teilaufgabe prüft die Projektleiterin, ob das Projekt wie geplant läuft.",
+      "Hilfe bei der Erstellung von Meilensteinen"
+     ]
+    ],
+    "e": "Das Fachbuch nennt drei Vorteile: (1) grobe Struktur von Anfang an für die schrittweise, zielgerichtete Bearbeitung, (2) Hilfe bei Problemlösungen, weil der logische Zusammenhang der Teilaufgaben bekannt ist und Auswirkungen auf folgende Teilaufgaben schnell erfasst werden, (3) Hilfe bei Meilensteinen, weil jede abgeschlossene Teilaufgabe ein Kontrollpunkt ist. Die Situationen sind eigene Vorschläge. (Fachbuch S. 282)",
+    "k": "Projektphasen",
+    "d": "medium",
+    "s": "LF9 1.3",
+    "m": "Konkrete Beispiele"
+   },
+   {
+    "t": "order",
+    "q": "Projekthierarchie: Ordne die Beteiligten von oben nach unten. Im Projekt gibt es einen Projektmanager.",
+    "items": [
+     "Projektauftraggeber",
+     "Projektmanager",
+     "Projektleiter",
+     "Projektteam"
+    ],
+    "e": "Der Auftraggeber steht in der Projekthierarchie an oberster Stelle. Der Projektleiter ist, sofern vorhanden, dem Projektmanager untergeordnet und muss ihm berichten. Der Projektleiter ist den Teammitgliedern übergeordnet. (Fachbuch S. 283)",
+    "k": "Projektbeteiligte",
+    "d": "medium",
+    "s": "LF9 1.4",
+    "m": "Chunking"
+   },
+   {
+    "t": "multi",
+    "q": "Der Lenkungsausschuss der Dialogfix GmbH tagt. Welche Aufgaben gehören zum Lenkungsausschuss? Wähle alle richtigen.",
+    "a": [
+     "Er prüft ein Vorhaben vor dem Projekt auf Kosten, Wirtschaftlichkeit und Risiken und ordnet ihm eine Priorität zu.",
+     "Er bestimmt den Projektleiter und legt Kompetenzen und Verantwortungen im Projekt fest.",
+     "Er nimmt während der Durchführung Teilergebnisse ab.",
+     "Er kann ein Projekt unterbrechen oder beenden, wenn andere Ziele mit höherer Priorität gefährdet sind.",
+     "Er führt die operative Arbeit im Projekt aus.",
+     "Er vergibt den Projektauftrag und nimmt das Projektergebnis ab.",
+     "Er stellt das Projektteam für die Projektdauer zusammen."
+    ],
+    "cs": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "e": "Der Lenkungsausschuss prüft vorab, bestimmt den Projektleiter, nimmt Teilergebnisse ab und kann ein Projekt unterbrechen oder beenden. Die operative Arbeit macht das Projektteam. Auftrag vergeben und Ergebnis abnehmen ist Aufgabe des Auftraggebers. Das Team stellt der Projektleiter zusammen. (Fachbuch S. 283, 284, 286)",
+    "k": "Projektbeteiligte",
+    "d": "hard",
+    "s": "LF9 1.4",
+    "m": "Kontrastierende Fälle"
+   },
+   {
+    "t": "match",
+    "q": "Wer ist gemeint? Ordne jede Beschreibung dem Projektbeteiligten zu.",
+    "pairs": [
+     [
+      "Experten mit tiefem Fachwissen, die oft projektübergreifend arbeiten und bei Bedarf abgerufen werden",
+      "Fachausschuss"
+     ],
+     [
+      "Besteht aus Mitgliedern der Geschäftsleitung, dem Projektmanager und den Projektleitern",
+      "Lenkungsausschuss"
+     ],
+     [
+      "Wird vom Projektleiter für die Dauer des Projekts zusammengestellt und danach aufgelöst",
+      "Projektteam"
+     ]
+    ],
+    "e": "Fachausschuss: tiefes Fachwissen, oft projektübergreifend, bei Bedarf abrufbar (zum Beispiel beim Einrichten der EDV-Anlage). Lenkungsausschuss: Geschäftsleitung, Projektmanager und Projektleiter. Projektteam: das „Herz“ des Projekts, führt die operative Arbeit aus und wird nach dem Projekt aufgelöst. (Fachbuch S. 284–286)",
+    "k": "Projektbeteiligte",
+    "d": "medium",
+    "s": "LF9 1.4",
+    "m": "Kontrastierende Fälle"
+   },
+   {
+    "t": "match",
+    "q": "Wer entscheidet oder verantwortet was? Ordne jede Aufgabe dem richtigen Projektbeteiligten zu.",
+    "pairs": [
+     [
+      "Stellt das Projektteam für die Projektdauer zusammen",
+      "Projektleiter"
+     ],
+     [
+      "Hat die abschließende Entscheidungsgewalt bei Problemen und Abweichungen",
+      "Projektauftraggeber"
+     ],
+     [
+      "Passt in Absprache mit Projektleiter und Lenkungsausschuss den Ablaufplan an",
+      "Projektcontroller"
+     ],
+     [
+      "Trägt die federführende Verantwortung für mehrere Projekte",
+      "Projektmanager"
+     ]
+    ],
+    "e": "Das Team stellt der Projektleiter zusammen (S. 284). Die abschließende Entscheidungsgewalt hat der Auftraggeber (S. 283). Den Ablaufplan passt der Projektcontroller in Absprache mit Projektleiter und Lenkungsausschuss an (S. 287). Mehrere Projekte verantwortet der Projektmanager (S. 285).",
+    "k": "Projektbeteiligte",
+    "d": "hard",
+    "s": "LF9 1.4",
+    "m": "Interleaving"
+   },
+   {
+    "t": "mc",
+    "q": "Ein mittelständisches Callcenter führt kleine Projekte. Es gibt weder einen Projektmanager noch einen Projektcontroller. Wer übernimmt deren Aufgaben nach dem Fachbuch häufig?",
+    "a": [
+     "Der Projektleiter",
+     "Der Projektauftraggeber",
+     "Der Fachausschuss",
+     "Das Projektteam als Ganzes"
+    ],
+    "c": 0,
+    "e": "Die Stelle des Projektmanagers gibt es meist nur in größeren Unternehmen. In kleinen und mittelständischen Unternehmen wird sie oft mit der Stelle des Projektleiters kombiniert. Die Aufgaben des Projektcontrollers übernimmt oft ebenfalls der Projektleiter. Beide sind Kann-Beteiligte, nur Auftraggeber, Projektleiter und Projektteam gibt es immer. (Fachbuch S. 285, 287)",
+    "k": "Projektbeteiligte",
+    "d": "medium",
+    "s": "LF9 1.4",
+    "m": "Problembasiertes Lernen"
+   },
+   {
+    "t": "tf",
+    "q": "Der Projektauftraggeber ist immer ein externes Unternehmen.",
+    "v": false,
+    "e": "Falsch. Es kann sich um externe oder interne Projektauftraggeber handeln. Der Auftraggeber schreibt das Projekt aus und bestimmt, an welches Unternehmen es vergeben wird oder wer im eigenen Unternehmen dafür verantwortlich ist. Das entspricht Fremdprojekt (extern) und Eigenprojekt (intern). (Fachbuch S. 282)",
+    "k": "Projektbeteiligte",
+    "d": "easy",
+    "s": "LF9 1.4",
+    "m": "Fehler finden"
+   },
+   {
+    "t": "multi",
+    "q": "Welche Praxistipps zu den Projektbeteiligten stimmen? Wähle alle richtigen.",
+    "a": [
+     "Einen Lenkungsausschuss richtet man nur ein, wenn viele oder sehr große Projekte zu koordinieren sind.",
+     "Erfolgreiche Projektteams lässt man möglichst unverändert, damit die Abläufe fest bleiben und das Arbeitsklima positiv bleibt.",
+     "Ob ein Fachausschuss eingesetzt wird, hängt von der Unternehmensstruktur und den vorhandenen Fachabteilungen ab.",
+     "Die Stelle des Projektcontrollers gibt es in jedem Projekt.",
+     "Jedes Unternehmen setzt für den Projektleiter dieselben Prioritäten."
+    ],
+    "cs": [
+     0,
+     1,
+     2
+    ],
+    "e": "Praxistipps im Buch: Lenkungsausschuss nur bei vielen oder sehr großen Projekten. Erfolgreiche Teams werden möglichst unverändert gelassen. Fachausschuss hängt von Unternehmensstruktur und Fachabteilungen ab. Der Projektcontroller ist nicht in jedem Projekt besetzt, oft übernimmt der Projektleiter dessen Aufgaben. Die Stelle des Projektleiters lässt sich nicht allgemeingültig definieren, weil jedes Unternehmen andere Prioritäten setzt. (Fachbuch S. 284–287)",
+    "k": "Projektbeteiligte",
+    "d": "medium",
+    "s": "LF9 1.4",
+    "m": "Elaboratives Befragen"
+   },
+   {
+    "t": "cloze",
+    "q": "Ergänze die Definition des Projektmanagements nach DIN 69901 aus dem Fachbuch.",
+    "txt": "Nach DIN 69901 umfasst das Projektmanagement die Gesamtheit der {{1}}, der Führungsorganisation, der {{2}} und aller {{3}}, die zur Abwicklung eines Projektes notwendig sind.",
+    "gaps": [
+     {
+      "s": "Führungsaufgaben",
+      "o": [
+       "Projektaufgaben",
+       "Teilaufgaben"
+      ]
+     },
+     {
+      "s": "Führungstechniken",
+      "o": [
+       "Gesprächstechniken",
+       "Arbeitstechniken"
+      ]
+     },
+     {
+      "s": "Führungsmittel",
+      "o": [
+       "Betriebsmittel",
+       "Kontrollmittel"
+      ]
+     }
+    ],
+    "e": "Wortlaut: „Gesamtheit der Führungsaufgaben, der Führungsorganisation, der Führungstechniken und aller Führungsmittel, die zur Abwicklung eines Projektes notwendig sind.“ Merke: Aufgaben, Organisation, Techniken, Mittel. Viermal „Führung“. (Fachbuch S. 287)",
+    "k": "Projektmanagement",
+    "d": "medium",
+    "s": "LF9 1.5",
+    "m": "Abrufübung"
+   },
+   {
+    "t": "type",
+    "q": "Projektmanagement meint die fachübergreifende … eines Projekts in allen Projektphasen. Welches Wort fehlt?",
+    "ans": [
+     "Leitung"
+    ],
+    "hint": "Ein Hauptwort mit sieben Buchstaben. Es beginnt mit L.",
+    "e": "Wortlaut: „Projektmanagement meint die fachübergreifende Leitung eines Projekts in allen Projektphasen.“ Diese Führungsaufgaben sind meist beim Projektleiter angesiedelt. (Fachbuch S. 287)",
+    "k": "Projektmanagement",
+    "d": "easy",
+    "s": "LF9 1.5",
+    "m": "Generierungseffekt"
+   },
+   {
+    "t": "mc",
+    "q": "Die KommunikativAktiv KG führt eine Outbound-Aktion für das Autohaus Schmidthuber durch. Das Projektmanagement arbeitet nach dem Prinzip der Kundenorientierung. Wer ist in diesem Prinzip der „Kunde“?",
+    "a": [
+     "Das Autohaus Schmidthuber als Auftraggeber",
+     "Jeder Verbraucher, der in der Aktion angerufen wird",
+     "Der Projektleiter der KG",
+     "Das Projektteam"
+    ],
+    "c": 0,
+    "e": "Kundenorientierung heißt: Alle Vorgänge sind auf die Forderungen und Erwartungen des Kunden (Auftraggebers) ausgerichtet. Im Projektmanagement ist der Kunde also der Auftraggeber. Die angerufenen Verbraucher sind die Zielgruppe der Aktion, aber nicht der „Kunde“ dieses Prinzips. (Fachbuch S. 288)",
+    "k": "Projektmanagement",
+    "d": "medium",
+    "s": "LF9 1.5",
+    "m": "Problembasiertes Lernen"
+   },
+   {
+    "t": "tf",
+    "q": "Phasenorientierung heißt: Das Projekt wird in genau vier feste Phasen eingeteilt, die sich während des Projekts nicht ändern dürfen.",
+    "v": false,
+    "e": "Falsch. Phasenorientierung heißt: Es wird immer schrittweise vom Groben ins Detail geplant und organisiert. Der Projektablauf richtet sich zielorientiert an den sachlogischen Schritten aus. Das Phasenmodell selbst ist nur ein grober Plan und muss bei veränderten Umständen angepasst werden. (Fachbuch S. 288, 282)",
+    "k": "Projektmanagement",
+    "d": "easy",
+    "s": "LF9 1.5",
+    "m": "Fehler finden"
+   },
+   {
+    "t": "mc",
+    "q": "Projektmanagement und Projektmanager: Wer nimmt die Führungsaufgaben des Projektmanagements nach dem Fachbuch meist wahr?",
+    "a": [
+     "Der Projektleiter",
+     "Der Projektmanager, denn nur er darf Projekte managen",
+     "Der Projektauftraggeber",
+     "Der Lenkungsausschuss"
+    ],
+    "c": 0,
+    "e": "Die Führungsaufgaben des Projektmanagements sind meist beim Projektleiter angesiedelt. Der Projektmanager ist ein Kann-Beteiligter, der mehrere Projekte koordiniert. Trotz ähnlicher Wörter sind „Projektmanagement“ (die Tätigkeit, Führung eines Projekts) und „Projektmanager“ (die Person, Verantwortung für mehrere Projekte) verschieden. (Fachbuch S. 287, 285)",
+    "k": "Projektmanagement",
+    "d": "hard",
+    "s": "LF9 1.5",
+    "m": "Kontrastierende Fälle"
+   },
+   {
+    "t": "multi",
+    "q": "Welche drei Aufgabenbereiche des Projektmanagements nennt das Fachbuch? Wähle alle richtigen.",
+    "a": [
+     "Projektvorbereitung",
+     "Projektdurchführung",
+     "Projektabschluss",
+     "Definitionsphase",
+     "Planungsphase"
+    ],
+    "cs": [
+     0,
+     1,
+     2
+    ],
+    "e": "Das Projektmanagement hat drei Aufgabenbereiche: Projektvorbereitung, Projektdurchführung und Projektabschluss. Definitionsphase und Planungsphase gehören zum Phasenmodell mit vier Phasen. Verwechsle die beiden Reihen nicht. (Fachbuch S. 287–288)",
+    "k": "Projektmanagement",
+    "d": "medium",
+    "s": "LF9 1.5",
+    "m": "Kontrastierende Fälle"
+   },
+   {
+    "t": "match",
+    "q": "Welches Prinzip des Projektmanagements wird in der jeweiligen Situation verletzt? Ordne zu.",
+    "pairs": [
+     [
+      "Das Team plant jedes Detail der Aktion sofort durch, ohne vorher die Phasen grob festzulegen.",
+      "Phasenorientierung"
+     ],
+     [
+      "Das Team setzt eigene Ideen um, ohne die Erwartungen des Autohauses zu klären.",
+      "Kundenorientierung"
+     ],
+     [
+      "Niemand kennt seine Zuständigkeit, und die Ziele wurden dem Team nie erklärt.",
+      "Mitarbeiterorientierung"
+     ],
+     [
+      "Die Telefonie wird optimiert, aber niemand beachtet, dass dadurch die Datenpflege im CRM leidet.",
+      "Systemorientierung"
+     ]
+    ],
+    "e": "Phasenorientierung: schrittweise vom Groben ins Detail. Kundenorientierung: nach den Erwartungen des Auftraggebers. Mitarbeiterorientierung: klare Zuständigkeiten und Transparenz über Ziele, Ablauf und Ergebnisse. Systemorientierung: ganzheitliches, vernetztes Denken. Die Situationen sind eigene Vorschläge. Die vier Prinzipien stehen im Fachbuch. (Fachbuch S. 288)",
+    "k": "Projektmanagement",
+    "d": "hard",
+    "s": "LF9 1.5",
+    "m": "Problembasiertes Lernen"
+   },
+   {
+    "t": "match",
+    "q": "Die KommunikativAktiv KG sammelt Teilziele für ein Projekt. Ordne jedes Ziel der richtigen Teilzielart zu.",
+    "pairs": [
+     [
+      "Die KG wird zusätzlich als Dienstleister für Chat-Support tätig.",
+      "Sachziel"
+     ],
+     [
+      "Die Erreichbarkeit soll auf einen Servicelevel von 80/20 steigen.",
+      "Leistungs- und Qualitätsziel"
+     ],
+     [
+      "Der Wechsel zwischen Telefonie und CRM wird automatisiert, die Bearbeitungszeit sinkt.",
+      "Prozessziel"
+     ],
+     [
+      "Der Deckungsbeitrag der Kampagne soll um 5 % steigen.",
+      "Wirtschaftliches Ziel"
+     ],
+     [
+      "Neue Headsets und ruhigere Arbeitsplätze sollen die Arbeitsbedingungen verbessern.",
+      "Soziales Ziel"
+     ],
+     [
+      "Die Hotline muss zum Messestart am 1. September live sein.",
+      "Terminziel"
+     ],
+     [
+      "Die Aktion darf höchstens 25000,00 € kosten.",
+      "Kostenziel"
+     ]
+    ],
+    "e": "Das Fachbuch nennt sieben Teilzielarten: Sachziele (unternehmerisches Betätigungsfeld), Leistungs- und Qualitätsziele, Prozessziele, wirtschaftliche Ziele, soziale Ziele, Terminziele und Kostenziele. Achtung: Das Wort „Sachziel“ steht im Buch auch im magischen Dreieck (WAS = gewünschtes Ergebnis und Qualität). Die Beispiele hier sind eigene Vorschläge. (Fachbuch S. 289–290)",
+    "k": "Projektziele",
+    "d": "hard",
+    "s": "LF9 1.6",
+    "m": "Chunking"
+   },
+   {
+    "t": "tf",
+    "q": "Azubi Tom sagt: „Qualitative Ziele sind weniger wichtig, weil man sie nicht in Zahlen messen kann.“ Stimmt das?",
+    "v": false,
+    "e": "Falsch. Qualitative Ziele sind schwieriger zu messen, nur über Hilfsgrößen, aber nicht weniger bedeutend. Sie werden häufig in Arbeitsanweisungen oder Normen für den Umgang mit Kunden festgelegt. Werden sie missachtet, kann das die Kundenzufriedenheit stark verschlechtern. (Fachbuch S. 290)",
+    "k": "Projektziele",
+    "d": "medium",
+    "s": "LF9 1.6",
+    "m": "Fehler finden"
+   },
+   {
+    "t": "cloze",
+    "q": "Ergänze die beiden Zielarten nach ihrer Verbindlichkeit.",
+    "txt": "Ein {{1}}-Ziel ist für einen erfolgreichen Projektablauf zwingend erforderlich. Ein {{2}}-Ziel wirkt sich positiv auf das Projekt aus, ist aber für den erfolgreichen Projektabschluss {{3}} nötig.",
+    "gaps": [
+     {
+      "s": "Muss",
+      "o": [
+       "Kann",
+       "Soll"
+      ]
+     },
+     {
+      "s": "Kann",
+      "o": [
+       "Muss",
+       "Soll"
+      ]
+     },
+     {
+      "s": "nicht zwingend",
+      "o": [
+       "immer",
+       "zwingend"
+      ]
+     }
+    ],
+    "e": "Muss-Ziel: Erreichung ist für den erfolgreichen Projektablauf zwingend erforderlich (Beispiel: abgeschlossen bis 31. Dezember). Kann-Ziel: wirkt sich positiv aus, ist aber nicht zwingend nötig (Beispiel: Kundendaten bei jedem Kontakt pflegen). (Fachbuch S. 290–291)",
+    "k": "Projektziele",
+    "d": "medium",
+    "s": "LF9 1.6",
+    "m": "Abrufübung"
+   },
+   {
+    "t": "mc",
+    "q": "Das Autohaus Schmidthuber hat zwei Ziele vereinbart. Muss-Ziel: Die Aktion ist bis zum 30. April abgeschlossen. Kann-Ziel: Bei jedem Kontakt werden die Kundendaten gepflegt. Das Team schließt am 30. April ab, pflegt die Daten aber nur bei einem Teil der Kontakte. Wie ist das einzuordnen?",
+    "a": [
+     "Das Projekt kann trotzdem erfolgreich sein, denn Kann-Ziele sind für den Abschluss nicht zwingend nötig.",
+     "Das Projekt ist gescheitert, weil nicht alle Ziele erreicht wurden.",
+     "Das Muss-Ziel entfällt, weil ein Kann-Ziel verfehlt wurde.",
+     "Das Projekt ist nur erfolgreich, wenn der Auftraggeber alle Kann-Ziele erlässt."
+    ],
+    "c": 0,
+    "e": "Das Muss-Ziel (Termin) wurde erreicht. Das Kann-Ziel wirkt sich positiv aus, ist aber nicht zwingend für den erfolgreichen Abschluss. Wer Muss- und Kann-Ziele verwechselt, bewertet das Projekt falsch. Die Ziele sind eigene Vorschläge nach dem Buchbeispiel. (Fachbuch S. 290–291)",
+    "k": "Projektziele",
+    "d": "hard",
+    "s": "LF9 1.6",
+    "m": "Problembasiertes Lernen"
+   },
+   {
+    "t": "mc",
+    "q": "Bei einem umfangreichen Projekt der Dialogfix GmbH wird dem Auftrag ein Lastenheft beigefügt. Was ist ein Lastenheft nach dem Fachbuch?",
+    "a": [
+     "Die Gesamtheit der Anforderungen des Auftraggebers an die Lieferungen und Leistungen eines Auftragnehmers",
+     "Die Liste der Aufgaben, die der Projektleiter an das Team verteilt",
+     "Der Bericht, den das Team am Ende an den Auftraggeber schickt",
+     "Die Übersicht der Kosten aller laufenden Projekte"
+    ],
+    "c": 0,
+    "e": "Wortlaut: „Das Lastenheft ist die Gesamtheit der Anforderungen des Auftraggebers an die Lieferungen und Leistungen eines Auftragnehmers.“ Bei umfangreichen Projekten ergänzt es als separate Anlage den Auftrag. Es beschreibt also, was der Auftraggeber verlangt. (Fachbuch S. 291)",
+    "k": "Projektziele",
+    "d": "medium",
+    "s": "LF9 1.6",
+    "m": "Kontrastierende Fälle"
+   },
+   {
+    "t": "mc",
+    "q": "Julia vergleicht jede Woche die Ist-Quote mit der Soll-Quote und erkennt so früh, dass das Team hinterherhinkt. Welche Funktion der Ziele nutzt sie?",
+    "a": [
+     "Kontrollfunktion",
+     "Orientierungsfunktion",
+     "Motivationsfunktion",
+     "Präzisierungsfunktion"
+    ],
+    "c": 0,
+    "e": "Soll-Ist-Vergleich und das frühe Erkennen von Fehlentwicklungen gehören zur Kontrollfunktion: Nur was vorher festgelegt wurde, lässt sich kontrollieren. Die Orientierungsfunktion zeigt dem Team die Richtung und hilft, Maßnahmen auszurichten. Auch dort kann man prüfen, ob Ziele erreicht werden. Der Soll-Ist-Vergleich steht aber bei der Kontrolle. (Fachbuch S. 292)",
+    "k": "Projektziele",
+    "d": "hard",
+    "s": "LF9 1.6",
+    "m": "Kontrastierende Fälle"
+   },
+   {
+    "t": "multi",
+    "q": "Frau Borg bekommt diese Anfrage des Autohauses Schmidthuber: „Wir laden unsere 6 000 Bestandskunden zum Herbstcheck ein. Alle Termine müssen bis zum 31. Oktober gebucht sein, mindestens 1 200 sollen es werden. Wir können höchstens 18 000,00 € ausgeben. Die Gespräche sollen freundlich und markentreu sein. Wenn möglich, ergänzt ihr die E-Mail-Adressen. Unser Autohaus gibt es seit 1987 in Ulm.“ Welche Angaben sind Projektziele? Wähle alle richtigen.",
+    "a": [
+     "Alle Termine müssen bis zum 31. Oktober gebucht sein.",
+     "Mindestens 1 200 Termine sollen gebucht werden.",
+     "Es stehen höchstens 18 000,00 € zur Verfügung.",
+     "Die Gespräche sollen freundlich und markentreu sein.",
+     "Wenn möglich, werden die E-Mail-Adressen ergänzt.",
+     "Das Autohaus gibt es seit 1987 in Ulm."
+    ],
+    "cs": [
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "e": "Ziele aus der Anfrage: Terminziel (31. Oktober, Muss), mengenmäßiges Ergebnisziel (1 200 Termine, quantitativ), Kostenziel (höchstens 18 000,00 €), qualitatives Ziel (freundlich und markentreu) und ein Kann-Ziel (E-Mail-Adressen „wenn möglich“). Die Gründung des Autohauses ist nur Hintergrund, kein Ziel. Anfrage und Zahlen sind eigene Vorschläge. Die Zielarten stehen im Fachbuch. (Fachbuch S. 289–291)",
+    "k": "Projektziele",
+    "d": "hard",
+    "s": "LF9 1.6",
+    "m": "Problembasiertes Lernen"
+   },
+   {
+    "t": "match",
+    "q": "Frau Borg ordnet die Ziele aus der Anfrage des Autohauses dem magischen Dreieck zu. Welche Zielgröße ist jeweils betroffen?",
+    "pairs": [
+     [
+      "Alle Termine müssen bis zum 31. Oktober gebucht sein.",
+      "Zeit/Termin (WANN)"
+     ],
+     [
+      "Es stehen höchstens 18 000,00 € zur Verfügung.",
+      "Kosten/Ressourcen (WOMIT)"
+     ],
+     [
+      "Mindestens 1 200 Termine sollen gebucht werden, die Gespräche freundlich und markentreu.",
+      "Qualität/Leistung (WAS)"
+     ]
+    ],
+    "e": "WANN: Das Terminziel trifft Aussagen über Termine, Dauer und Projektende. WOMIT: Das Kostenziel trifft Aussagen über Budget und Ressourcen. WAS: Das Sachziel legt das gewünschte Ergebnis fest und gibt an, in welcher Qualität es vorliegen soll. (Fachbuch S. 293)",
+    "k": "Projektziele",
+    "d": "medium",
+    "s": "LF9 1.6",
+    "m": "Konkrete Beispiele"
+   },
+   {
+    "t": "calc",
+    "q": "Das Autohaus Schmidthuber hat 6000 Bestandskunden. Bis zum 31. Oktober sollen 1200 Werkstatttermine gebucht sein. Für das SMART-Ziel brauchst du die Zielquote: Wie viel Prozent der Bestandskunden sollen einen Termin buchen?",
+    "ans": [
+     "20",
+     "20,0",
+     "20,00"
+    ],
+    "unit": "%",
+    "hint": "Zielwert : Grundwert × 100. Der Grundwert ist die Zahl aller Bestandskunden.",
+    "o": [
+     "500",
+     "0,2",
+     "12"
+    ],
+    "e": "Rechenweg: 1200 : 6000 × 100 = 20 %. Gegenprobe: 6000 × 20 : 100 = 1200 Termine. Häufige Fehler: Bezugsgröße vertauscht (6000 : 1200 × 100 = 500), nicht mit 100 multipliziert (0,2) oder nur durch 100 geteilt (12). Die Zahlen sind eigene Vorschläge, die SMART-Regel steht im Fachbuch. (Fachbuch S. 291)",
+    "k": "Projektziele",
+    "d": "medium",
+    "s": "LF9 1.6",
+    "m": "Problembasiertes Lernen"
+   },
+   {
+    "t": "match",
+    "q": "Die Buchformulierung „Servicelevel zwischen 15:00 Uhr und 20:00 Uhr bis zum 30. Juni von 80/40 auf 80/30“ steht dort in einer Tabelle. Ordne jede Angabe dem Tabellenfeld zu.",
+    "pairs": [
+     [
+      "Servicelevel zwischen 15:00 Uhr und 20:00 Uhr",
+      "Zielkriterium (S)"
+     ],
+     [
+      "Erreichbarkeit durch Kunden",
+      "Messgröße (M)"
+     ],
+     [
+      "von 80/40 auf 80/30",
+      "Ziel (A und R)"
+     ],
+     [
+      "30. Juni",
+      "Termin (T)"
+     ]
+    ],
+    "e": "Das Buch ordnet die Formulierung so: Zielkriterium (S) = Servicelevel zwischen 15:00 und 20:00 Uhr, Messgröße (M) = Erreichbarkeit durch Kunden, Ziel (AR) = von 80/40 auf 80/30, Termin (T) = 30. Juni. A und R stehen dort in einem Feld. (Fachbuch S. 291)",
+    "k": "Projektziele",
+    "d": "medium",
+    "s": "LF9 1.6",
+    "m": "Lösungsbeispiel"
+   },
+   {
+    "t": "mc",
+    "q": "Alle Anrufe sollen bis zum 30. Juni ohne Wartezeit angenommen werden: Der Servicelevel soll von 80/40 auf 100/0 steigen. Welches SMART-Kriterium ist hier am deutlichsten verletzt?",
+    "a": [
+     "Realistisch",
+     "Spezifisch",
+     "Messbar",
+     "Terminiert"
+    ],
+    "c": 0,
+    "e": "Spezifisch (Servicelevel), messbar (Zahlenwerte) und terminiert (30. Juni) sind erfüllt. Verletzt ist „Realistisch“: Die Erreichbarkeit von 100/0 ist nicht gegeben. SMART heißt: Spezifisch, Messbar, Aktiv beeinflussbar, Realistisch, Terminiert. (Fachbuch S. 291)",
+    "k": "Projektziele",
+    "d": "medium",
+    "s": "LF9 1.6",
+    "m": "Fehler finden"
+   },
+   {
+    "t": "odd",
+    "q": "„Aktiv beeinflussbar“ heißt: Das Ziel ist durch den eigenen Einsatz erreichbar. Welches Ziel ist NICHT aktiv beeinflussbar?",
+    "a": [
+     "Das Wettbewerber-Callcenter soll im Mai seine Preise um 10 % erhöhen.",
+     "Das Team soll im Mai täglich 480 Kunden erreichen.",
+     "Die Agents sollen alle Gespräche bis zum 31. Mai vollständig dokumentieren.",
+     "Das Team soll bis zum 30. Juni alle Rückrufbitten innerhalb von 24 Stunden bearbeiten."
+    ],
+    "c": 0,
+    "e": "Das Verhalten eines Wettbewerbers liegt außerhalb des eigenen Einflusses. Es ist durch den Einsatz des Teams nicht erreichbar. Die anderen drei Ziele kann das Team durch eigene Arbeit beeinflussen. Die Beispiele sind eigene Vorschläge. (Fachbuch S. 291: „Aktiv beeinflussbar, durch Einsatz erreichbar“)",
+    "k": "Projektziele",
+    "d": "medium",
+    "s": "LF9 1.6",
+    "m": "Fehler finden"
+   },
+   {
+    "t": "type",
+    "q": "In der SMART-Regel des Fachbuchs steht das A für „… beeinflussbar“. Welches Wort fehlt?",
+    "ans": [
+     "aktiv",
+     "Aktiv"
+    ],
+    "hint": "Nicht „attraktiv“ und nicht „anspruchsvoll“. Das Wort hat fünf Buchstaben.",
+    "e": "S = Spezifisch, M = Messbar, A = Aktiv beeinflussbar, R = Realistisch, T = Terminiert. Hinweis (allgemeines Fachwissen, nicht aus dem Fachbuch): In anderen Quellen wird das A manchmal anders gedeutet, zum Beispiel als „attraktiv“. Für deine Klausur gilt der Wortlaut des Fachbuchs. (Fachbuch S. 291)",
+    "k": "Projektziele",
+    "d": "easy",
+    "s": "LF9 1.6",
+    "m": "Eselsbrücke"
+   },
+   {
+    "t": "match",
+    "q": "Zielkonflikte im magischen Dreieck: Ordne jede Situation oder Maßnahme der Folge zu.",
+    "pairs": [
+     [
+      "Mehr Mitarbeiter und eine bessere EDV-Anlage einsetzen",
+      "Die Kosten steigen"
+     ],
+     [
+      "Das Projektergebnis kürzen",
+      "Die Qualität sinkt"
+     ],
+     [
+      "Neu planen und das Projektende verschieben",
+      "Die anderen beiden Ziele werden am wenigsten beeinflusst"
+     ],
+     [
+      "Der Auftraggeber verlangt eine höhere Qualität",
+      "Kosten und Termine müssen angepasst werden"
+     ]
+    ],
+    "e": "Mehr Personal oder bessere Technik ist die einfachste Lösung, lässt aber die Kosten steigen. Das ist nicht praxisnah, weil das Budget vorab festgelegt ist. Das Kürzen des Ergebnisses senkt die Qualität. Die Neuplanung mit späterem Projektende ist die realistischste Anpassung. Höhere Qualität ändert das Sachziel, deshalb müssen Kosten und Termine angepasst werden. (Fachbuch S. 293–294)",
+    "k": "Projektziele",
+    "d": "medium",
+    "s": "LF9 1.6",
+    "m": "Konkrete Beispiele"
+   },
+   {
+    "t": "mc",
+    "q": "Die Hotline für das Autohaus Schmidthuber muss zum Messestart am 1. September laufen. Dieser Endtermin kann nicht verschoben werden. Was beschreibt der Praxistipp des Fachbuchs für diesen Fall?",
+    "a": [
+     "Der Endtermin dominiert zunächst die anderen Ziele. Häufig besteht die Bereitschaft, die anderen Ziele anzupassen.",
+     "Alle drei Ziele werden gleich stark gewichtet, der Termin hat keinen Vorrang.",
+     "Der Termin wird trotzdem verschoben, weil eine Neuplanung immer möglich ist.",
+     "Das Projekt wird abgebrochen, sobald ein Ziel nicht erreichbar ist."
+    ],
+    "c": 0,
+    "e": "Praxistipp: Häufig steht ein bestimmtes Ziel im Vordergrund und dominiert die anderen zunächst. Kann der Endtermin nicht verschoben werden, sind die Beteiligten oft bereit, die anderen Ziele anzupassen. Die Neuplanung mit späterem Projektende ist nur möglich, wenn der Termin verschiebbar ist. (Fachbuch S. 294)",
+    "k": "Projektziele",
+    "d": "medium",
+    "s": "LF9 1.6",
+    "m": "Problembasiertes Lernen"
+   },
+   {
+    "t": "mc",
+    "q": "Was ist laut Fachbuch die Herausforderung des Projektmanagements bei den drei Zielgrößen?",
+    "a": [
+     "Die konkurrierenden Zielgrößen zu integrieren und zu steuern. Ändert sich eine Größe, muss bei den anderen ein Ausgleich geschaffen werden.",
+     "Alle drei Zielgrößen gleichzeitig zu maximieren, was fast immer gelingt.",
+     "Jede Zielgröße einzeln und unabhängig von den anderen zu optimieren.",
+     "Das Ziel mit der geringsten Bedeutung zu streichen."
+    ],
+    "c": 0,
+    "e": "Die Herausforderung liegt in der Integration und Steuerung der konkurrierenden Zielgrößen. Eine isolierte Betrachtung ist nicht sinnvoll, weil sich die Ziele wechselseitig beeinflussen. Nur durch Ausgleich lassen sich die wechselseitigen Abhängigkeiten vereinbaren. (Fachbuch S. 292, 294)",
+    "k": "Projektziele",
+    "d": "medium",
+    "s": "LF9 1.6",
+    "m": "Elaboratives Befragen"
+   },
+   {
+    "t": "multi",
+    "q": "Welche Aussagen zum magischen Dreieck der Projektziele stimmen? Wähle alle richtigen.",
+    "a": [
+     "Die drei Zielgrößen sind Qualität/Leistung, Kosten/Ressourcen und Zeit/Termin.",
+     "Jede Veränderung einer Zielgröße beeinflusst zwangsläufig die beiden anderen.",
+     "Das Dreieck zeigt die Mehrdimensionalität des Zielsystems eines Projekts.",
+     "Die drei Zielgrößen lassen sich einzeln optimieren, ohne die anderen zu verändern.",
+     "Alle drei Ziele lassen sich in der Regel gleichzeitig maximal erreichen."
+    ],
+    "cs": [
+     0,
+     1,
+     2
+    ],
+    "e": "Qualität (WAS), Kosten (WOMIT) und Zeit (WANN) beeinflussen sich wechselseitig. Das Dreieck zeigt die Mehrdimensionalität. Deshalb braucht es nahezu „magische“ Kräfte, alle Ziele gleichzeitig zu erreichen. Das Erreichen eines Ziels geht immer zulasten eines anderen. (Fachbuch S. 292–293)",
+    "k": "Projektziele",
+    "d": "medium",
+    "s": "LF9 1.6",
+    "m": "Kontrastierende Fälle"
+   },
+   {
+    "t": "mc",
+    "q": "Die Dialogfix GmbH kürzt mitten in der Autohaus-Aktion das Budget um 20 %. Qualität und Termin sollen unverändert bleiben. Was folgt aus dem magischen Dreieck?",
+    "a": [
+     "Es entsteht ein Zielkonflikt. Die Änderung bei den Kosten wirkt auf Qualität und/oder Termin, deshalb muss ein Ausgleich geschaffen werden.",
+     "Es entsteht kein Konflikt, denn Kosten sind unabhängig von Qualität und Termin.",
+     "Nur der Termin ist betroffen, die Qualität bleibt automatisch gleich.",
+     "Das Budget ist ein Kann-Ziel und darf deshalb jederzeit gekürzt werden."
+    ],
+    "c": 0,
+    "e": "Jede Veränderung einer der drei Zielgrößen beeinflusst zwangsläufig die beiden anderen. Weniger Budget bei gleicher Qualität und gleichem Termin ist darum ein Zielkonflikt. Das Projektmanagement muss einen Ausgleich schaffen, zum Beispiel über Qualität oder Termin. Kosten- und Terminziele sind Teilziele, keine Kann-Ziele. (Fachbuch S. 293–294)",
+    "k": "Projektziele",
+    "d": "hard",
+    "s": "LF9 1.6",
+    "m": "Problembasiertes Lernen"
+   },
+   {
+    "t": "calc",
+    "q": "Die KommunikativAktiv KG hat 12000 Adressen. Nach Projektende wurden 8400 Kunden erreicht. Wie viel Prozent der Adressen wurden erreicht?",
+    "ans": [
+     "70",
+     "70,0",
+     "70,00"
+    ],
+    "unit": "%",
+    "hint": "Teil : Ganzes × 100. Das Ganze ist die Zahl der Adressen.",
+    "o": [
+     "143",
+     "30",
+     "84"
+    ],
+    "e": "Rechenweg: 8400 : 12000 × 100 = 70 %. Gegenprobe: 12000 × 70 : 100 = 8400 Kunden. Häufige Fehler: Bezugsgröße vertauscht (12000 : 8400 × 100 ≈ 143 %), 100 % − 70 % berechnet (30 %) oder nur durch 100 geteilt (84).",
+    "k": "Projektziele",
+    "d": "medium",
+    "s": "LF9 1.6",
+    "m": "Problembasiertes Lernen"
+   },
+   {
+    "t": "calc",
+    "q": "Musterbeispiel: Budget 6000,00 €, Ziel 2000 Kontakte. Rechnung: 6000,00 € : 2000 = 3,00 € je Kontakt. Jetzt du: Für die Autohaus-Aktion stehen 21000,00 € zur Verfügung (Kostenziel). Es sollen 10500 Kunden erreicht werden. Wie viel Euro darf ein erreichter Kunde höchstens kosten?",
+    "ans": [
+     "2",
+     "2,00",
+     "2,0"
+    ],
+    "unit": "€ je Kunde",
+    "hint": "Budget : Zahl der Kunden",
+    "o": [
+     "0,50",
+     "210,00",
+     "31500,00"
+    ],
+    "e": "Rechenweg: 21000,00 € : 10500 = 2,00 € je Kunde. Gegenprobe: 10500 × 2,00 € = 21000,00 €. Häufige Fehler: geteilt in falscher Richtung (10500 : 21000 = 0,50), Komma verschoben (210,00) oder Zahlen addiert (31500). Das Fachbuch nennt hier nur das Kostenziel als Budget (S. 290). Die Division ist allgemeines Rechnen, nicht aus dem Fachbuch.",
+    "k": "Projektziele",
+    "d": "medium",
+    "s": "LF9 1.6",
+    "m": "Lösungsbeispiel"
    }
-  ]
+  ],
+  "klausur": {
+   "umfang": [
+    "1"
+   ],
+   "quelle": "Checkliste „Projekte verstehen“ (KD 51): alle 9 Kompetenzen liegen in Kapitel 1"
+  }
  }
 ];
