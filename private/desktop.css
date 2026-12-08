@@ -425,7 +425,7 @@ html.pv-desk,html.pv-desk body{height:100%;margin:0;overflow:hidden;overscroll-b
 /* Akzent = Zustand: heute/jetzt, ausgewählt, Fortschritt. Aktionen (Knöpfe) sind einfarbig: Label auf Fläche, invertiert. */
 #pv.desk .btn:not(.ghost){background:var(--label-primary);color:var(--w-surf)}
 #pv.desk .btn.ghost{background:var(--fill-tertiary);color:var(--label-primary)}
-#pv.desk .pill.on,#pv.desk .chip.on{background:var(--acc);color:#fff}
+#pv.desk .pill.on,#pv.desk .chip.on{background:var(--acc);color:var(--w-surf)}
 #pv.desk .chip:hover{color:var(--label-primary);border-color:var(--label-secondary)}
 #pv.desk .pomchip button{background:var(--label-primary);color:var(--w-surf)}
 #pv.desk .pomchip.run b{color:var(--acc)}
