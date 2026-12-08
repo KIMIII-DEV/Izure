@@ -54,6 +54,7 @@ private/ios-core/           Tokens und Inter aus dem Design System iOS Core v4.1
 private/desktop.css         Schreibtisch: Hintergrund, Menüleiste, Dock, Fenster, Widgets
 private/src/desktop.js      Schreibtisch-Rahmen um die Ansichten, Uhr, Rückmeldungen
 private/src/game.js         Level, XP, Tagesziele und Abzeichen (lokal)
+private/src/pager.js        Blättern statt Scrollen: lange Listen und Texte in Fenstern
 private/src/boot.js         Wurzelelement, Abmelden
 private/src/graph-data.js   erzeugt aus graph/ — nicht von Hand ändern
 private/src/graph-core.js   Graph: Modell, Kanten, Suche

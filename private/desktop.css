@@ -23,6 +23,9 @@ html.pv-desk,html.pv-desk body{height:100%;margin:0;overflow:hidden;overscroll-b
   background:var(--w-base)
 }
 #pv.desk::before{display:none}
+/* Farbe: Neutrale tragen die Fläche, genau ein Akzent (aus den Einstellungen) markiert Fortschritt, Auswahl und Heute.
+   Rot/Grün bleiben Funktionsfarben für falsch/richtig in den Lernfenstern, nie Dekoration. */
+#pv.desk{--acc:var(--blue-tx,var(--blue));--acc-2:color-mix(in srgb,var(--acc) 58%,var(--w-surf));--acc-3:color-mix(in srgb,var(--acc) 30%,var(--w-surf))}
 #pv.desk[data-surface="dark"]{--w-surf:#141416;--glass-w:color-mix(in srgb,#1c1c1e 64%,transparent);--glass-edge:inset 0 0 0 .5px rgba(255,255,255,.14),inset 0 1px 0 rgba(255,255,255,.07)}
 @media (pointer:coarse){#pv.desk{--mb:calc(40px + env(safe-area-inset-top))}}
 
@@ -43,9 +46,10 @@ html.pv-desk,html.pv-desk body{height:100%;margin:0;overflow:hidden;overscroll-b
 @keyframes pv-drift1{to{transform:translate3d(10vw,-6vh,0) scale(1.08)}}
 @keyframes pv-drift2{to{transform:translate3d(-10vw,10vh,0) scale(.92)}}
 @keyframes pv-drift3{to{transform:translate3d(-12vw,-8vh,0) scale(1.12)}}
-#pv.desk{--w-base:#efeff2;--w-1:color-mix(in srgb,var(--blue) 30%,#fff);--w-2:#f3d3de;--w-3:#dfe3ec;--w-dot:rgba(0,0,0,.09)}
-#pv.desk[data-surface="warm"]{--w-base:#f3efe8;--w-1:#ecd2b8;--w-2:#efdcd0;--w-3:#e4e7dc;--w-dot:rgba(60,40,20,.09)}
-#pv.desk[data-surface="dark"]{--w-base:#000;--w-1:#3b1736;--w-2:#1b1d4a;--w-3:#2b1022;--w-dot:rgba(255,255,255,.08);--w-o:.7}
+#pv.desk{--w-base:#efeff2;--w-dot:rgba(0,0,0,.09)}
+#pv.desk[data-surface="warm"]{--w-base:#f3efe8;--w-dot:rgba(60,40,20,.09)}
+#pv.desk[data-surface="dark"]{--w-base:#000;--w-dot:rgba(255,255,255,.08)}
+#pv .wall i{display:none}
 
 /* ══ Menüleiste (Glas) ════════════════════════════════════════════════ */
 #pv .mbar{position:fixed;left:0;right:0;top:0;height:var(--mb);z-index:40;display:flex;align-items:center;justify-content:space-between;gap:8px;
@@ -121,7 +125,7 @@ html.pv-desk,html.pv-desk body{height:100%;margin:0;overflow:hidden;overscroll-b
 @keyframes pv-win{from{opacity:0;transform:translateY(10px) scale(.98)}}
 @media (hover:hover) and (pointer:fine){#pv .board .card:hover{transform:translateY(-2px);box-shadow:var(--w-edge),0 14px 34px -22px rgba(0,0,0,.35)}}
 #pv .board .card.is-focus{animation:pv-focus 1.4s var(--ease)}
-@keyframes pv-focus{0%,60%{box-shadow:var(--w-edge),0 0 0 3px var(--blue)}}
+@keyframes pv-focus{0%,60%{box-shadow:var(--w-edge),0 0 0 3px var(--acc)}}
 #pv .board .card[hidden]{display:none}
 #pv .board .chd{margin-bottom:10px}
 #pv .board .chd h2{font:600 15px/1.25 var(--font-sans);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
@@ -140,22 +144,20 @@ html.pv-desk,html.pv-desk body{height:100%;margin:0;overflow:hidden;overscroll-b
 #pv .lv-rings{position:relative;height:100%;aspect-ratio:1;flex:none}
 #pv .lv-rings svg{width:100%;height:100%;transform:rotate(-90deg)}
 #pv .lv-rings circle{fill:none;stroke-width:11;stroke-linecap:round}
-#pv .lv-rings .rt.r1{stroke:color-mix(in srgb,var(--ring-move) 20%,transparent)}
-#pv .lv-rings .rt.r2{stroke:color-mix(in srgb,var(--ring-exercise) 24%,transparent)}
-#pv .lv-rings .rt.r3{stroke:color-mix(in srgb,var(--ring-stand) 24%,transparent)}
+#pv .lv-rings .rt{stroke:var(--fill-tertiary)}
 #pv .lv-rings .rf{transition:stroke-dashoffset 1.1s var(--ease)}
-#pv .lv-rings .rf.r1{stroke:var(--ring-move)}#pv .lv-rings .rf.r2{stroke:var(--ring-exercise)}#pv .lv-rings .rf.r3{stroke:var(--ring-stand)}
+#pv .lv-rings .rf.r1{stroke:var(--acc)}#pv .lv-rings .rf.r2{stroke:var(--acc-2)}#pv .lv-rings .rf.r3{stroke:var(--acc-3)}
 #pv .lv-n{position:absolute;inset:0;display:grid;place-items:center;font-size:calc(var(--cell) * .17);color:var(--label-primary)}
 #pv .lv-info{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}
 #pv .lv-title{font:700 17px/1.2 var(--font-sans)}
 #pv .lv-bar{position:relative;height:5px;border-radius:var(--radius-capsule);background:var(--fill-tertiary);overflow:hidden;margin-top:2px}
-#pv .lv-bar i{position:absolute;inset:0;border-radius:inherit;background:var(--blue);transform-origin:left;transform:scaleX(0);transition:transform .9s var(--ease)}
+#pv .lv-bar i{position:absolute;inset:0;border-radius:inherit;background:var(--acc);transform-origin:left;transform:scaleX(0);transition:transform .9s var(--ease)}
 #pv .lv-next{font:400 12px/1.3 var(--font-sans);color:var(--label-secondary)}
 #pv .lv-goals{list-style:none;display:flex;flex-direction:column;gap:2px;margin-top:2px}
 #pv .lv-goals li{display:flex;align-items:center;gap:7px;font:400 12px/1.3 var(--font-sans);color:var(--label-secondary)}
 #pv .lv-goals li b{margin-left:auto;font-weight:600;color:var(--label-primary);font-variant-numeric:tabular-nums}
 #pv .lv-goals i{width:7px;height:7px;border-radius:50%;flex:none}
-#pv .lv-goals .d1{background:var(--ring-move)}#pv .lv-goals .d2{background:var(--ring-exercise)}#pv .lv-goals .d3{background:var(--ring-stand)}
+#pv .lv-goals .d1{background:var(--acc)}#pv .lv-goals .d2{background:var(--acc-2)}#pv .lv-goals .d3{background:var(--acc-3)}
 #pv .w-level[data-size="S"] .lv-info{display:none}
 #pv .w-level[data-size="S"]{justify-content:center}
 #pv .board[data-cell="xs"] .lv-goals{display:none}
@@ -163,7 +165,7 @@ html.pv-desk,html.pv-desk body{height:100%;margin:0;overflow:hidden;overscroll-b
 /* Serie */
 #pv .w-streak{justify-content:space-between}
 #pv .sk-top{display:flex;align-items:center;gap:12px}
-#pv .sk-flame{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;background:var(--accent-orange);box-shadow:0 0 18px -2px color-mix(in srgb,var(--accent-orange) 70%,transparent);flex:none}
+#pv .sk-flame{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--label-primary);background:var(--fill-tertiary);flex:none}
 #pv .sk-flame svg{width:22px;height:22px}
 #pv .sk-n{display:flex;flex-direction:column;gap:2px}
 #pv .sk-n b{font:600 17px/1.1 var(--font-sans);display:flex;align-items:baseline;gap:6px}
@@ -171,8 +173,8 @@ html.pv-desk,html.pv-desk body{height:100%;margin:0;overflow:hidden;overscroll-b
 #pv .sk-week{list-style:none;display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
 #pv .sk-week li{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
 #pv .sk-dot{width:min(32px,100%);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:var(--fill-tertiary);color:#fff;position:relative}
-#pv .sk-week li.done .sk-dot{background:var(--accent-green)}
-#pv .sk-week li.today:not(.done) .sk-dot{background:conic-gradient(var(--accent-green) calc(var(--p) * 360deg),var(--fill-tertiary) 0);
+#pv .sk-week li.done .sk-dot{background:var(--acc)}
+#pv .sk-week li.today:not(.done) .sk-dot{background:conic-gradient(var(--acc) calc(var(--p) * 360deg),var(--fill-tertiary) 0);
   -webkit-mask:radial-gradient(circle,transparent 58%,#000 60%);mask:radial-gradient(circle,transparent 58%,#000 60%)}
 #pv .sk-week small{font:500 11px/1 var(--font-sans);color:var(--label-secondary)}
 #pv .sk-week li.today small{color:var(--label-primary);font-weight:700}
@@ -182,7 +184,7 @@ html.pv-desk,html.pv-desk body{height:100%;margin:0;overflow:hidden;overscroll-b
 #pv .bd-hd b{font:600 13px/1 var(--font-sans);font-variant-numeric:tabular-nums}
 #pv .lv-badges{display:flex;flex-wrap:wrap;gap:6px}
 #pv .bdg{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--fill-tertiary);color:var(--label-tertiary)}
-#pv .bdg.got{background:var(--accent-orange);color:#fff}
+#pv .bdg.got{background:var(--label-primary);color:var(--w-surf)}
 
 /* Begrüßung */
 #pv .w-greet .vhead{display:flex!important;flex-direction:column;align-items:flex-start;gap:8px;margin:0!important;padding:0!important;border:0!important;height:100%;position:static}
@@ -240,7 +242,8 @@ html.pv-desk,html.pv-desk body{height:100%;margin:0;overflow:hidden;overscroll-b
 #pv .lights{display:flex;gap:8px}
 #pv .tl{width:12px;height:12px;border:0;border-radius:50%;padding:0;cursor:pointer;position:relative;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.12)}
 #pv .tl::before{content:"";position:absolute;inset:-14px -5px}
-#pv .tl.c{background:#ff5f57}#pv .tl.m{background:#febc2e}#pv .tl.z{background:#28c840}
+#pv .tl{background:var(--fill-primary);transition:background-color .15s ease}
+#pv .lights:hover .tl.c,#pv .lights:focus-within .tl.c{background:#ff5f57}#pv .lights:hover .tl.m,#pv .lights:focus-within .tl.m{background:#febc2e}#pv .lights:hover .tl.z,#pv .lights:focus-within .tl.z{background:#28c840}
 #pv .wtitle{position:absolute;left:50%;transform:translateX(-50%);font:600 13px/1 var(--font-sans);color:var(--label-primary);white-space:nowrap}
 #pv #stage.opening{animation:pv-winin .36s var(--ease)}
 @keyframes pv-winin{from{opacity:0;transform:scale(.88) translateY(14px)}}
@@ -304,7 +307,7 @@ html.pv-desk,html.pv-desk body{height:100%;margin:0;overflow:hidden;overscroll-b
 @media (hover:hover){#pv .wl-mv:not(:disabled):hover{background:var(--fill-tertiary);color:var(--label-primary)}}
 #pv .wl-sw{position:relative;width:51px;height:31px;border:0;border-radius:var(--radius-capsule);background:var(--fill-secondary);cursor:pointer;transition:background-color .2s ease}
 #pv .wl-sw i{position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:var(--shadow-toggle-knob,0 3px 8px rgba(0,0,0,.15));transition:transform .25s var(--ease)}
-#pv .wl-sw.on{background:var(--accent-green)}
+#pv .wl-sw.on{background:var(--acc)}
 #pv .wl-sw.on i{transform:translateX(20px)}
 #pv .st-reset{margin-top:10px}
 @media (max-height:560px){
@@ -341,11 +344,11 @@ html.pv-desk,html.pv-desk body{height:100%;margin:0;overflow:hidden;overscroll-b
 
 /* ══ Rückmeldungen ════════════════════════════════════════════════════ */
 #pv .ntray{position:fixed;top:calc(var(--mb,34px) + 10px);right:12px;z-index:60;display:flex;flex-direction:column;gap:8px;width:min(340px,calc(100vw - 24px));pointer-events:none}
-#pv .note{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:20px;pointer-events:auto;
+#pv .dk-note{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:20px;pointer-events:auto;
   background:var(--glass-fill);-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);box-shadow:var(--shadow-glass);
   transform:translateX(calc(100% + 24px));opacity:0;transition:transform .32s var(--ease),opacity .2s ease}
-#pv .note.on{transform:none;opacity:1}
-#pv .n-ic{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;flex:none;color:#fff;background:var(--accent-orange)}
+#pv .dk-note.on{transform:none;opacity:1}
+#pv .n-ic{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;flex:none;color:var(--label-primary);background:var(--fill-tertiary)}
 #pv .n-t{display:flex;flex-direction:column;gap:2px;min-width:0}
 #pv .n-t b{font:600 14px/1.25 var(--font-sans);color:var(--label-primary)}
 #pv .n-t small{font:400 13px/1.3 var(--font-sans);color:var(--label-secondary)}
@@ -361,7 +364,7 @@ html.pv-desk,html.pv-desk body{height:100%;margin:0;overflow:hidden;overscroll-b
 #pv .lu-t{font:700 20px/1.2 var(--font-sans);color:var(--label-primary);margin-bottom:10px}
 #pv .confetti{position:absolute;left:50%;top:50%;width:0;height:0}
 #pv .confetti i{position:absolute;width:7px;height:7px;border-radius:50%;left:-3px;top:-3px;opacity:0;animation:pv-conf 1.15s var(--ease) var(--d) forwards}
-#pv .confetti .k0{background:var(--ring-move)}#pv .confetti .k1{background:var(--ring-exercise)}#pv .confetti .k2{background:var(--ring-stand)}#pv .confetti .k3{background:var(--label-primary)}
+#pv .confetti .k0,#pv .confetti .k2{background:var(--acc)}#pv .confetti .k1{background:var(--acc-3)}#pv .confetti .k3{background:var(--label-primary)}
 @keyframes pv-conf{0%{opacity:1;transform:translate(0,0) rotate(0)}80%{opacity:1}100%{opacity:0;transform:translate(var(--x),calc(var(--y) + 70px)) rotate(var(--r))}}
 
 /* ══ Handy und Tablet ═════════════════════════════════════════════════ */
@@ -403,5 +406,88 @@ html.pv-desk,html.pv-desk body{height:100%;margin:0;overflow:hidden;overscroll-b
 }
 #pv[data-motion="off"] .wall i{animation:none}
 @media (prefers-reduced-transparency:reduce){
-  #pv .mbar,#pv.desk #rail,#pv .note,#pv .lu-card,#pv.desk .sheet{background:var(--bg-primary-elevated);-webkit-backdrop-filter:none;backdrop-filter:none}
+  #pv .mbar,#pv.desk #rail,#pv .dk-note,#pv .lu-card,#pv.desk .sheet{background:var(--bg-primary-elevated);-webkit-backdrop-filter:none;backdrop-filter:none}
 }
+
+/* ══ Farbe auf dem Schreibtisch: Zahlen, Status und Zweitaktionen neutral ══ */
+#pv.desk .mo-l b,#pv.desk .board .c-lern .ov b,#pv.desk .board .mstat .cf b,#pv.desk .board .mstat b{color:var(--label-primary)}
+#pv.desk .wkbar i.f{background:var(--acc)}
+#pv.desk .wkbar i.now{box-shadow:inset 0 0 0 1.5px var(--label-primary)}
+#pv.desk .live{background:var(--fill-quaternary);color:var(--label-secondary)}
+#pv.desk .live i{background:var(--label-secondary)}
+#pv.desk .wnow .sun{color:var(--label-primary)}
+#pv.desk .board .c-marco .mprev circle:not(.mc-core):not(.mc-halo):not(.mc-orbit){fill:var(--label-primary)}
+#pv.desk .board .c-marco .mc-edge.on{stroke:var(--label-tertiary)}
+#pv.desk .board .c-marco .mc-halo{fill:var(--fill-quaternary)}
+#pv.desk .board .c-marco .mc-core{fill:var(--w-surf);stroke:var(--label-primary)}
+#pv.desk .board .btn.ghost,#pv.desk .board .pill{color:var(--label-primary)}
+#pv.desk .caret{background:var(--label-primary)}
+/* Akzent = Zustand: heute/jetzt, ausgewählt, Fortschritt. Aktionen (Knöpfe) sind einfarbig: Label auf Fläche, invertiert. */
+#pv.desk .btn:not(.ghost){background:var(--label-primary);color:var(--w-surf)}
+#pv.desk .btn.ghost{background:var(--fill-tertiary);color:var(--label-primary)}
+#pv.desk .pill.on,#pv.desk .chip.on{background:var(--acc);color:#fff}
+#pv.desk .chip:hover{color:var(--label-primary);border-color:var(--label-secondary)}
+#pv.desk .pomchip button{background:var(--label-primary);color:var(--w-surf)}
+#pv.desk .pomchip.run b{color:var(--acc)}
+#pv.desk .wk i.f,#pv.desk .wkbar i.f{background:var(--label-primary)}
+#pv.desk .wkbar i.f em{color:var(--w-surf)}
+#pv.desk .wk i.f:has(+ i:not(.f)),#pv.desk .dots i.f:has(+ i:not(.f)){background:var(--acc)}
+#pv.desk .wkbar i.now{box-shadow:inset 0 0 0 1.5px var(--acc)}
+#pv.desk .wkbar i.now.f{background:var(--acc);box-shadow:none}
+#pv.desk .sk-week li.done .sk-dot{background:var(--label-primary)}
+
+/* ══ Blättern statt Scrollen: lange Listen und Texte in Fenstern ══════════════════
+   Eine CSS-Spalte = eine Seite. pager.js setzt Spaltenbreite und -abstand passend zur Fenstergröße. */
+#pv .pg{display:block!important;overflow:hidden!important;column-fill:auto;min-height:0;overscroll-behavior:contain;touch-action:pinch-zoom;scrollbar-width:none}
+#pv .pg::-webkit-scrollbar{display:none}
+#pv .pg>*{break-inside:avoid}
+#pv .pg:focus-visible{outline:2px solid var(--acc,var(--blue));outline-offset:2px;border-radius:12px}
+#pv .pg.pg-edge{animation:pv-pgedge .32s var(--ease)}
+@keyframes pv-pgedge{30%{transform:translateX(calc(var(--pg-dir,1) * -6px))}}
+/* Listen, die vorher Flex-Abstände hatten, behalten ihren Rhythmus */
+#pv #pList.pg>*{margin-bottom:2px}
+#pv #pThread.pg>*{margin-bottom:18px}
+#pv #pThread.pg .msg{break-inside:auto}
+#pv .nvlist.pg>*,#pv .wdlist.pg>*{margin-bottom:0}
+/* Lesetext: Absätze dürfen über eine Seite laufen, Überschrift/Kicker bleiben zusammen */
+#pv #nvRead.pg>*{break-inside:auto}
+#pv #nvRead.pg h2,#pv #nvRead.pg .kick{break-inside:avoid}
+#pv #nvRead.pg .pts div,#pv #nvRead.pg .pts{break-inside:auto}
+#pv #nvRead.pg p{orphans:3;widows:3}
+#pv #nvRead.pg h2{break-after:avoid}
+
+#pv .pgbar{display:flex;align-items:center;justify-content:center;gap:4px;flex:none;height:36px;margin-top:6px;user-select:none}
+#pv .pgbar[hidden]{display:none}
+#pv .pg-b{position:relative;width:32px;height:32px;border:0;border-radius:50%;background:var(--fill-tertiary);color:var(--label-primary);display:grid;place-items:center;cursor:pointer;flex:none;transition:transform .12s var(--ease),opacity .15s ease}
+#pv .pg-b::before{content:"";position:absolute;inset:-6px}
+#pv .pg-b:active{transform:scale(.92)}
+#pv .pg-b:disabled{opacity:.3;cursor:default;transform:none}
+#pv .pg-b:focus-visible,#pv .pg-d:focus-visible{outline:2px solid var(--acc,var(--blue));outline-offset:2px}
+#pv .pg-dots{display:flex;align-items:center;padding:0 4px}
+#pv .pg-dots[hidden]{display:none}
+#pv .pg-d{position:relative;width:20px;height:32px;border:0;background:none;padding:0;display:grid;place-items:center;cursor:pointer}
+#pv .pg-d i{display:block;width:6px;height:6px;border-radius:var(--radius-capsule);background:var(--label-tertiary);transition:width .28s var(--ease),background-color .2s ease}
+#pv .pg-d.on i{width:16px;background:var(--label-primary)}
+#pv .pg-n{min-width:42px;text-align:center;font:500 12px/1 var(--font-sans);color:var(--label-secondary);font-variant-numeric:tabular-nums}
+#pv .pg-dots:not([hidden])+.pg-n{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){#pv .pg.pg-edge{animation:none}#pv .pg-d i{transition:none}}
+/* Niedrige Fenster (Handy quer): doppelte Überschriften weg, damit die Liste Platz hat */
+@media (max-height:560px){
+  #pv.desk #v-lf .panel>.chd{display:none}
+  #pv.desk #v-lf .kline:has(.klink[hidden]){display:none}
+  #pv.desk #v-lf .kbar{padding-bottom:6px}
+  /* Punchy: „VERLAUF“ steht schon im Reiter */
+  #pv.desk #v-punchy .phist>.lb{display:none}
+  #pv.desk #v-punchy .phist .nw{height:36px}
+}
+/* Zwischenprüfung: Themengebiete bekommen ihre natürliche Höhe, „Bisherige Versuche“ den Rest (mind. 140px) */
+#pv.desk .zpgrid:not(.res){grid-template-rows:minmax(0,auto) minmax(140px,1fr)}
+#pv.desk .zpgrid > .card{min-height:0}
+/* Fenster: Aktionen und eigene Inhalte einfarbig, Auswahl/Fortschritt im Akzent */
+#pv.desk .phist .nw,#pv.desk .pic.send,#pv.desk .pic.send:hover,#pv.desk .pvoice .stop{background:var(--label-primary);color:var(--w-surf)}
+#pv.desk .msg.me .bb{background:var(--label-primary);color:var(--w-surf)}
+#pv.desk .fcb{background:var(--label-primary);color:var(--w-surf)}
+#pv.desk .pempty .orb{background:radial-gradient(60% 60% at 34% 28%,color-mix(in srgb,#fff 70%,transparent),transparent 60%),var(--label-primary);box-shadow:none}
+#pv.desk #thlist .th .rel,#pv.desk[data-surface] #thlist .th .rel{background:var(--fill-tertiary);color:var(--label-secondary)}
+/* „Aktuelles Zentrum“ ist ein <span class="pill">: wie ein Knopf zentrieren */
+#pv span.pill{display:inline-flex;align-items:center;justify-content:center;line-height:1}

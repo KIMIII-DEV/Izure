@@ -397,6 +397,7 @@
     var narrow = w < 900 || hh < 560;
     Object.keys(PANES).forEach(function (vid) { var v = document.getElementById(vid); if (v) v.classList.toggle('paned', narrow); });
     PV.classList.toggle('compact-win', narrow);
+    if (window.PAGER) PAGER.refresh();
   }
 
   /* ══ Router: Schreibtisch oder Fenster ══ */
@@ -490,7 +491,7 @@
   addEventListener('pointerdown', function (e) { lastPt = { x: e.clientX, y: e.clientY }; }, { passive: true });
   var tray = h('div', 'ntray'); tray.setAttribute('aria-live', 'polite'); PV.appendChild(tray);
   function notify(title, text, icon) {
-    var n = h('div', 'note', '<span class="n-ic">' + ico(icon || 'i-flame', 16) + '</span><span class="n-t"><b>' + esc(title) + '</b><small>' + esc(text) + '</small></span>');
+    var n = h('div', 'dk-note', '<span class="n-ic">' + ico(icon || 'i-flame', 16) + '</span><span class="n-t"><b>' + esc(title) + '</b><small>' + esc(text) + '</small></span>');
     tray.appendChild(n);
     while (tray.children.length > 3) tray.firstChild.remove();
     requestAnimationFrame(function () { n.classList.add('on'); });
