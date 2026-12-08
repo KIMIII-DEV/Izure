@@ -169,6 +169,15 @@
         todayXp: d.xp, todayN: d.n, streak: streak(), week: week(), badges: S.badges
       };
     },
+    /* Montag bis Sonntag der laufenden Woche: erledigt, heute, Anteil am Tagesziel */
+    weekDays: function () {
+      var now = new Date(), dow = (now.getDay() + 6) % 7, out = [], L = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
+      for (var i = 0; i < 7; i++) {
+        var t = Date.now() + (i - dow) * DAY, d = S.days[today(t)] || { xp: 0 };
+        out.push({ label: L[i], done: d.xp > 0, today: i === dow, pct: Math.min(1, d.xp / GOAL_XP) });
+      }
+      return out;
+    },
     on: function (f) { listeners.push(f); },
     award: award
   };
