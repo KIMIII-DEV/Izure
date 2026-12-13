@@ -10,7 +10,7 @@
   if (!PV) return;
 
   // Listen und Texte, die blättern statt scrollen
-  var SEL = ['#thlist', '.zptg', '.zphist', '#mdetail', '#pList', '#pThread', '#nvRead', '.nvlist', '.wdlist'];
+  var SEL = ['#thlist', '.zptg', '.zphist', '#mdetail', '#pList', '#pThread', '#nvRead', '.nvlist', '.wdlist', '#kdList'];
   // Verläufe, deren Neuestes unten steht: starten auf der letzten Seite und folgen neuen Nachrichten
   var END = ['pThread'];
   var CUR = '.on,.sel,.cur,[aria-current]:not([aria-current="false"]),[aria-selected="true"]';
@@ -111,6 +111,13 @@
     var visible = el.offsetParent !== null && el.clientHeight > 0;
     if (!visible) { if (!bar.hidden) bar.hidden = true; return; }
     if (el.dataset.pane && bar.dataset.pane !== el.dataset.pane) bar.dataset.pane = el.dataset.pane;
+    // Höhe aus Flexbox in einem Dialog gilt für Spalten nicht als fest: dann die gemessene Höhe festschreiben
+    if (it.fixH) { el.style.height = ''; it.fixH = false; }
+    if (el.scrollHeight > el.clientHeight + 2) {
+      var hh = el.offsetHeight;
+      el.style.height = hh + 'px';
+      it.fixH = true;
+    }
     var cs = getComputedStyle(el);
     var pl = px(cs.paddingLeft), pr = px(cs.paddingRight);
     // Layout-Breite (nicht getBoundingClientRect): unabhängig von Skalierung, z. B. während das Fenster aufgeht
@@ -181,8 +188,17 @@
       if (!reduce.matches && want) { it.el.style.setProperty('--pg-dir', want > 0 ? 1 : -1); it.el.classList.remove('pg-edge'); void it.el.offsetWidth; it.el.classList.add('pg-edge'); }
       return;
     }
+    var dir = p > it.page ? 1 : -1;
     it.page = p;
-    it.el.scrollTo({ left: p * it.step, behavior: reduce.matches ? 'auto' : 'smooth' });
+    // Seite sofort setzen und kurz richtungsabhängig einblenden (200 ms, nur transform/opacity, unterbrechbar)
+    it.el.scrollTo({ left: p * it.step, behavior: 'auto' });
+    if (it.anim) it.anim.cancel();
+    if (it.el.animate) {
+      it.anim = it.el.animate(reduce.matches
+        ? [{ opacity: .4 }, { opacity: 1 }]
+        : [{ opacity: 0, transform: 'translateX(' + (dir * 16) + 'px)' }, { opacity: 1, transform: 'none' }],
+        { duration: reduce.matches ? 150 : 200, easing: 'cubic-bezier(.23,1,.32,1)' });
+    }
     paint(it);
   }
 

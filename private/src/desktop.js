@@ -332,8 +332,9 @@
     }, { passive: false });
     addEventListener('keydown', function (e) {
       if (PV.dataset.mode !== 'desk' || pages < 2 || e.target.closest('input, textarea, [contenteditable]')) return;
-      if (e.key === 'ArrowRight' && (e.metaKey || e.ctrlKey)) go(page + 1);
-      if (e.key === 'ArrowLeft' && (e.metaKey || e.ctrlKey)) go(page - 1);
+      // Tastaturkürzel: sofort, ohne Animation (häufig genutzt, soll sich nicht verzögert anfühlen)
+      if (e.key === 'ArrowRight' && (e.metaKey || e.ctrlKey)) go(page + 1, true);
+      if (e.key === 'ArrowLeft' && (e.metaKey || e.ctrlKey)) go(page - 1, true);
     });
   })();
 
