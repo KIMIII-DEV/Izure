@@ -459,7 +459,7 @@ def quiz_full(run):
         seen_t = set()
         for _ in range(400):
             btns = p.locator('#thlist .th > button')
-            todo = [j for j in range(btns.count()) if btns.nth(j).is_visible() and btns.nth(j).inner_text().split('\n')[-1] not in seen_t]
+            todo = [j for j in range(btns.count()) if btns.nth(j).is_visible() and ' '.join(btns.nth(j).inner_text().split()) not in seen_t]
             # unsichtbare (andere Seite) Themen über die Seitenleiste erreichen
             if not todo:
                 nxt = p.locator('#thlist + .pgbar .pg-next')
@@ -468,7 +468,7 @@ def quiz_full(run):
                 break
             b = btns.nth(todo[0])
             name = b.evaluate("e=>(e.childNodes[1]||{}).textContent||e.textContent")
-            seen_t.add(b.inner_text().split('\n')[-1])
+            seen_t.add(' '.join(b.inner_text().split()))
             act(b); run.settle(220)
             chk(f'LF {lf["code"]} Thema {name[:40]}')
             act(b); run.settle(160)
