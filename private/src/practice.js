@@ -443,3 +443,20 @@ dlg.addEventListener('close',function(){
 });
 
 })();
+
+/* Darstellung: Eine Aufgabe (mit Erklärung nach dem Prüfen) muss ganz in ihr Feld passen, ohne Scrollen.
+   Reicht der Platz nicht, werden Abstände und Schrift stufenweise enger (fit1–fit3); Inhalt bleibt unverändert. */
+(function(){
+  var P=document.getElementById('practice');if(!P)return;
+  function fit(){
+    var q=P.querySelector('.qz');if(!q)return;
+    q.classList.remove('fit1','fit2','fit3');
+    for(var i=1;i<=3&&q.scrollHeight>q.clientHeight+1;i++)q.classList.add('fit'+i);
+  }
+  var queued=false;
+  new MutationObserver(function(ms){
+    if(ms.every(function(m){return m.type==='attributes'&&m.target.classList&&m.target.classList.contains('qz')}))return;
+    if(queued)return;queued=true;requestAnimationFrame(function(){queued=false;fit()});
+  }).observe(P,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+  window.addEventListener('resize',function(){requestAnimationFrame(fit)});
+})();

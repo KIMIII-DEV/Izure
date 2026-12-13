@@ -34,7 +34,8 @@ THEMES = {  # iOS-Core-Themen: Oberfläche + „Kontrast erhöhen“
 }
 MAX_DEPTH = 3
 # Diese Elemente verlassen den Privat Layer, setzen alles zurück oder brauchen Gerätezugriff: nur prüfen, nicht klicken.
-NO_CLICK = ['a[href="/"]', '#setreset', '[data-act="mic"]', '.pvoice', '#pMic']
+# Links, die den Privat Layer verlassen (Public Layer, Quellen), werden nicht angeklickt: kein Zustand der Oberfläche
+NO_CLICK = ['a[href]:not([href^="#"])', '#setreset', '[data-act="mic"]', '.pvoice', '#pMic']
 
 # ─────────────────────────── Im Browser ausgeführte Prüfungen ───────────────────────────
 JS = r"""
@@ -169,7 +170,16 @@ class Run:
         self.reached = {}    # Element-Schlüssel -> kleinste Tiefe, in der es sichtbar und bedienbar war
 
     def ev(self, js, *a):
-        return self.p.evaluate(js, *a) if a else self.p.evaluate(js)
+        try:
+            return self.p.evaluate(js, *a) if a else self.p.evaluate(js)
+        except Exception as e:
+            # Seite hat unerwartet neu geladen: als Befund festhalten, neu laden, einmal wiederholen
+            if 'context was destroyed' not in str(e) and 'navigat' not in str(e):
+                raise
+            self.findings.append(('nav', 'Seite lud während der Bedienung neu: ' + self.p.url, '-'))
+            self.p.wait_for_load_state()
+            self.p.wait_for_timeout(1300)
+            return self.p.evaluate(js, *a) if a else self.p.evaluate(js)
 
     def settle(self, ms=240):
         self.p.wait_for_timeout(ms)

@@ -654,18 +654,34 @@ html.pv-desk,html.pv-desk body{height:100%;margin:0;overflow:hidden;overscroll-b
 #pv .wl-sw::after{content:"";position:absolute;left:0;right:0;top:min(0px,calc(50% - 22px));bottom:min(0px,calc(50% - 22px))}
 /* Lange Fachwörter in Fenstertiteln trennen statt unter die Fortschrittsanzeige laufen */
 #pv .vhead h1{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
-/* Handy hochkant: Lernfeld-Kacheln kompakt, damit Zahlen und Status vollständig sichtbar bleiben */
-@media (max-width:480px){
-  #pv.desk #v-lern .lcard,#pv.desk.compact-win #v-lern .lcard{padding:6px 10px;gap:0}
-  #pv.desk #v-lern .lcard .ring{top:7px;right:8px;width:28px;height:28px}
-  #pv.desk #v-lern .lcard .ring svg{width:28px;height:28px}
-  #pv.desk #v-lern .lcard .ring em{font-size:9px}
-  #pv.desk #v-lern .lcard .cd,#pv.desk.compact-win #v-lern .lcard .cd{font-size:11px;padding-right:32px}
-  #pv.desk #v-lern .lcard .st{margin-top:2px;font-size:12px;line-height:16px}
-  #pv.desk #v-lern .lcard .kpi{gap:10px;padding-top:6px}
-  #pv.desk #v-lern .lcard .kpi b{font-size:15px;margin-bottom:1px}
-  #pv.desk #v-lern .lcard .kpi div{font-size:11px;line-height:1.2}
-  #pv.desk #v-lern .lcard h3{position:absolute;width:1px;height:1px;margin:0;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* Lernfeld-Kacheln richten sich nach ihrer eigenen Höhe (Container-Abfrage): erst entfällt der Titel
+   (statt abgeschnitten zu werden), dann wird die Kachel kompakt, bei sehr kleinen Kacheln bleiben Nummer,
+   Status und Fortschritt. Der Titel bleibt für Screenreader im Namen der Kachel. */
+#pv.desk #v-lern #lgrid .lcard{container-type:size}
+@container (max-height:150px){
+  #pv.desk #v-lern #lgrid .lcard h3{position:absolute;width:1px;height:1px;margin:0;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+}
+@container (max-height:112px){
+  #pv.desk #v-lern #lgrid .lcard>*{flex-shrink:0}
+  #pv.desk #v-lern #lgrid .lcard .ring{display:block;top:7px;right:8px;width:28px;height:28px}
+  #pv.desk #v-lern #lgrid .lcard .ring svg{width:28px;height:28px}
+  #pv.desk #v-lern #lgrid .lcard .ring em{font-size:9px}
+  #pv.desk #v-lern #lgrid .lcard .cd{font-size:11px;padding-right:32px}
+  #pv.desk #v-lern #lgrid .lcard .st{margin-top:-2px;font-size:12px;line-height:16px}
+  #pv.desk #v-lern #lgrid .lcard .kpi{display:flex;gap:10px;padding-top:5px}
+  #pv.desk #v-lern #lgrid .lcard .kpi b{font-size:15px;margin-bottom:1px}
+  #pv.desk #v-lern #lgrid .lcard .kpi div{font-size:11px;line-height:1.2}
+}
+@container (max-height:70px){
+  #pv.desk #v-lern #lgrid .lcard .st{margin-top:-4px}
+  #pv.desk #v-lern #lgrid .lcard .kpi{padding-top:3px}
+  #pv.desk #v-lern #lgrid .lcard .kpi div{line-height:1.1}
+}
+@container (max-height:62px){
+  #pv.desk #v-lern #lgrid .lcard .kpi{display:none}
+}
+@container (max-width:120px){
+  #pv.desk #v-lern #lgrid .lcard .kpi{display:none}
 }
 /* Wissensgraph schmal: Suche in eigene Zeile unter den Titel statt über ihn */
 @media (max-width:760px){
@@ -677,3 +693,46 @@ html.pv-desk,html.pv-desk body{height:100%;margin:0;overflow:hidden;overscroll-b
 /* Zurück-Link: 44-px-Trefferfläche darf nicht unter die Fensterleiste reichen */
 #pv .view .vhead .back{margin-top:2px}
 #pv .msel{min-height:44px}
+/* Quizaufgabe passt sich dem Platz an (Klassen setzt practice.js), Antwortflächen bleiben mindestens 44 px hoch */
+#pv .qz.fit1{gap:8px}
+#pv .qz.fit1 .q{font-size:18px}
+#pv .qz.fit1 .opt{padding:9px 12px}
+#pv .qz.fit1 .qzfoot{padding-top:8px}
+#pv .qz.fit2 .q{font-size:16px;line-height:1.35}
+#pv .qz.fit2 .opts{gap:6px}
+#pv .qz.fit2 .opt{padding:6px 10px;font-size:14px;min-height:44px}
+#pv .qz.fit2 .expl.show{padding:8px 10px}
+#pv .qz.fit3{gap:6px}
+#pv .qz.fit3 .qsub,#pv .qz.fit3 .expl span{font-size:12px;line-height:1.4}
+#pv .qz.fit3 .q{font-size:15px}
+#pv .view.paned .pgbar[data-pane].pane-on{flex:none;min-height:var(--dots-h,44px)}
+#pv .th button,#pv .mode{min-height:44px}
+/* Zwischenprüfung bei wenig Höhe (Handy quer): Formate ungestaucht, Hinweis und Startknopf in einer Zeile */
+@media (max-height:500px) and (orientation:landscape){
+  #pv .view.paned .card.zpstart.pane-on,#pv .card.zpstart{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;row-gap:10px;align-content:start}
+  #pv .card.zpstart>.chd,#pv .card.zpstart>#zpFmt,#pv .card.zpstart>#zpSets{grid-column:1/-1}
+  #pv .card.zpstart>.zpnote{grid-column:1;align-self:center;margin:0}
+  #pv .card.zpstart>.dbtns{grid-column:2;align-self:center;margin:0}
+  #pv #zpFmt{flex:none}
+  #pv #zpFmt .zpf{padding:8px 12px}
+  #pv .card.zpstart>*{min-height:max-content}
+  /* Überschrift wiederholt nur die Beschriftung des Startknopfs: hier ausblenden, Platz für die Formate */
+  #pv .card.zpstart>.chd{display:none}
+  #pv .card.zpstart>.zpnote{font-size:12px;line-height:1.35}
+}
+/* Ambiance-Widget mit wenig Höhe: statt eines 17 px dünnen Streifens wird die Abspielfläche
+   ein runder 44-px-Knopf rechts in der Kopfzeile */
+#pv .board .c-amb{container-type:size}
+@container (max-height:110px){
+  #pv .board .c-amb .yt{position:absolute;top:8px;right:10px;width:44px;height:44px;flex:none;border-radius:50%}
+  #pv .board .c-amb .yt .cap{display:none}
+  #pv .board .c-amb .chd{padding-right:52px}
+}
+/* Trefferflächen dürfen sich nicht überlappen: Abstand zwischen Schließen und Segmentumschalter, Filterchips */
+#pv #setwrap header+.st-seg{margin-top:6px}
+#pv #nfilter{row-gap:18px}
+/* Wissensgraph-Widget schmal: Quellenhinweis entfällt, bevor er aus der Karte läuft (Kopfzeile nennt die Quelle) */
+#pv .board .c-marco{container-type:inline-size}
+@container (max-width:296px){#pv .board .c-marco .mfootrow .mono{display:none}}
+@media (max-height:500px){#pv .view .vhead .back{margin-top:14px}}
+#pv .ric::before,#pv .ric::after{pointer-events:none}

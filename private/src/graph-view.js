@@ -55,9 +55,11 @@ function render(anim){
 
   var fx=pad+coreR+Math.round(coreR*.9),fy=Math.round(h/2);
   var lblBudget=Math.max(96,Math.min(210,Math.round(w*.23)));
-  var colX=fx+coreR+Math.max(26,Math.round(w*.055));
-  var cardW=Math.max(126,Math.min(200,w-colX-lblBudget-Math.max(46,Math.round(w*.07))));
-  var fanX=colX+cardW+Math.max(42,Math.round(w*.075));
+  /* Sehr schmal (Handy hochkant): Abstände kleiner, damit Karten- und Knotennamen ganz ins Bild passen */
+  var narrow=w<420;
+  var colX=fx+coreR+Math.max(narrow?16:26,Math.round(w*.055));
+  var cardW=Math.max(narrow?120:126,Math.min(200,w-colX-lblBudget-Math.max(narrow?24:46,Math.round(w*.07))));
+  var fanX=colX+cardW+Math.max(narrow?18:42,Math.round(w*.075));
   var chars=(w-fanX-24)/7.05;
 
   var rows=fs.length,totalH=rows*cardH+(rows-1)*gap,y0=Math.round(fy-totalH/2);
