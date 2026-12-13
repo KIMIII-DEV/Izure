@@ -54,7 +54,8 @@ function clipRect(e){ let r=e.getBoundingClientRect(); let x1=r.left,y1=r.top,x2
   x1=Math.max(x1,0);y1=Math.max(y1,0);x2=Math.min(x2,innerWidth);y2=Math.min(y2,innerHeight);
   return {x1,y1,x2,y2,w:x2-x1,h:y2-y1,full:r}; }
 function key(e){ // stabiler Name eines Bedienelements
-  const lab=(e.getAttribute('aria-label')||e.getAttribute('title')||e.textContent||e.value||e.placeholder||'').replace(/\s+/g,' ').trim().slice(0,40);
+  const ctl=/^(BUTTON|A|INPUT|SELECT|TEXTAREA|LABEL|SUMMARY)$/.test(e.tagName); // Container (tabindex) ohne wechselnden Inhalt benennen
+  const lab=(e.getAttribute('aria-label')||e.getAttribute('title')||(ctl?(e.textContent||e.value||e.placeholder):'')||'').replace(/\s+/g,' ').trim().slice(0,40);
   let host=e.closest('[id]'); const hid=host?host.id:'';
   const cls=(e.className&&e.className.baseVal===undefined?e.className:'').toString().split(' ').filter(Boolean).slice(0,2).join('.');
   return (hid?'#'+hid+' ':'')+e.tagName.toLowerCase()+(cls?'.'+cls:'')+(lab?' „'+lab+'“':''); }
@@ -92,13 +93,21 @@ window.__IZT = {
   actions(){ // klickbare Elemente im aktuellen Zustand (sichtbar und nicht verdeckt)
     document.querySelectorAll('[data-izt-id]').forEach(e=>e.removeAttribute('data-izt-id'));
     return interactive().filter(usable).map((e,i)=>{ e.dataset.iztId='a'+i; return {id:'a'+i,key:key(e),tag:e.tagName.toLowerCase(),type:e.type||''}; }); },
+  layoutOff(){ // Umschalter, die es in dieser Fenstergröße nicht gibt, weil alles schon sichtbar ist
+    const v=document.querySelector('#pv .view.on')||pvEl();
+    const m=document.querySelector('#pv .mbar');
+    return [...v.querySelectorAll('.panes button, .pg-d, .pg-b, .pg-range'), ...(m?m.querySelectorAll('.mb-item'):[])].filter(e=>!e.getClientRects().length).map(key); },
+  openCount(){ return pvEl().querySelectorAll('[aria-expanded="true"], .th.open, details[open]').length; },
   inventory(){ // alle Bedienelemente im Dokument (auch versteckte)
     // .fit-hide: Zeilen, die ein Widget aus Platzgründen ausblendet; dieselbe Funktion liegt im zugehörigen Fenster
-    return [...pvEl().querySelectorAll(INTER)].filter(e=>!e.closest('svg')&&!e.classList.contains('fit-hide')).map(key); },
+    // ausgenommen: deaktivierte Knöpfe (z. B. „nach vorn“ beim ersten Widget), Antworten innerhalb einer Quizfrage
+    // (deckt der Quiztest Frage für Frage ab) und die Aufnahme-Stopptaste (braucht Mikrofonfreigabe)
+    return [...pvEl().querySelectorAll(INTER)].filter(e=>!e.closest('svg')&&!e.classList.contains('fit-hide')&&!e.disabled
+      &&!e.closest('#practice .qz, #practice .qbody, #practice .opts, #practice .opts2, #practice .clz, #practice .ordwrap, #qcheck')&&e.id!=='qcheck'&&e.id!=='pStop').map(key); },
   checks(opts){
     const out=[]; const add=(k,m)=>out.push({k,m});
     // offener modaler Dialog: nur er zählt, der Rest liegt bewusst dahinter
-    const modal=[...document.querySelectorAll('[aria-modal="true"]')].filter(vis)[0];
+    const modal=[...document.querySelectorAll('[aria-modal="true"], dialog')].filter(d=>vis(d)&&(d.matches(':modal')||d.getAttribute('aria-modal')==='true'))[0];
     const scope=e=>!modal||modal.contains(e);
     // 1 Scrollen
     const de=document.documentElement; if(de.scrollHeight>innerHeight+1) add('scroll','Seite scrollt: '+de.scrollHeight+' > '+innerHeight);
@@ -124,14 +133,15 @@ window.__IZT = {
       const h=document.elementFromPoint(cx,cy);
       if(h&&s.pointerEvents!=='none'&&!(h===e||e.contains(h)||h.contains(e))&&!cut.length){ const hk=key(h); add('cover','Text überdeckt: '+key(e)+' „'+n.nodeValue.trim().slice(0,24)+'“ von '+hk); }
       // Kontrast
-      if(opts.contrast&&!e.closest('[disabled],.disabled')){ const fg=colorOf(s.color); if(fg){ const bg=bgAt(e); const fc=fg.a<1?over(fg,bg.c):fg; const ra=ratio(fc,bg.c);
+      if(opts.contrast&&!e.closest('[disabled],.disabled')){ const fg=colorOf(s.color); if(fg){ let op=1; for(let q=e;q&&q!==document.body;q=q.parentElement) op*=+getComputedStyle(q).opacity; fg.a*=op; const bg=bgAt(e); const fc=fg.a<1?over(fg,bg.c):fg; const ra=ratio(fc,bg.c);
         const fs=parseFloat(s.fontSize), fw=+s.fontWeight||400; const large=fs>=24||(fs>=18.66&&fw>=700); const need=large?3:4.5;
         if(ra<need-0.01) add('contrast','Kontrast '+ra.toFixed(2)+':1 < '+need+': '+key(e)+' „'+n.nodeValue.trim().slice(0,24)+'“'+(bg.unsure?' (Hintergrund unsicher)':'')); } } }
     // 3 Bedienelemente: Trefferfläche 44 x 44 und Überdeckung
-    interactive().filter(scope).forEach(e=>{ if(e.closest('p,li,.cloze')&&/^(A|INPUT)$/.test(e.tagName)&&/inline/.test(getComputedStyle(e).display)) return; // Fließtext-Links: Ausnahme (WCAG 2.5.8)
+    interactive().filter(scope).forEach(e=>{ if(e.closest('p,li,.cloze,.clz')&&/^(A|INPUT|SELECT)$/.test(e.tagName)&&/inline/.test(getComputedStyle(e).display)) return; // Fließtext-Links: Ausnahme (WCAG 2.5.8)
       const c=clipRect(e); if(c.w<1||c.h<1) return; const r=e.getBoundingClientRect();
       if(!usable(e)){ add('cover','Bedienelement verdeckt: '+key(e)); return; }
-      if(opts.target){ const cx=(r.left+r.right)/2, cy=(r.top+r.bottom)/2; let bad=0;
+      if(opts.target){ const lr=(/^(INPUT)$/.test(e.tagName)&&e.closest('label'))?e.closest('label').getBoundingClientRect():r; // Beschriftung gehört zur Trefferfläche
+        const cx=(lr.left+lr.right)/2, cy=(lr.top+lr.bottom)/2; let bad=0;
         for(const [dx,dy] of [[0,0],[-21,0],[21,0],[0,-21],[0,21],[-15,-15],[15,-15],[-15,15],[15,15]]){ const x=cx+dx,y=cy+dy; if(x<0||y<0||x>=innerWidth||y>=innerHeight){bad++;continue;} if(!hitOK(e,x,y)) bad++; }
         if(bad) add('target','Trefferfläche < 44 px: '+key(e)+' ('+Math.round(r.width)+'×'+Math.round(r.height)+')'); } });
     // 4 Widgets/Fenster überlappen sich nicht und liegen nicht unter Infoleiste/Dock
@@ -155,6 +165,7 @@ class Run:
         self.p, self.vp, self.theme, self.touch, self.args = page, vp, theme, touch, args
         self.findings = []   # (Art, Meldung, Zustand)
         self.states = {}     # Signatur -> Pfad (Liste von Schlüsseln)
+        self.layout_off = set()  # nur in anderen Fenstergrößen nötige Umschalter
         self.reached = {}    # Element-Schlüssel -> kleinste Tiefe, in der es sichtbar und bedienbar war
 
     def ev(self, js, *a):
@@ -162,6 +173,17 @@ class Run:
 
     def settle(self, ms=240):
         self.p.wait_for_timeout(ms)
+
+    def stable_sig(self):
+        """Zustand erst lesen, wenn Ein- und Ausblendungen fertig sind (zwei gleiche Messungen)."""
+        last = self.ev("__IZT.sig()")
+        for _ in range(6):
+            self.settle(160)
+            cur = self.ev("__IZT.sig()")
+            if cur == last:
+                return cur
+            last = cur
+        return last
 
     def home(self):
         """Zurück auf den Schreibtisch, nur über die Oberfläche: Escape, Fenster schließen, Dock „Dashboard“."""
@@ -201,9 +223,9 @@ class Run:
     def do(self, act_id):
         return self.press(f'[data-izt-id="{act_id}"]')
 
-    def replay(self, path):
-        """Pfad (Liste von Element-Schlüsseln) ab dem Schreibtisch nachklicken."""
-        for attempt in (0, 1):
+    def replay(self, path, want=None):
+        """Pfad (Liste von Element-Schlüsseln) ab dem Schreibtisch nachklicken; mit want muss der Zustand stimmen."""
+        for attempt in (0, 1, 2):
             self.home()
             if attempt:
                 self.settle(700)
@@ -215,6 +237,12 @@ class Run:
                     ok = False
                     break
                 self.settle(240 + 300 * attempt)
+            if ok and want:
+                for _ in range(8):
+                    if self.ev("__IZT.sig()") == want:
+                        break
+                    self.settle(200)
+                ok = self.ev("__IZT.sig()") == want
             if ok:
                 return True
         return False
@@ -251,6 +279,7 @@ class Run:
     def record(self, depth):
         for a in self.ev("__IZT.actions()"):
             self.reached[a['key']] = min(self.reached.get(a['key'], 9), depth)
+        self.layout_off.update(self.ev("__IZT.layoutOff()"))
 
     def explore(self):
         sig0 = self.home()
@@ -262,26 +291,38 @@ class Run:
             nxt = []
             for sig, path in frontier:
                 self.reset()
-                if not self.replay(path):
+                if not self.replay(path, sig):
                     self.findings.append(('reach', 'Pfad nicht wiederholbar: ' + ' › '.join(path), sig))
                     continue
                 done = set()
                 while True:
-                    if self.ev("__IZT.sig()") != sig and not self.replay(path):
+                    if self.ev("__IZT.sig()") != sig and not (self.replay(path, sig) or (self.reset() or True) and self.replay(path, sig)):
+                        log(f'      ! Zustand {sig} nicht wiederhergestellt (ist {self.ev("__IZT.sig()")})')
                         break
-                    todo = [a for a in self.ev("__IZT.actions()") if a['key'] not in done and self.clickable(a)]
+                    # Dock und Infoleiste sind überall gleich: nur vom Schreibtisch aus durchklicken
+                    todo = [a for a in self.ev("__IZT.actions()") if a['key'] not in done and self.clickable(a)
+                            and not (depth > 1 and re.match(r'#(rail|mbSet|mbOut|mbLvl) |#pv button\.mb-item', a['key']))]
                     if not todo:
                         break
                     a = todo[0]
                     done.add(a['key'])
+                    oc = self.ev("__IZT.openCount()")
                     if not self.do(a['id']):
                         continue
                     self.settle()
-                    s2 = self.ev("__IZT.sig()")
+                    s2 = self.stable_sig()
                     if s2 == sig:
                         if depth < MAX_DEPTH:
                             self.record(depth + 1)
+                        # aufgeklappte Einträge wieder zuklappen, damit der Zustand für die nächsten Aktionen gleich bleibt
+                        if self.ev("__IZT.openCount()") > oc:
+                            m = [x for x in self.ev("__IZT.actions()") if x['key'] == a['key']]
+                            if m:
+                                self.do(m[0]['id'])
+                                self.settle()
                         continue
+                    if s2 in self.states:
+                        self.record(depth)
                     new = s2 not in self.states
                     if new:
                         log(f'      Tiefe {depth}: {s2}  ← {a["key"][:60]}')
@@ -294,7 +335,7 @@ class Run:
                         self.findings.append(('back', 'kein Rückweg über die Oberfläche', s2))
             frontier = nxt
         inv = set(self.ev("__IZT.inventory()"))
-        return sorted(k for k in inv if k not in self.reached)
+        return sorted(k for k in inv if k not in self.reached and k not in self.layout_off)
 
     def keyboard(self):
         """Tastatur: Dock und Infoleiste per Tab erreichbar, Enter öffnet, Escape/Tab führt zurück."""
