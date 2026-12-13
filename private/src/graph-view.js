@@ -46,7 +46,8 @@ function render(anim){
 
   var pad=14,tight=w<620;
   var coreR=h<330||tight?20:25;
-  var cardH=h<300?34:h<400?39:44,gap=cardH>38?9:6;
+  /* Karten und Knotenzeilen bleiben 44 px hoch (Fingergröße); wenig Höhe heißt weniger Zeilen, nicht kleinere */
+  var cardH=44,gap=h<400?6:9;
   var maxRows=Math.max(3,Math.min(6,Math.floor((h-2*pad+gap)/(cardH+gap))));
   var fs=facetsOf(S.focus,maxRows);
   if(fs.length&&(!S.facet||!fs.some(function(x){return x.type===S.facet})))S.facet=fs[0].type;
@@ -75,9 +76,9 @@ function render(anim){
         :'<text class="t" x="'+tx+'" y="'+(cy+5).toFixed(1)+'">'+esc(cut(fc.type,(cardW-nw*11-46)/6.9))+'</text>')+
       '<path class="chev" d="M'+(colX+cardW-17)+','+(cy-4)+'l4,4l-4,4"/></g>');
     if(!on)return;
-    var items=fc.items,extra=0,cap=Math.max(4,Math.min(10,Math.floor((h-2*pad)/30)));
+    var items=fc.items,extra=0,cap=Math.max(3,Math.min(10,Math.floor((h-2*pad)/44)));
     if(items.length>cap){extra=items.length-cap;items=items.slice(0,cap)}
-    var sp=Math.min(44,Math.max(26,(h-2*pad)/Math.max(1,items.length))),mid=(items.length-1)/2;
+    var sp=44,mid=(items.length-1)/2;
     items.forEach(function(it,k){
       var ny=fy+(k-mid)*sp,nx=fanX+Math.sin(Math.PI*(k+.5)/items.length)*14,r=5+Math.min(4,it.n.degree*.5);
       var sub=fc.mixed?it.n.type+' · '+it.rel:it.rel;
@@ -88,7 +89,7 @@ function render(anim){
            Punkt und Beschriftung liegen rund zehn leere Pixel, in denen
            nichts passiert. Mit dem Rechteck ist die ganze Zeile anklickbar,
            so wie es eine Liste auch wäre. */
-        '<rect class="hit" x="'+(nx-r-7).toFixed(1)+'" y="'+(ny-sp/2+1).toFixed(1)+'" width="'+Math.max(40,w-nx+r-4).toFixed(1)+'" height="'+(sp-2).toFixed(1)+'"/>'+
+        '<rect class="hit" x="'+(nx-r-7).toFixed(1)+'" y="'+(ny-sp/2).toFixed(1)+'" width="'+Math.max(44,w-nx+r-4).toFixed(1)+'" height="'+sp+'"/>'+
         '<circle class="halo" cx="'+nx.toFixed(1)+'" cy="'+ny.toFixed(1)+'" r="'+(r+4.5).toFixed(1)+'"/>'+
         '<circle class="dot" cx="'+nx.toFixed(1)+'" cy="'+ny.toFixed(1)+'" r="'+r.toFixed(1)+'"/>'+
         '<text class="nm" x="'+(nx+14).toFixed(1)+'" y="'+(ny-1).toFixed(1)+'">'+esc(cut(it.n.name,chars))+'</text>'+

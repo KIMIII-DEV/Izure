@@ -439,7 +439,7 @@ html.pv-desk,html.pv-desk body{height:100%;margin:0;overflow:hidden;overscroll-b
 #pv .pg::-webkit-scrollbar{display:none}
 #pv .pg>*{break-inside:avoid}
 #pv .pg:focus-visible{outline:2px solid var(--acc,var(--blue));outline-offset:2px;border-radius:12px}
-#pv .pg.pg-edge{animation:pv-pgedge .32s var(--ease)}
+#pv .pg.pg-edge{animation:pv-pgedge var(--m-base,200ms) var(--m-out,ease)}
 @keyframes pv-pgedge{30%{transform:translateX(calc(var(--pg-dir,1) * -6px))}}
 /* Listen, die vorher Flex-Abstände hatten, behalten ihren Rhythmus */
 #pv #pList.pg>*{margin-bottom:2px}
@@ -466,7 +466,7 @@ html.pv-desk,html.pv-desk body{height:100%;margin:0;overflow:hidden;overscroll-b
 #pv .pg-d i{display:block;width:6px;height:6px;border-radius:var(--radius-capsule);background:var(--label-tertiary);transition:width .28s var(--ease),background-color .2s ease}
 #pv .pg-d.on i{width:16px;background:var(--label-primary)}
 #pv .pg-n{min-width:42px;text-align:center;font:500 12px/1 var(--font-sans);color:var(--label-secondary);font-variant-numeric:tabular-nums}
-#pv .pg-dots:not([hidden])+.pg-n{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#pv .pg-dots:not([hidden])~.pg-n{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (prefers-reduced-motion:reduce){#pv .pg.pg-edge{animation:none}#pv .pg-d i{transition:none}}
 /* Niedrige Fenster (Handy quer): doppelte Überschriften weg, damit die Liste Platz hat */
 @media (max-height:560px){
@@ -497,7 +497,7 @@ html.pv-desk,html.pv-desk body{height:100%;margin:0;overflow:hidden;overscroll-b
 #pv .mb-ic{min-width:44px;padding:0;color:var(--label-primary);text-decoration:none}
 #pv .mb-item::before,#pv .mb-ic::before,#pv .mb-lvl::before{content:"";position:absolute;inset:-7px 0}
 #pv .mb-item:active,#pv .mb-ic:active,#pv .mb-lvl:active{transform:scale(.94)}
-#pv .mb-item,#pv .mb-ic,#pv .mb-lvl,#pv.desk .ric{transition:transform .14s var(--ease),background-color .15s ease}
+#pv .mb-item,#pv .mb-ic,#pv .mb-lvl,#pv.desk .ric{transition:transform 150ms var(--m-out,ease),background-color 150ms ease}
 #pv .mb-item:focus-visible,#pv .mb-ic:focus-visible,#pv .mb-lvl:focus-visible,#pv.desk .ric:focus-visible{outline:2px solid var(--focus-ring,var(--acc));outline-offset:2px}
 /* Tooltip am Desktop (Maus): Name unter dem Symbol */
 @media (hover:hover) and (pointer:fine){
@@ -538,7 +538,7 @@ html.pv-desk,html.pv-desk body{height:100%;margin:0;overflow:hidden;overscroll-b
 #pv .pgbar{height:44px}
 /* Themen: Aufklappen ohne Höhen-Animation; offener Text darf auf die nächste Seite laufen */
 #pv .th .a{display:none;grid-template-rows:none;transition:none;max-height:none;overflow:visible}
-#pv .th.open .a{display:block;animation:pv-in .2s var(--ease) both}
+#pv .th.open .a{display:block;animation:pv-in var(--m-base) var(--m-out) both}
 #pv .th .a > .ain{overflow:visible}
 #pv .pg .th.open{break-inside:auto}
 @keyframes pv-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
@@ -556,7 +556,7 @@ html.pv-desk,html.pv-desk body{height:100%;margin:0;overflow:hidden;overscroll-b
    120–300 ms, weiche Kurven, nur transform und opacity, unterbrechbar (Transitions statt
    Endlos-Keyframes), kein Layout-Shift, keine Dauerschleifen als Dekoration.
    Je Ansicht höchstens eine auffällige Bewegung gleichzeitig. Reduzierte Bewegung: überblenden. */
-#pv{--m-fast:140ms;--m-base:200ms;--m-slow:280ms;--m-out:cubic-bezier(.23,1,.32,1);--m-io:cubic-bezier(.77,0,.175,1)}
+#pv{--m-fast:150ms;--m-base:200ms;--m-slow:300ms;--m-out:cubic-bezier(.23,1,.32,1);--m-io:cubic-bezier(.77,0,.175,1)}
 
 /* Räumliche Orientierung: Fenster, Schreibtischseiten, Bereiche, Einstellungen */
 #pv #stage.opening{animation:pv-winin var(--m-slow) var(--m-out)}
@@ -571,14 +571,14 @@ html.pv-desk,html.pv-desk body{height:100%;margin:0;overflow:hidden;overscroll-b
 #pv .tb-toggle i{transition:transform var(--m-slow) var(--m-out)}
 
 /* Sanfter Einstieg: ein gemeinsames Auftauchen je Ansicht, kurz und gestaffelt */
-#pv .board .card{animation:pv-win var(--m-slow) var(--m-out) both;animation-delay:calc(var(--i,0) * 24ms)}
+#pv .board .card{animation:pv-win var(--m-slow) var(--m-out) both;animation-delay:min(calc(var(--i,0) * 24ms), 200ms)}
 @keyframes pv-win{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 #pv .view.on .card,#pv .view.on .panel,#pv .view.on .lcard,#pv .nrow{animation:pv-rise var(--m-slow) var(--m-out) both}
 @keyframes pv-rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 #pv .dots i,#pv .wk i{animation:pv-dotin var(--m-base) var(--m-out) both}
 #pv .cal i.now{animation:pv-pop var(--m-slow) var(--m-out) both}
 #pv .qz .q,#pv .prdone,#pv .exres{animation:pv-qin var(--m-base) var(--m-out) both}
-#pv .opt,#pv .rv{animation:pv-fadeup var(--m-base) var(--m-out) both;animation-delay:calc(var(--d,0) * 30ms)}
+#pv .opt,#pv .rv{animation:pv-fadeup var(--m-base) var(--m-out) both;animation-delay:min(calc(var(--d,0) * 30ms), 200ms)}
 #pv .msg{animation:pv-msgin var(--m-base) var(--m-out) forwards}
 #pv .ric.on::before{animation:none}
 
@@ -620,7 +620,7 @@ html.pv-desk,html.pv-desk body{height:100%;margin:0;overflow:hidden;overscroll-b
 
 @media (prefers-reduced-motion:reduce){
   #pv *,#pv *::before,#pv *::after{animation-duration:1ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:1ms!important}
-  #pv .view,#pv .sheet,#pv .scrim,#pv .dk-note,#pv .rate,#pv .expl{transition:opacity var(--m-base) ease!important}
+  #pv .view,#pv .sheet,#pv .scrim,#pv .dk-note,#pv .rate,#pv .expl{transition:opacity var(--m-fast) ease!important}
   #pv .track{transition:none!important}
 }
 #pv[data-motion="off"] *,#pv[data-motion="off"] *::before,#pv[data-motion="off"] *::after{animation-duration:1ms!important;animation-delay:0s!important;transition-duration:1ms!important}
@@ -637,3 +637,43 @@ html.pv-desk,html.pv-desk body{height:100%;margin:0;overflow:hidden;overscroll-b
 #pv .pg-range{width:min(180px,44%);height:44px;margin:0 6px;accent-color:var(--label-primary);cursor:pointer}
 #pv .pg-range[hidden]{display:none}
 #pv .pg-range:focus-visible{outline:2px solid var(--focus-ring,var(--acc));outline-offset:2px;border-radius:8px}
+
+/* Klausurumfang: Kapitelliste blättert statt zu scrollen, ganze Zeile ist die 44-px-Trefferfläche */
+#pv #kdList.pg{min-height:0}
+#pv .kd-list label{min-height:44px;display:flex;align-items:center}
+#pv .wkbar i em{color:var(--label-secondary)}
+/* Dialog: Glas dichter, damit kein Hintergrundtext durch den Inhalt scheint */
+#pv .kdlg{background:color-mix(in srgb,var(--bg-primary-elevated) 94%,transparent)}
+/* Gewählter Lernmodus bleibt beim Überfahren gefüllt (sonst weiße Schrift auf hellem Grau) */
+#pv .mode.on,#pv .mode.on:hover,#pv .exd.now,#pv .exd.now:hover{background:var(--blue)}
+/* Reihenfolge-Chips im Quiz: volle Fingerhöhe */
+#pv .chip.ord{min-height:44px}
+/* Widget-Liste in den Einstellungen: Zeilen und Pfeile in voller Fingergröße */
+#pv .wlist li{grid-template-columns:minmax(0,1fr) 44px 44px 51px;gap:0 2px;height:44px}
+#pv .wl-mv{width:44px;height:44px}
+#pv .wl-sw::after{content:"";position:absolute;left:0;right:0;top:min(0px,calc(50% - 22px));bottom:min(0px,calc(50% - 22px))}
+/* Lange Fachwörter in Fenstertiteln trennen statt unter die Fortschrittsanzeige laufen */
+#pv .vhead h1{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
+/* Handy hochkant: Lernfeld-Kacheln kompakt, damit Zahlen und Status vollständig sichtbar bleiben */
+@media (max-width:480px){
+  #pv.desk #v-lern .lcard,#pv.desk.compact-win #v-lern .lcard{padding:6px 10px;gap:0}
+  #pv.desk #v-lern .lcard .ring{top:7px;right:8px;width:28px;height:28px}
+  #pv.desk #v-lern .lcard .ring svg{width:28px;height:28px}
+  #pv.desk #v-lern .lcard .ring em{font-size:9px}
+  #pv.desk #v-lern .lcard .cd,#pv.desk.compact-win #v-lern .lcard .cd{font-size:11px;padding-right:32px}
+  #pv.desk #v-lern .lcard .st{margin-top:2px;font-size:12px;line-height:16px}
+  #pv.desk #v-lern .lcard .kpi{gap:10px;padding-top:6px}
+  #pv.desk #v-lern .lcard .kpi b{font-size:15px;margin-bottom:1px}
+  #pv.desk #v-lern .lcard .kpi div{font-size:11px;line-height:1.2}
+  #pv.desk #v-lern .lcard h3{position:absolute;width:1px;height:1px;margin:0;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+}
+/* Wissensgraph schmal: Suche in eigene Zeile unter den Titel statt über ihn */
+@media (max-width:760px){
+  #pv.desk #v-marco.view:not(#v-dash) .vhead{flex-wrap:wrap;row-gap:8px}
+  #pv.desk #v-marco.view:not(#v-dash) .vhead .hi{flex:1 1 100%}
+  #pv.desk #v-marco.view:not(#v-dash) .vhead .mfind{flex:1 1 0;width:auto;min-width:0}
+}
+@media (max-width:760px){#pv .mfoot{gap:0 6px}#pv .mfoot .lg{height:44px}}
+/* Zurück-Link: 44-px-Trefferfläche darf nicht unter die Fensterleiste reichen */
+#pv .view .vhead .back{margin-top:2px}
+#pv .msel{min-height:44px}
