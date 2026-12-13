@@ -74,7 +74,8 @@
     '<div class="mb-r">' +
       '<button class="mb-lvl" id="mbLvl" aria-label="Level"><span class="mb-lv">Lv <b id="mbLvN">1</b></span><span class="mb-xp" aria-hidden="true"><i id="mbXp"></i></span><span class="mb-xpn" id="mbXpN">0 XP</span></button>' +
       '<span class="mb-streak" id="mbStreak" title="Serie">' + ico('i-flame', 14) + '<b>0</b></span>' +
-      '<button class="mb-ic" id="mbSet" aria-label="Einstellungen">' + ico('i-gear', 16) + '</button>' +
+      '<button class="mb-ic" id="mbSet" aria-label="Einstellungen">' + ico('i-gear', 18) + '</button>' +
+      '<a class="mb-ic" id="mbOut" href="/" aria-label="Zum Public Layer">' + ico('i-out', 18) + '</a>' +
       '<span class="mb-clock" id="mbClock">—</span>' +
     '</div>';
   PV.insertBefore(mbar, wall.nextSibling);
@@ -443,7 +444,7 @@
     var ck = $('#ckT'); if (ck.dataset.v !== hm) { ck.dataset.v = hm; ck.innerHTML = dotm(hm, hm + ' Uhr'); }
     $('#ckW').textContent = DAYS[d.getDay()];
     $('#ckD').textContent = d.getDate() + '. ' + MON[d.getMonth()];
-    $('#mbClock').textContent = DAYS[d.getDay()].slice(0, 2) + '. ' + d.getDate() + '. ' + MON[d.getMonth()].slice(0, 3) + '.  ' + p2(d.getHours()) + ':' + p2(d.getMinutes());
+    $('#mbClock').innerHTML = '<span class="mb-d">' + DAYS[d.getDay()].slice(0, 2) + '. ' + d.getDate() + '. ' + MON[d.getMonth()].slice(0, 3) + '.</span> ' + p2(d.getHours()) + ':' + p2(d.getMinutes());
     var cb = $('#calBigD'); if (cb) { cb.innerHTML = dotm(String(d.getDate()), d.getDate() + '.'); $('#calBigW').textContent = DAYS[d.getDay()]; }
   }
   clock();

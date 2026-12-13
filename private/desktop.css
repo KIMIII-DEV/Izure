@@ -10,7 +10,7 @@
 html.pv-desk,html.pv-desk body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
 #pv.desk{
   position:fixed;inset:0;overflow:hidden;
-  --mb:34px;
+  --mb:44px;
   --dock-h:64px;
   --dock-gap:10px;
   --dock-r:calc(var(--dock-h) + var(--dock-gap) * 2);
@@ -27,7 +27,7 @@ html.pv-desk,html.pv-desk body{height:100%;margin:0;overflow:hidden;overscroll-b
    Rot/Grün bleiben Funktionsfarben für falsch/richtig in den Lernfenstern, nie Dekoration. */
 #pv.desk{--acc:var(--blue-tx,var(--blue));--acc-2:color-mix(in srgb,var(--acc) 58%,var(--w-surf));--acc-3:color-mix(in srgb,var(--acc) 30%,var(--w-surf))}
 #pv.desk[data-surface="dark"]{--w-surf:#141416;--glass-w:color-mix(in srgb,#1c1c1e 64%,transparent);--glass-edge:inset 0 0 0 .5px rgba(255,255,255,.14),inset 0 1px 0 rgba(255,255,255,.07)}
-@media (pointer:coarse){#pv.desk{--mb:calc(40px + env(safe-area-inset-top))}}
+@media (pointer:coarse){#pv.desk{--mb:calc(44px + env(safe-area-inset-top))}}
 
 #pv .dotnum{font-family:var(--font-sans);font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 /* Punktmatrix */
@@ -73,7 +73,7 @@ html.pv-desk,html.pv-desk body{height:100%;margin:0;overflow:hidden;overscroll-b
 #pv .mb-streak{display:flex;align-items:center;gap:3px;padding:0 8px;color:var(--label-primary);flex:none}
 #pv .mb-streak b{font-weight:600;font-variant-numeric:tabular-nums}
 #pv .mb-clock{padding:0 4px 0 8px;white-space:pre;font-variant-numeric:tabular-nums;flex:none}
-@media (pointer:coarse){#pv .mb-item,#pv .mb-ic{height:40px;min-width:40px}#pv .mb-lvl{height:32px}}
+
 
 /* ══ Dock (Glas, einfarbige Symbole) ══════════════════════════════════ */
 #pv.desk #rail{position:fixed;left:50%;right:auto;top:auto;bottom:calc(var(--dock-gap) + env(safe-area-inset-bottom));width:auto;height:var(--dock-h);transform:translateX(-50%);
@@ -380,10 +380,7 @@ html.pv-desk,html.pv-desk body{height:100%;margin:0;overflow:hidden;overscroll-b
   #pv.desk .view,#pv.desk .view.on{padding:12px!important}
   #pv.desk .view:not(#v-dash) .vhead h1{font-size:20px}
 }
-@media (max-width:420px){
-  #pv.desk #rail .grp.low{padding-left:2px}
-  #pv.desk .ric{width:40px}
-}
+
 /* Handy quer: Dock an die Seite, damit die Höhe für Inhalte bleibt */
 #pv.desk.dock-side{--dock-r:0px}
 #pv.desk.dock-side #rail{left:calc(8px + env(safe-area-inset-left));right:auto;top:calc(var(--mb) + 8px);bottom:8px;width:60px;height:auto;transform:none;flex-direction:column;justify-content:center;padding:6px;border-radius:20px}
@@ -491,3 +488,28 @@ html.pv-desk,html.pv-desk body{height:100%;margin:0;overflow:hidden;overscroll-b
 #pv.desk #thlist .th .rel,#pv.desk[data-surface] #thlist .th .rel{background:var(--fill-tertiary);color:var(--label-secondary)}
 /* „Aktuelles Zentrum“ ist ein <span class="pill">: wie ein Knopf zentrieren */
 #pv span.pill{display:inline-flex;align-items:center;justify-content:center;line-height:1}
+
+/* ══ Taskleiste und Infoleiste: ein Symbolraster, vier Zustände, 44-px-Trefferflächen ══
+   Dock: nur die acht Apps. Einstellungen und „Zum Public Layer“ stehen oben rechts in der Infoleiste.
+   Glyphen: 24er-Raster, 2 px Strich, runde Enden (iOS Core), im Dock 24 px, in der Infoleiste 18 px. */
+#pv.desk #rail .grp.low{display:none}
+#pv .mb-item,#pv .mb-ic,#pv .mb-lvl{position:relative;height:30px}
+#pv .mb-ic{min-width:44px;padding:0;color:var(--label-primary);text-decoration:none}
+#pv .mb-item::before,#pv .mb-ic::before,#pv .mb-lvl::before{content:"";position:absolute;inset:-7px 0}
+#pv .mb-item:active,#pv .mb-ic:active,#pv .mb-lvl:active{transform:scale(.94)}
+#pv .mb-item,#pv .mb-ic,#pv .mb-lvl,#pv.desk .ric{transition:transform .14s var(--ease),background-color .15s ease}
+#pv .mb-item:focus-visible,#pv .mb-ic:focus-visible,#pv .mb-lvl:focus-visible,#pv.desk .ric:focus-visible{outline:2px solid var(--focus-ring,var(--acc));outline-offset:2px}
+/* Tooltip am Desktop (Maus): Name unter dem Symbol */
+@media (hover:hover) and (pointer:fine){
+  #pv .mb-ic::after{content:attr(aria-label);position:absolute;top:calc(100% + 10px);right:0;padding:6px 9px;border-radius:9px;white-space:nowrap;
+    background:var(--glass-fill);color:var(--label-primary);font:500 12px/1 var(--font-sans);box-shadow:var(--shadow-glass-control,0 4px 16px rgba(0,0,0,.12));
+    -webkit-backdrop-filter:blur(var(--glass-blur-control,12px));backdrop-filter:blur(var(--glass-blur-control,12px));opacity:0;transform:translateY(-3px);pointer-events:none;transition:opacity .15s ease,transform .15s var(--ease)}
+  #pv .mb-ic:hover::after,#pv .mb-ic:focus-visible::after{opacity:1;transform:none}
+}
+@media (max-width:760px){
+  #pv.desk #rail{justify-content:space-between;padding:6px 8px}
+  #pv.desk .ric,#pv.desk[data-surface] .ric{width:44px;height:44px}
+}
+/* Schmale Handys: Datum steht im Uhr-Widget, oben bleibt die Uhrzeit */
+@media (max-width:480px){#pv .mb-clock .mb-d{display:none}#pv .mb-r{gap:0}}
+@media (prefers-reduced-motion:reduce){#pv .mb-item:active,#pv .mb-ic:active,#pv .mb-lvl:active,#pv.desk .ric:active{transform:none}}
