@@ -29,7 +29,7 @@
     el.classList.add('pg');
     if (!el.hasAttribute('tabindex')) el.tabIndex = 0;
     var bar = h('div', 'pgbar', '<button class="pg-b pg-prev" type="button" aria-label="Vorherige Seite"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
-      '<span class="pg-dots" role="group" aria-label="Seiten"></span><span class="pg-n" aria-live="polite"></span>' +
+      '<span class="pg-dots" role="group" aria-label="Seiten"></span><input class="pg-range" type="range" min="1" max="2" value="1" step="1" aria-label="Seite wählen" hidden><span class="pg-n" aria-live="polite"></span>' +
       '<button class="pg-b pg-next" type="button" aria-label="Nächste Seite"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>');
     bar.hidden = true;
     it.bar = bar;
@@ -37,6 +37,7 @@
     bar.querySelector('.pg-prev').addEventListener('click', function () { to(it, it.page - 1); });
     bar.querySelector('.pg-next').addEventListener('click', function () { to(it, it.page + 1); });
     bar.querySelector('.pg-dots').addEventListener('click', function (e) { var d = e.target.closest('[data-p]'); if (d) to(it, +d.dataset.p); });
+    bar.querySelector('.pg-range').addEventListener('input', function (e) { to(it, +e.target.value - 1); });
 
     // Tastatur
     function key(e) {
@@ -152,8 +153,13 @@
 
   function paint(it) {
     var bar = it.bar, n = it.pages, p = it.page;
-    var dots = bar.querySelector('.pg-dots'), lab = bar.querySelector('.pg-n');
-    if (n <= MAXDOTS) {
+    var dots = bar.querySelector('.pg-dots'), lab = bar.querySelector('.pg-n'), rg = bar.querySelector('.pg-range');
+    // Punkte haben je 44 px Trefferfläche: nur so viele, wie neben die beiden Pfeile passen
+    var fit = Math.max(0, Math.floor(((it.el.clientWidth || 300) - 2 * 44 - 24) / 44));
+    var useDots = n <= Math.min(MAXDOTS, fit);
+    rg.hidden = useDots;
+    if (!useDots) { rg.max = n; if (+rg.value !== p + 1) rg.value = p + 1; }
+    if (useDots) {
       if (dots.childElementCount !== n) {
         var s = '';
         for (var i = 0; i < n; i++) s += '<button class="pg-d" type="button" data-p="' + i + '" aria-label="Seite ' + (i + 1) + ' von ' + n + '"><i></i></button>';

@@ -233,7 +233,9 @@ function cards(){
   pcto($('#pb'),pct);
   fitDeck();
   var fc=$('#fc');
-  function flip(){flipped=!flipped;fc.classList.toggle('flip',flipped);$('#rate').classList.toggle('show',flipped)}
+  function faces(){fc.querySelector('.fcf').setAttribute('aria-hidden',flipped?'true':'false');fc.querySelector('.fcb').setAttribute('aria-hidden',flipped?'false':'true')}
+  function flip(){flipped=!flipped;fc.classList.toggle('flip',flipped);$('#rate').classList.toggle('show',flipped);faces()}
+  faces();
   fc.addEventListener('click',flip);
   fc.addEventListener('keydown',function(e){if(e.key===' '||e.key==='Enter'){e.preventDefault();flip()}});
   $('#cflip').addEventListener('click',function(e){e.stopPropagation();flip()});
@@ -245,7 +247,7 @@ function cards(){
       var ok=b.dataset.r==='1';
       (ok?known:again).push(order[fi]);
       var d=$('.deck');d.classList.add(ok?'out-r':'out-l');
-      setTimeout(function(){fi++;flipped=false;cards()},330);
+      setTimeout(function(){fi++;flipped=false;cards()},220);
     });
   });
   setTimeout(function(){fc.focus({preventScroll:true})},60);

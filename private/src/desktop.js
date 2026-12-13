@@ -87,7 +87,12 @@
     '<div class="lights"><button class="tl c" aria-label="Fenster schließen"></button><button class="tl m" aria-label="Ins Dock legen"></button><button class="tl z" aria-label="Fenster maximieren"></button></div>' +
     '<b class="wtitle" id="wTitle">—</b>';
   stage.insertBefore(wbar, stage.firstChild);
-  function toDesk() { if (window.goView) window.goView('dash'); }
+  function toDesk() {
+    if (!window.goView) return;
+    if (still() || PV.dataset.mode !== 'win') return window.goView('dash');
+    stage.classList.add('closing');
+    setTimeout(function () { stage.classList.remove('closing'); window.goView('dash'); }, 150);
+  }
   $('.tl.c', wbar).addEventListener('click', toDesk);
   $('.tl.m', wbar).addEventListener('click', function () {
     if (still()) return toDesk();
@@ -503,23 +508,15 @@
     var f = h('span', 'xpf', '+' + xp + ' XP');
     f.style.left = lastPt.x + 'px'; f.style.top = lastPt.y + 'px';
     PV.appendChild(f);
-    setTimeout(function () { f.remove(); }, 1000);
+    var E = 'cubic-bezier(.23,1,.32,1)';
+    if (!f.animate) { setTimeout(function () { f.remove(); }, 900); return; }
+    f.animate([{ opacity: 0, transform: 'translate(-50%,-40%) scale(.94)' }, { opacity: 1, transform: 'translate(-50%,-90%)' }], { duration: 200, easing: E, fill: 'forwards' });
+    setTimeout(function () {
+      f.animate([{ opacity: 1, transform: 'translate(-50%,-90%)' }, { opacity: 0, transform: 'translate(-50%,-140%)' }], { duration: 180, easing: 'ease-in', fill: 'forwards' }).onfinish = function () { f.remove(); };
+    }, 700);
   }
   function levelUp(ev) {
     var ov = h('div', 'lvup', '<div class="lu-card" role="status"><span class="lu-k">Level erreicht</span><b class="lu-n dotnum">' + ev.level + '</b><span class="lu-t">' + esc(ev.title) + '</span><button class="btn sm">Weiter</button></div>');
-    if (!still()) {
-      var burst = h('div', 'confetti');
-      for (var i = 0; i < 32; i++) {
-        var c = h('i'), a = (i / 32) * Math.PI * 2, r = 120 + Math.random() * 130;
-        c.style.setProperty('--x', (Math.cos(a) * r).toFixed(0) + 'px');
-        c.style.setProperty('--y', (Math.sin(a) * r - 50).toFixed(0) + 'px');
-        c.style.setProperty('--r', (Math.random() * 540 - 270).toFixed(0) + 'deg');
-        c.style.setProperty('--d', (Math.random() * 120).toFixed(0) + 'ms');
-        c.className = 'k' + (i % 4);
-        burst.appendChild(c);
-      }
-      ov.appendChild(burst);
-    }
     PV.appendChild(ov);
     requestAnimationFrame(function () { ov.classList.add('on'); });
     function close() { ov.classList.remove('on'); setTimeout(function () { ov.remove(); }, 240); }
@@ -539,7 +536,7 @@
   });
   addEventListener('izure:progress', paint);
 
-  $('#mbSet').addEventListener('click', function () { var g = $('#setgo'); if (g) g.click(); });
+  $('#mbSet').addEventListener('click', function () { if (window.openSettings) window.openSettings(); });
   $('#mbLvl').addEventListener('click', function () { toDesk(); setTimeout(function () { reveal('level'); }, 60); });
 
   /* ══ Einstellungen: Reiter „Darstellung“ und „Widgets“ ══ */

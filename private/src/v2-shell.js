@@ -253,7 +253,8 @@ function openSet(o){
   if(o){w.hidden=false;requestAnimationFrame(function(){w.classList.add('on')})}
   else{w.classList.remove('on');setTimeout(function(){w.hidden=true},340)}
 }
-$('#setgo').addEventListener('click',function(){openSet(true)});
+window.openSettings=function(){openSet(true)};
+if($('#setgo'))$('#setgo').addEventListener('click',function(){openSet(true)});
 $('#setclose').addEventListener('click',function(){openSet(false)});
 $('#scrim').addEventListener('click',function(){openSet(false)});
 $('#setreset').addEventListener('click',function(){cfg=Object.assign({},DEF);apply()});

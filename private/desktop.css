@@ -513,3 +513,127 @@ html.pv-desk,html.pv-desk body{height:100%;margin:0;overflow:hidden;overscroll-b
 /* Schmale Handys: Datum steht im Uhr-Widget, oben bleibt die Uhrzeit */
 @media (max-width:480px){#pv .mb-clock .mb-d{display:none}#pv .mb-r{gap:0}}
 @media (prefers-reduced-motion:reduce){#pv .mb-item:active,#pv .mb-ic:active,#pv .mb-lvl:active,#pv.desk .ric:active{transform:none}}
+
+/* ══ Lesbarkeit und Trefferflächen (iOS Core: Text ≥ 4,5:1, alles Antippbare ≥ 44 × 44) ══ */
+/* Sekundärtext: AA-Token statt Apple-Referenzwert (3,4:1) – gilt auf Weiß und auf Grau/Glas */
+#pv:not([data-surface="warm"]){--label-secondary:var(--text-secondary-on-gray-aa)}
+/* Kleinere Bedienelemente: unsichtbare 44-px-Fläche um die Mitte, die Optik bleibt */
+#pv :is(.btn,.pill,.chip,.xbtn,.back,.lg,.mrel,.nav-ic,.kopt,.klink,.rt,.opts2 button,.st-seg button,.fcnav button,.ord,.panes button){position:relative}
+#pv :is(.btn,.pill,.chip,.xbtn,.back,.lg,.mrel,.nav-ic,.kopt,.klink,.rt,.opts2 button,.st-seg button,.fcnav button,.ord,.panes button)::after{
+  content:"";position:absolute;top:min(0px,calc(50% - 22px));bottom:min(0px,calc(50% - 22px));left:min(0px,calc(50% - 22px));right:min(0px,calc(50% - 22px))}
+/* Dicht stehende Punkte und Felder: Mittenabstand 44 px */
+#pv.desk{--dots-h:44px}
+#pv .pdots{gap:0}
+#pv .pdot{width:44px;height:44px}
+#pv .pdot::before{display:none}
+#pv .swatches{gap:12px}
+#pv .swatches button{width:32px;height:32px}
+#pv .swatches button::before{content:"";position:absolute;inset:-6px;border-radius:50%}
+#pv .lights{gap:32px}
+#pv .tl::before{inset:-16px}
+#pv.desk[data-mode="win"] .wbar{height:44px}
+#pv .pg-d{width:44px;height:44px}
+#pv .pg-b{width:44px;height:44px}
+#pv .pg-b::before{display:none}
+#pv .pgbar{height:44px}
+/* Themen: Aufklappen ohne Höhen-Animation; offener Text darf auf die nächste Seite laufen */
+#pv .th .a{display:none;grid-template-rows:none;transition:none;max-height:none;overflow:visible}
+#pv .th.open .a{display:block;animation:pv-in .2s var(--ease) both}
+#pv .th .a > .ain{overflow:visible}
+#pv .pg .th.open{break-inside:auto}
+@keyframes pv-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+/* weitere Trefferflächen */
+#pv :is(#pomgo,.pthread button,.pic,.nw){position:relative}
+#pv :is(#pomgo,.pthread button)::after{content:"";position:absolute;top:min(0px,calc(50% - 22px));bottom:min(0px,calc(50% - 22px));left:min(0px,calc(50% - 22px));right:min(0px,calc(50% - 22px))}
+#pv .phist .nw{min-height:44px}
+#pv .pic.send,#pv .pic{width:44px;height:44px}
+#pv #pInput{min-height:44px}
+#pv #mq{height:44px}
+#pv .typein{min-height:44px}
+
+/* ══ Bewegung ═══════════════════════════════════════════════════════════════════════════
+   Regeln: nur Rückmeldung, räumliche Orientierung, Zustandswechsel, sanfter Einstieg.
+   120–300 ms, weiche Kurven, nur transform und opacity, unterbrechbar (Transitions statt
+   Endlos-Keyframes), kein Layout-Shift, keine Dauerschleifen als Dekoration.
+   Je Ansicht höchstens eine auffällige Bewegung gleichzeitig. Reduzierte Bewegung: überblenden. */
+#pv{--m-fast:140ms;--m-base:200ms;--m-slow:280ms;--m-out:cubic-bezier(.23,1,.32,1);--m-io:cubic-bezier(.77,0,.175,1)}
+
+/* Räumliche Orientierung: Fenster, Schreibtischseiten, Bereiche, Einstellungen */
+#pv #stage.opening{animation:pv-winin var(--m-slow) var(--m-out)}
+@keyframes pv-winin{from{opacity:0;transform:scale(.96) translateY(8px)}to{opacity:1;transform:none}}
+#pv .track{transition:transform var(--m-slow) var(--m-out)}
+#pv .view{transition:opacity var(--m-base) ease,transform var(--m-slow) var(--m-out)}
+#pv .scrim{transition:opacity var(--m-base) ease}
+#pv .sheet{transition:transform var(--m-slow) var(--m-out),opacity var(--m-base) ease}
+#pv.desk[data-mode] #stage{transition:none}
+#pv .tb-panel{transition:none}
+#pv .tb-panel>*{transition:opacity var(--m-base) ease,transform var(--m-slow) var(--m-out)}
+#pv .tb-toggle i{transition:transform var(--m-slow) var(--m-out)}
+
+/* Sanfter Einstieg: ein gemeinsames Auftauchen je Ansicht, kurz und gestaffelt */
+#pv .board .card{animation:pv-win var(--m-slow) var(--m-out) both;animation-delay:calc(var(--i,0) * 24ms)}
+@keyframes pv-win{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+#pv .view.on .card,#pv .view.on .panel,#pv .view.on .lcard,#pv .nrow{animation:pv-rise var(--m-slow) var(--m-out) both}
+@keyframes pv-rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+#pv .dots i,#pv .wk i{animation:pv-dotin var(--m-base) var(--m-out) both}
+#pv .cal i.now{animation:pv-pop var(--m-slow) var(--m-out) both}
+#pv .qz .q,#pv .prdone,#pv .exres{animation:pv-qin var(--m-base) var(--m-out) both}
+#pv .opt,#pv .rv{animation:pv-fadeup var(--m-base) var(--m-out) both;animation-delay:calc(var(--d,0) * 30ms)}
+#pv .msg{animation:pv-msgin var(--m-base) var(--m-out) forwards}
+#pv .ric.on::before{animation:none}
+
+/* Rückmeldung und Zustandswechsel */
+#pv .opt.right{animation:pv-okpop var(--m-slow) var(--m-out)}
+@keyframes pv-okpop{40%{transform:scale(1.02)}}
+#pv .opt.wrong{animation:pv-shake var(--m-slow) var(--m-io)}
+@keyframes pv-shake{20%,60%{transform:translateX(-4px)}40%,80%{transform:translateX(4px)}}
+#pv .expl{transition:none}
+#pv .expl:not(.show){display:none}
+#pv .expl.show{max-height:none;opacity:1;animation:pv-in var(--m-base) var(--m-out) both}
+#pv .fcin{transition:transform var(--m-slow) var(--m-out)}
+#pv .deck{transition:transform var(--m-base) var(--m-out),opacity var(--m-base) ease}
+#pv .rate{transition:opacity var(--m-base) ease,transform var(--m-base) var(--m-out)}
+#pv .yt .ply{transition:transform var(--m-base) var(--m-out)}
+#pv .mb-lvl.gain{animation:pv-gain var(--m-slow) var(--m-out)}
+#pv .dk-note{transition:transform var(--m-slow) var(--m-out),opacity var(--m-base) ease}
+#pv .lu-card{transition:transform var(--m-slow) var(--m-out),opacity var(--m-base) ease}
+#pv .mc-edge.grow{animation:pv-mcdraw var(--m-slow) var(--m-out) forwards}
+#pv .board .card.is-focus{animation:none}
+#pv .board .card.is-focus::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 3px var(--acc);pointer-events:none;animation:pv-ring var(--m-slow) ease-out 2 alternate both}
+@keyframes pv-ring{from{opacity:0}to{opacity:1}}
+
+/* Fortschritt: Zahlen und Balken springen auf den neuen Wert (keine width-/Stroke-Animation) */
+#pv .bar i,#pv .lfr .pr .t i,#pv .prbar i,#pv .wtile .gaug i,#pv .pseg i::after{transition:none}
+#pv .lcard .ring .fgc,#pv .ring2 .f,#pv .lv-rings .rf{transition:none}
+#pv .mb-xp i,#pv .lv-bar i{transition:transform var(--m-slow) var(--m-out)}
+#pv .pdot i,#pv .pg-d i{transition:transform var(--m-base) var(--m-out),background-color var(--m-base) ease}
+#pv .th button,#pv .lfr,#pv .mrel,#pv .nrow a{transition:background-color var(--m-base) ease}
+#pv .opts2 button,#pv .exd{transition:background-color var(--m-base) ease,color var(--m-base) ease,border-color var(--m-base) ease}
+#pv .mc-edge{transition:stroke var(--m-base) ease}
+
+/* Keine Dauerschleifen als Dekoration. Erlaubt bleiben nur Status-Schleifen:
+   Punchy schreibt (.ptype), Ambiance spielt (.eq/.wave nur während der Wiedergabe). */
+#pv .caret,#pv .live i,#pv .wnow .sun,#pv .tapme::before,#pv .pempty .orb,#pv .exhd b.warn,#pv .wall i,#pv .mq .track{animation:none}
+#pv .caret{opacity:0}
+#pv .eq i{animation:none}
+#pv .confetti{display:none}
+
+@media (prefers-reduced-motion:reduce){
+  #pv *,#pv *::before,#pv *::after{animation-duration:1ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:1ms!important}
+  #pv .view,#pv .sheet,#pv .scrim,#pv .dk-note,#pv .rate,#pv .expl{transition:opacity var(--m-base) ease!important}
+  #pv .track{transition:none!important}
+}
+#pv[data-motion="off"] *,#pv[data-motion="off"] *::before,#pv[data-motion="off"] *::after{animation-duration:1ms!important;animation-delay:0s!important;transition-duration:1ms!important}
+
+/* Fenster schließen: schneller als öffnen (150 ms, leicht kleiner, ausblenden) */
+#pv #stage.closing{transform:scale(.96);opacity:0;transition:transform 150ms ease-in,opacity 150ms ease-in}
+/* Dock: Punkt = Fenster offen, Kapsel = Fenster im Vordergrund */
+#pv.desk:not(.dock-side) .ric.run::after{width:14px;margin-left:-7px;border-radius:2px;transform:scaleX(.29);transition:transform var(--m-base) var(--m-out)}
+#pv.desk:not(.dock-side) .ric.run.on::after{transform:none}
+/* Schwebende XP: rein, kurz stehen, raus (WAAPI in desktop.js) */
+#pv .xpf{animation:none}
+
+/* Pager: passen die Punkte nicht in die Breite, springt ein Schieberegler direkt auf jede Seite */
+#pv .pg-range{width:min(180px,44%);height:44px;margin:0 6px;accent-color:var(--label-primary);cursor:pointer}
+#pv .pg-range[hidden]{display:none}
+#pv .pg-range:focus-visible{outline:2px solid var(--focus-ring,var(--acc));outline-offset:2px;border-radius:8px}
