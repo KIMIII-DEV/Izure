@@ -108,7 +108,8 @@ window.__IZT = {
     // (deckt der Quiztest Frage für Frage ab) und die Aufnahme-Stopptaste (braucht Mikrofonfreigabe)
     return [...pvEl().querySelectorAll(INTER)].filter(e=>!e.closest('svg')&&!e.classList.contains('fit-hide')&&!e.disabled
       &&!e.closest('#practice .qz, #practice .qbody, #practice .opts, #practice .opts2, #practice .clz, #practice .ordwrap, #qcheck')&&e.id!=='qcheck'&&e.id!=='pStop'
-      &&!(e.hidden&&!e.textContent.trim())).map(key); },
+      &&!(e.hidden&&!e.textContent.trim())
+      &&!(e.closest('.pgbar')&&(e.closest('.pgbar').hidden||getComputedStyle(e.closest('.pgbar')).display==='none'||e.closest('[hidden]')))).map(key); },
   checks(opts){
     const out=[]; const add=(k,m)=>out.push({k,m});
     // offener modaler Dialog: nur er zählt, der Rest liegt bewusst dahinter
@@ -461,6 +462,7 @@ def quiz_full(run):
         if not (lo <= i + 1 <= hi):
             continue
         if not open_lf(i):
+            res['issues'].append(('quiz', f'Lernfeld {i+1} ließ sich nicht öffnen', '-'))
             continue
         r = {'themen_daten': len(lf['themen']), 'karten_daten': len(lf['cards']), 'aufgaben_daten': len(set(lf['quiz'])),
              'themen_ui': 0, 'karten_ui': 0, 'karten_rueckseiten_ui': 0, 'aufgaben_ui': 0, 'antworten_ui': 0, 'unbekannt': 0}

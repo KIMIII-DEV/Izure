@@ -800,3 +800,22 @@ html.pv-desk,html.pv-desk body{height:100%;margin:0;overflow:hidden;overscroll-b
 html[data-theme$="-ic"] #pv :is(.card,.panel,.lcard,.sheet,#stage,#rail,.mbar){box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--label-primary) 50%,transparent)}
 #pv .board .bpage{clip-path:inset(0 1px)}
 #pv .wv-now .wretry{align-self:flex-start;margin-top:8px}
+/* Nach dem Prüfen, wenn es eng wird: nur gewählte und richtige Antworten bleiben stehen, Erklärung kompakt */
+#pv .qz.fit4 .opt.lock:not(.pick):not(.right):not(.ok){display:none}
+#pv .qz.fit5 .expl span,#pv .qz.fit5 .expl em{font-size:12px;line-height:1.35}
+#pv .qz.fit5 .q{font-size:14px}
+/* Begrüßung: Untertitel darf zweizeilig umbrechen statt mitten im Satz abzubrechen */
+#pv .w-greet .vhead .sub{white-space:normal;overflow:visible;text-overflow:clip}
+/* Dark Mode in Fenstern: sekundäre Schrift auf den erhöhten Flächen (#2C2C2E/#3A3A3C) über 4.5:1 */
+#pv.desk[data-surface="dark"][data-mode="win"] #stage{--gray2:#a8a8ad;--label-secondary:#a8a8ad;--label-tertiary:#a8a8ad;--text-secondary-aa:#a8a8ad;--text-secondary-on-gray-aa:#a8a8ad}
+#pv .wv-now>*{flex-shrink:0}
+#pv .wv-now .wretry{min-height:32px}
+@media (max-height:500px) and (orientation:landscape){
+  #pv .wv-now .deg{font-size:40px;line-height:1;margin:2px 0 0}
+  #pv .wv-now .cond{margin-top:4px}
+  #pv .view.paned .wv-now.card.pane-on,#pv #v-wetter .wv-now.card{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;align-content:start}
+  #pv .wv-now>*:not(.rng){grid-column:1}
+  #pv .wv-now .rng{grid-column:2;grid-row:1/span 6;display:flex;flex-direction:column;gap:8px;margin:0;padding:0;border:0;align-self:start}
+  #pv .wv-now .wretry{margin-top:4px}
+}
+#pv .wv-now .wretry{justify-self:start}
