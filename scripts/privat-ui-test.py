@@ -134,6 +134,8 @@ window.__IZT = {
       // senkrecht zählt das Mittelband der Zeile (Zeilenbox ist oft höher als die Schrift), waagerecht exakt
       const cut=shown.filter(r=>r.top+r.height*.25<c.y1-1||r.bottom-r.height*.25>c.y2+1||(!ell&&(r.left<c.x1-1||r.right>c.x2+1)));
       if(cut.length&&!e.closest('[data-izt-clip-ok]')) add('clip','Text abgeschnitten: '+key(e)+' „'+n.nodeValue.trim().slice(0,30)+'“');
+      // gestaucht: ein Wort, das in mehr Zeilen zerfällt, als es Silben haben kann (z. B. Buchstabe für Buchstabe)
+      const words=n.nodeValue.trim().split(/\s+/).length; if(shown.length>Math.max(3,words*2)) add('squeeze','Text gestaucht ('+shown.length+' Zeilen): '+key(e)+' „'+n.nodeValue.trim().slice(0,30)+'“');
       const r0=shown[0]; const cx=Math.min(Math.max(r0.left+Math.min(r0.width,40)/2,0),innerWidth-1), cy=Math.min(Math.max(r0.top+r0.height/2,0),innerHeight-1);
       const h=document.elementFromPoint(cx,cy);
       if(h&&s.pointerEvents!=='none'&&!(h===e||e.contains(h)||h.contains(e))&&!cut.length){ const hk=key(h); add('cover','Text überdeckt: '+key(e)+' „'+n.nodeValue.trim().slice(0,24)+'“ von '+hk); }

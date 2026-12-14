@@ -659,10 +659,15 @@ html.pv-desk,html.pv-desk body{height:100%;margin:0;overflow:hidden;overscroll-b
    Status und Fortschritt. Der Titel bleibt für Screenreader im Namen der Kachel. */
 #pv.desk #v-lern #lgrid .lcard{container-type:size}
 @container (max-height:150px){
-  #pv.desk #v-lern #lgrid .lcard h3{position:absolute;width:1px;height:1px;margin:0;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  /* Titel einzeilig mit Auslassungspunkten statt ganz weg (voller Titel im Lernfeld-Fenster und im Namen der Kachel) */
+  #pv.desk #v-lern #lgrid .lcard h3{display:block;height:auto;margin:2px 0 0;padding:0;font-size:13px;line-height:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;-webkit-line-clamp:none}
+}
+@container (max-height:85px){
+  #pv.desk #v-lern #lgrid .lcard .st{display:none}
 }
 @container (max-height:112px){
   #pv.desk #v-lern #lgrid .lcard>*{flex-shrink:0}
+  #pv.desk #v-lern #lgrid .lcard h3{padding-right:32px}
   #pv.desk #v-lern #lgrid .lcard .ring{display:block;top:7px;right:8px;width:28px;height:28px}
   #pv.desk #v-lern #lgrid .lcard .ring svg{width:28px;height:28px}
   #pv.desk #v-lern #lgrid .lcard .ring em{font-size:9px}
@@ -676,6 +681,8 @@ html.pv-desk,html.pv-desk body{height:100%;margin:0;overflow:hidden;overscroll-b
   #pv.desk #v-lern #lgrid .lcard .st{margin-top:-4px}
   #pv.desk #v-lern #lgrid .lcard .kpi{padding-top:3px}
   #pv.desk #v-lern #lgrid .lcard .kpi div{line-height:1.1}
+  #pv.desk #v-lern #lgrid .lcard h3{margin-top:-3px}
+  #pv.desk #v-lern #lgrid .lcard .kpi{margin-top:-2px}
 }
 @container (max-height:62px){
   #pv.desk #v-lern #lgrid .lcard .kpi{display:none}
@@ -683,8 +690,8 @@ html.pv-desk,html.pv-desk body{height:100%;margin:0;overflow:hidden;overscroll-b
 @container (max-width:120px){
   #pv.desk #v-lern #lgrid .lcard .kpi{display:none}
 }
-/* Wissensgraph schmal: Suche in eigene Zeile unter den Titel statt über ihn */
-@media (max-width:760px){
+/* Wissensgraph schmal oder hochkant: Suche in eigene Zeile unter den Titel statt über ihn */
+@media (max-width:760px),(orientation:portrait) and (max-width:1100px){
   #pv.desk #v-marco.view:not(#v-dash) .vhead{flex-wrap:wrap;row-gap:8px}
   #pv.desk #v-marco.view:not(#v-dash) .vhead .hi{flex:1 1 100%}
   #pv.desk #v-marco.view:not(#v-dash) .vhead .mfind{flex:1 1 0;width:auto;min-width:0}
@@ -763,3 +770,31 @@ html.pv-desk,html.pv-desk body{height:100%;margin:0;overflow:hidden;overscroll-b
   #pv #v-marco .mstage .mtool .mpath,#pv #v-marco .mstage .mtool .mfil{display:none}
   #pv #v-marco .mstage .mfoot{padding-right:140px}
 }
+/* Lernfeld-Kachel mit sichtbarem Titel: Fortschrittsring unten rechts neben den Kennzahlen, nicht über dem Titel */
+@container (min-height:151px){
+  #pv.desk #v-lern #lgrid .lcard .ring{top:auto;bottom:12px}
+  #pv.desk #v-lern #lgrid .lcard .cd{padding-right:0}
+}
+/* Akzent nur für Zustand: Widget-Symbole und Quellen-Punkte in Punchy monochrom */
+#pv .chd .ico{color:var(--label-primary)}
+#pv .srcs button i{background:var(--label-secondary)}
+/* kleine Beschriftungen nicht unter 11 px (Wochentage im Prüfungs-Widget, Status „nicht erreichbar“) */
+#pv .wkbar i em{font-size:11px}
+/* Zahl und Einheit nicht trennen */
+#pv .mm>b{white-space:nowrap}
+#pv #whr em{font-size:11px}
+/* Tablet: Einstellungs-Sheet endet über dem Dock, statt es halb zu verdecken */
+@media (min-width:600px) and (max-width:1300px) and (min-height:521px) and (orientation:portrait){#pv.desk:not(.dock-side) .sheet{bottom:80px}}
+@media (min-width:1000px) and (max-width:1300px) and (orientation:landscape){#pv.desk:not(.dock-side) .sheet{width:360px;left:auto}}
+/* Fenster heben sich im Dark Mode vom Schreibtisch ab (iOS „elevated“: Fenster #1C1C1E, Karten #2C2C2E);
+   im hellen Modus sind die Werte gleich wie bisher */
+#pv.desk[data-mode="win"] #stage,#pv.desk[data-mode="win"] .wbar{background:var(--bg-grouped-primary-elevated)}
+#pv.desk[data-mode="win"] #stage{--card:var(--bg-grouped-secondary-elevated)}
+#pv.desk[data-surface="dark"][data-mode="win"] #stage .fcf,#pv.desk[data-surface="dark"][data-mode="win"] #stage .fcb{background:var(--bg-grouped-tertiary-elevated)}
+/* Segmentumschalter: gewähltes Segment mit dem iOS-Core-Token (Dark: helleres Segment auf der Schiene) */
+#pv .panes button.on,#pv .st-seg button.on,#pv .opts2 button.on{background:var(--ios-segmented-control-selected-fill,var(--bg-primary-elevated))}
+/* Ein Akzentton für gewählte Chips und Pillen (Füllung wie „heute“ im Kalender), Schrift weiß */
+#pv.desk .pill.on,#pv.desk .chip.on{background:var(--blue);color:#fff}
+#pv.desk .wkbar i.now.f{background:var(--blue);color:#fff}#pv.desk .wkbar i.now.f em{color:#fff}
+/* Erhöhter Kontrast (System-Einstellung): Karten und Fenster mit deutlicher Kante (≥ 3:1) */
+html[data-theme$="-ic"] #pv :is(.card,.panel,.lcard,.sheet,#stage,#rail,.mbar){box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--label-primary) 50%,transparent)}
