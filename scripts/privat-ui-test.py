@@ -56,9 +56,12 @@ function clipRect(e){ let r=e.getBoundingClientRect(); let x1=r.left,y1=r.top,x2
   return {x1,y1,x2,y2,w:x2-x1,h:y2-y1,full:r}; }
 function key(e){ // stabiler Name eines Bedienelements
   const ctl=/^(BUTTON|A|INPUT|SELECT|TEXTAREA|LABEL|SUMMARY)$/.test(e.tagName); // Container (tabindex) ohne wechselnden Inhalt benennen
-  const lab=(e.getAttribute('aria-label')||e.getAttribute('title')||(ctl?(e.textContent||e.value||e.placeholder):'')||'').replace(/\s+/g,' ').trim().slice(0,40);
+  // Zähler mit eigener id (z. B. „50 Karten“) ändern sich je Zustand und gehören nicht zum Namen
+  const txt=ctl?[...e.childNodes].map(n=>n.nodeType===1&&n.querySelector&&(n.id||n.querySelector('[id]'))?[...n.childNodes].filter(c=>!(c.nodeType===1&&c.id)).map(c=>c.textContent).join(''):n.textContent).join('')||e.value||e.placeholder:'';
+  const lab=(e.getAttribute('aria-label')||e.getAttribute('title')||txt||'').replace(/\s+/g,' ').trim().slice(0,40);
   let host=e.closest('[id]'); const hid=host?host.id:'';
-  const cls=(e.className&&e.className.baseVal===undefined?e.className:'').toString().split(' ').filter(Boolean).slice(0,2).join('.');
+  const STATE=['on','open','sel','pane-on','now','pick','active','show','run','set','flip'];
+  const cls=(e.className&&e.className.baseVal===undefined?e.className:'').toString().split(' ').filter(c=>c&&!STATE.includes(c)).slice(0,2).join('.');
   return (hid?'#'+hid+' ':'')+e.tagName.toLowerCase()+(cls?'.'+cls:'')+(lab?' „'+lab+'“':''); }
 function hitOK(e,x,y){ const h=document.elementFromPoint(x,y); return !!h&&(h===e||e.contains(h)||(h.closest&&h.closest('label')&&h.closest('label').contains(e))); }
 function interactive(root){ return [...(root||pvEl()).querySelectorAll(INTER)].filter(e=>!e.disabled&&vis(e)); }
@@ -104,7 +107,8 @@ window.__IZT = {
     // ausgenommen: deaktivierte Knöpfe (z. B. „nach vorn“ beim ersten Widget), Antworten innerhalb einer Quizfrage
     // (deckt der Quiztest Frage für Frage ab) und die Aufnahme-Stopptaste (braucht Mikrofonfreigabe)
     return [...pvEl().querySelectorAll(INTER)].filter(e=>!e.closest('svg')&&!e.classList.contains('fit-hide')&&!e.disabled
-      &&!e.closest('#practice .qz, #practice .qbody, #practice .opts, #practice .opts2, #practice .clz, #practice .ordwrap, #qcheck')&&e.id!=='qcheck'&&e.id!=='pStop').map(key); },
+      &&!e.closest('#practice .qz, #practice .qbody, #practice .opts, #practice .opts2, #practice .clz, #practice .ordwrap, #qcheck')&&e.id!=='qcheck'&&e.id!=='pStop'
+      &&!(e.hidden&&!e.textContent.trim())).map(key); },
   checks(opts){
     const out=[]; const add=(k,m)=>out.push({k,m});
     // offener modaler Dialog: nur er zählt, der Rest liegt bewusst dahinter
