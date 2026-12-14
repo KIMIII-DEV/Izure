@@ -130,10 +130,12 @@ window.__IZT = {
       if(/rect\(0(px)?,? 0(px)?,? 0(px)?,? 0(px)?\)/.test(s.clip)||(e.getBoundingClientRect().width<=1)) continue; // nur für Screenreader
       // in einer Blätter-Liste nur die aktuelle Seite zählen; einzeilige Texte mit Auslassungspunkten sind gewollt gekürzt
       const pg=e.closest('.pg'); const ell=s.textOverflow==='ellipsis'&&s.whiteSpace==='nowrap';
+      // mehrzeilig mit Zeilenbegrenzung (line-clamp) ist ebenso gewollt gekürzt wie einzeilig mit Auslassungspunkten
+      const clamp=(s.webkitLineClamp&&s.webkitLineClamp!=='none')||(e.parentElement&&getComputedStyle(e.parentElement).webkitLineClamp!=='none'&&getComputedStyle(e.parentElement).webkitLineClamp);
       const inPage=r=>{ if(!pg) return true; const q=pg.getBoundingClientRect(); return r.right>q.left+1&&r.left<q.right-1; };
       const shown=rects.filter(inPage); if(!shown.length) continue;
       // senkrecht zählt das Mittelband der Zeile (Zeilenbox ist oft höher als die Schrift), waagerecht exakt
-      const cut=shown.filter(r=>r.top+r.height*.25<c.y1-1||r.bottom-r.height*.25>c.y2+1||(!ell&&(r.left<c.x1-1||r.right>c.x2+1)));
+      const cut=shown.filter(r=>(!clamp&&(r.top+r.height*.25<c.y1-1||r.bottom-r.height*.25>c.y2+1))||(!ell&&(r.left<c.x1-1||r.right>c.x2+1)));
       if(cut.length&&!e.closest('[data-izt-clip-ok]')) add('clip','Text abgeschnitten: '+key(e)+' „'+n.nodeValue.trim().slice(0,30)+'“');
       // gestaucht: ein Wort, das in mehr Zeilen zerfällt, als es Silben haben kann (z. B. Buchstabe für Buchstabe)
       const words=n.nodeValue.trim().split(/\s+/).length; if(shown.length>Math.max(3,words*2)) add('squeeze','Text gestaucht ('+shown.length+' Zeilen): '+key(e)+' „'+n.nodeValue.trim().slice(0,30)+'“');

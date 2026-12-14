@@ -984,3 +984,12 @@ html[data-theme="dark-ic"] #pv.desk[data-surface="dark"]{--pv-label-secondary-ra
 #pv .sblk+.sblk{border-top:0}
 #pv[data-surface="dark"] .swatches button{box-shadow:0 0 0 1px rgba(255,255,255,.4)}
 @media (max-height:520px) and (orientation:landscape){#pv .zpnote{margin-top:8px}}
+/* Handy quer: Rückweg und Fenstertitel in einer Zeile, damit Listen ihre 44-px-Zeilen behalten */
+@media (max-height:520px) and (orientation:landscape){
+  #pv.desk[data-mode="win"] .vhead .hi{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:14px}
+  #pv.desk[data-mode="win"] .vhead .hi>.back{margin:0;order:0}
+  #pv.desk[data-mode="win"] .vhead .hi>.sub{flex-basis:100%}
+}
+/* „Erneut laden“ (klein dargestellt): Trefferfläche 44 px hoch */
+#pv .wretry,#pv [data-nretry]{position:relative}
+#pv .wretry::after,#pv [data-nretry]::after{content:"";position:absolute;left:0;right:0;top:min(0px,calc(50% - 22px));bottom:min(0px,calc(50% - 22px))}
