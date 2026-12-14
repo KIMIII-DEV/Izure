@@ -798,3 +798,5 @@ html.pv-desk,html.pv-desk body{height:100%;margin:0;overflow:hidden;overscroll-b
 #pv.desk .wkbar i.now.f{background:var(--blue);color:#fff}#pv.desk .wkbar i.now.f em{color:#fff}
 /* Erhöhter Kontrast (System-Einstellung): Karten und Fenster mit deutlicher Kante (≥ 3:1) */
 html[data-theme$="-ic"] #pv :is(.card,.panel,.lcard,.sheet,#stage,#rail,.mbar){box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--label-primary) 50%,transparent)}
+#pv .board .bpage{clip-path:inset(0 1px)}
+#pv .wv-now .wretry{align-self:flex-start;margin-top:8px}

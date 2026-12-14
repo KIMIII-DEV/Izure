@@ -230,8 +230,15 @@ function mountW(){
   if(strip)strip.innerHTML='<div><em>lädt</em></div>';
   fetch('/api/weather',{credentials:'same-origin'})
     .then(function(r){if(!r.ok)throw 0;return r.json()})
-    .then(function(d){wFill(d);wPaint()})
+    .then(function(d){var rb=$('.wv-now .wretry');if(rb)rb.remove();wFill(d);wPaint()})
     .catch(function(){
+      /* Ausweg aus dem Fehlerzustand: erneut abrufen */
+      var now=$('.wv-now');
+      if(now&&!now.querySelector('.wretry')){
+        var rb=document.createElement('button');rb.type='button';rb.className='btn sm wretry';rb.textContent='Erneut laden';
+        rb.addEventListener('click',function(){rb.remove();wMounted=false;mountW()});
+        now.insertBefore(rb,now.querySelector('.rng'));
+      }
       if(strip)strip.innerHTML='<div><em>Wetterdaten gerade nicht erreichbar.</em></div>';
       var days=$('#wvDays');if(days)days.innerHTML='';
       /* Lieber ein Strich als die Zahlen aus dem Entwurf: eine Karte, die
@@ -298,6 +305,8 @@ function mountN(){
   loadN();
 }
 
+/* „Erneut laden“ im Fehlerzustand der Nachrichten */
+document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#nvRead [data-nretry]'))loadN()});
 function rubLabel(key){
   for(var i=0;i<NEWS.TOPICS.length;i++)if(NEWS.TOPICS[i][0]===key)return NEWS.TOPICS[i][1];
   return key;
@@ -323,6 +332,7 @@ function loadN(){
     $('#nvRead').innerHTML='<div class="kick"><i>'+esc(rubLabel(topic))+'</i></div>'+
       '<h2>Die Rubrik lässt sich gerade nicht laden.</h2>'+
       '<p class="lead">'+esc(why)+'</p>'+
+      '<p><button class="btn sm" type="button" data-nretry>Erneut laden</button></p>'+
       '<p class="note"><b>Was hier sonst steht:</b> die aktuellen Meldungen der tagesschau zu dieser Rubrik, mit Zeitstempel und Herkunft. Der Abruf läuft über den eigenen Server, nicht über den Browser — deshalb sieht die Quelle nicht, wer hier liest.</p>';
     $('#nvStamp').textContent='—';
   });
