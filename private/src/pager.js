@@ -125,7 +125,7 @@
     var box = C + pl + pr;
     var sc = (el.getBoundingClientRect().width / (box + px(cs.borderLeftWidth) + px(cs.borderRightWidth))) || 1;
     // Breite Fenster: zwei Spalten je Seite (wie ein aufgeschlagenes Buch), sonst eine
-    var minCol = el.id === 'nvRead' ? 360 : END.indexOf(el.id) > -1 ? 1e5 : 300;
+    var minCol = el.id === 'nvRead' ? 360 : el.classList.contains('matchgrid') ? 520 : END.indexOf(el.id) > -1 ? 1e5 : 300;
     // Abstand ≥ Innenabstand, sonst lugt die Nachbarseite in den Rand
     var gap = Math.max(28, pl, pr);
     var k = Math.max(1, Math.min(2, Math.floor((C + gap) / (minCol + gap))));

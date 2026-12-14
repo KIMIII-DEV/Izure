@@ -45,7 +45,8 @@ function render(anim){
   var f=byId[S.focus];if(!f)return;
 
   var pad=h<170?6:14,tight=w<620;
-  var coreR=h<330||tight?20:25;
+  /* flach (Handy quer): kleineres Zentrum, damit Name und Beschriftung in die Höhe passen */
+  var flat=h<200,coreR=flat?14:h<330||tight?20:25;
   /* Karten und Knotenzeilen bleiben 44 px hoch (Fingergröße); wenig Höhe heißt weniger Zeilen, nicht kleinere */
   var cardH=44,gap=h<400?6:9;
   /* wenig Höhe (Handy quer): weniger Zeilen statt Karten, die aus dem Bild ragen */
@@ -55,10 +56,13 @@ function render(anim){
   if(!fs.length)S.facet=null;
 
   var fx=pad+coreR+Math.round(coreR*.9),fy=Math.round(h/2);
+  /* flach: Platz für den Namen in einer Zeile schaffen, statt ihn zu kürzen */
+  if(flat)fx=Math.min(Math.round(w*.18),Math.max(fx,pad+Math.ceil(String(f.name).length*8.6/2)));
   var lblBudget=Math.max(96,Math.min(210,Math.round(w*.23)));
   /* Sehr schmal (Handy hochkant): Abstände kleiner, damit Karten- und Knotennamen ganz ins Bild passen */
   var narrow=w<420;
   var colX=fx+coreR+Math.max(narrow?16:26,Math.round(w*.055));
+  if(flat)colX=Math.max(colX,fx+Math.ceil(String(f.name).length*8.6/2)+14);
   var cardW=Math.max(narrow?120:126,Math.min(200,w-colX-lblBudget-Math.max(narrow?24:46,Math.round(w*.07))));
   var fanX=colX+cardW+Math.max(narrow?18:42,Math.round(w*.075));
   var chars=(w-fanX-24)/7.05;
@@ -74,9 +78,9 @@ function render(anim){
       '<rect x="'+colX+'" y="'+(cy-cardH/2).toFixed(1)+'" width="'+cardW+'" height="'+cardH+'" rx="10"/>'+
       '<text class="n" x="'+(colX+15)+'" y="'+(cy+6).toFixed(1)+'">'+fc.items.length+'</text>'+
       (cardH>36
-        ?'<text class="t" x="'+tx+'" y="'+(cy-1).toFixed(1)+'">'+esc(cut(fc.type,(cardW-nw*11-52)/6.9))+'</text>'+
+        ?'<text class="t" x="'+tx+'" y="'+(cy-1).toFixed(1)+'">'+esc(cut(fc.type,(cardW-nw*11-(narrow?44:52))/6.9))+'</text>'+
          '<text class="s" x="'+tx+'" y="'+(cy+12).toFixed(1)+'">'+(fc.items.length===1?'1 Node':fc.items.length+' Nodes')+'</text>'
-        :'<text class="t" x="'+tx+'" y="'+(cy+5).toFixed(1)+'">'+esc(cut(fc.type,(cardW-nw*11-52)/6.9))+'</text>')+
+        :'<text class="t" x="'+tx+'" y="'+(cy+5).toFixed(1)+'">'+esc(cut(fc.type,(cardW-nw*11-(narrow?44:52))/6.9))+'</text>')+
       '<path class="chev" d="M'+(colX+cardW-17)+','+(cy-4)+'l4,4l-4,4"/></g>');
     if(!on)return;
     var items=fc.items,extra=0,cap=Math.max(3,Math.min(10,Math.floor((h-2*pad)/44)));
@@ -95,15 +99,17 @@ function render(anim){
         '<rect class="hit" x="'+(nx-r-7).toFixed(1)+'" y="'+(ny-sp/2).toFixed(1)+'" width="'+Math.max(44,w-nx+r-4).toFixed(1)+'" height="'+sp+'"/>'+
         '<circle class="halo" cx="'+nx.toFixed(1)+'" cy="'+ny.toFixed(1)+'" r="'+(r+4.5).toFixed(1)+'"/>'+
         '<circle class="dot" cx="'+nx.toFixed(1)+'" cy="'+ny.toFixed(1)+'" r="'+r.toFixed(1)+'"/>'+
-        '<text class="nm" x="'+(nx+14).toFixed(1)+'" y="'+(ny-1).toFixed(1)+'">'+esc(cut(it.n.name,chars))+'</text>'+
-        '<text class="rl" x="'+(nx+14).toFixed(1)+'" y="'+(ny+12).toFixed(1)+'">'+esc(cut(sub,chars*1.14))+'</text></g>');
+        /* schmal: die Unterzeile entfällt, wenn sie gekürzt würde (sie steht in „Details“) */
+        (function(){var noSub=narrow&&String(sub).length>Math.floor(chars*1.14);
+          return '<text class="nm" x="'+(nx+14).toFixed(1)+'" y="'+(noSub?ny+4:ny-1).toFixed(1)+'">'+esc(cut(it.n.name,chars))+'</text>'+
+          (noSub?'':'<text class="rl" x="'+(nx+14).toFixed(1)+'" y="'+(ny+12).toFixed(1)+'">'+esc(cut(sub,chars*1.14))+'</text>');})()+'</g>');
     });
     if(extra)nodes.push('<text class="mc-more" x="'+(fanX+14)+'" y="'+(fy+(items.length-mid)*sp+3).toFixed(1)+'">+'+extra+' weitere</text>');
   });
 
   var nameChars=(Math.min(fx-pad,colX-10-fx)*2)/7.4;
   /* Name des Zentrums: lieber auf zwei Zeilen umbrechen als kürzen, wenn darunter Platz ist */
-  var nameLines=[f.name],nameShift=0,ny0=fy+coreR*2.1+22;
+  var nameLines=[f.name],nameShift=0,ny0=fy+coreR*2.1+(flat?16:22);
   if(String(f.name).length>Math.floor(nameChars)&&ny0+18+18+6<=h){
     var ws=String(f.name).split(' '),l1='';
     while(ws.length&&(l1+(l1?' ':'')+ws[0]).length<=Math.max(6,Math.floor(nameChars)))l1+=(l1?' ':'')+ws.shift();
@@ -117,9 +123,10 @@ function render(anim){
     '<circle class="mc-orbit" cx="'+fx+'" cy="'+fy+'" r="'+(coreR*1.34).toFixed(0)+'"/>'+
     '<circle class="mc-core" cx="'+fx+'" cy="'+fy+'" r="'+coreR+'"/>'+
     '<text class="mc-mono" x="'+fx+'" y="'+(fy+5)+'">'+esc(f.name.slice(0,1).toUpperCase())+'</text>'+
-    '<text class="mc-tag" x="'+fx+'" y="'+(fy-coreR*2.1-14).toFixed(0)+'">Zentrum</text>'+
+    /* Beschriftungen nur, wenn sie ganz in die Fläche passen (sonst stehen sie in „Details“) */
+    (fy-coreR*2.1-14-10>=0?'<text class="mc-tag" x="'+fx+'" y="'+(fy-coreR*2.1-14).toFixed(0)+'">Zentrum</text>':'')+
     nameSvg+
-    '<text class="mc-fmeta" x="'+fx+'" y="'+(fy+coreR*2.1+40+nameShift).toFixed(0)+'">'+esc(cut(f.type+' · '+prov(f.id).l,nameChars*1.2))+'</text></g>';
+    (ny0+nameShift+18+4<=h&&!(narrow&&(f.type+' · '+prov(f.id).l).length>Math.floor(nameChars*1.2))?'<text class="mc-fmeta" x="'+fx+'" y="'+(ny0+18+nameShift).toFixed(0)+'">'+esc(cut(f.type+' · '+prov(f.id).l,nameChars*1.2))+'</text>':'')+'</g>';
 
   /* role="group", nicht "img": ein Bild ist für Screenreader eine
      geschlossene Einheit, die Knoten darin wären als Knöpfe nicht

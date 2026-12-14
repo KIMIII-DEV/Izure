@@ -87,12 +87,13 @@ function weather(){
          behauptet etwas — der Strich sagt die Wahrheit. */
       var q=function(sel){return document.querySelector(sel)};
       var hr=$('#whr');if(hr)hr.innerHTML='<div><em>nicht erreichbar</em></div>';
-      var big=q('.wnow b');if(big)big.textContent='—°';
+      var big=q('.wnow b');if(big)big.textContent='–';
       var txt=q('.wnow .m span');if(txt)txt.textContent='Keine Daten';
       var sub=q('.wnow .m small');if(sub)sub.textContent='Der Abruf bei open-meteo.com ist fehlgeschlagen.';
       var days=$('#wdays');if(days)days.innerHTML='';
       [].slice.call(document.querySelectorAll('.wmeta div b')).forEach(function(b){b.textContent='—'});
       var src=q('.c-wetter .x');if(src)src.textContent='open-meteo.com · offline';
+      var card=q('.c-wetter');if(card)card.classList.add('err');
     });
 }
 

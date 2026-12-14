@@ -244,12 +244,12 @@ function mountW(){
       /* Lieber ein Strich als die Zahlen aus dem Entwurf: eine Karte, die
          „19°“ zeigt, obwohl nichts abgerufen werden konnte, ist schlimmer
          als eine leere Karte. */
-      var e=$('.wv-now .deg');if(e)e.textContent='—°';
+      var e=$('.wv-now .deg');if(e)e.textContent='–';
       e=$('.wv-now .cond');if(e)e.textContent='Keine Daten';
       e=$('.wv-now .fl');if(e)e.textContent='Der Abruf bei open-meteo.com ist fehlgeschlagen.';
       $$('.wv-now .rng b').forEach(function(b){b.textContent='—'});
       WT=[];
-      [1,2,3,4].forEach(function(n){var c=$('#wvT'+n);if(c)c.innerHTML='<span class="k">—</span><span class="v">—</span><span class="n">Keine Daten</span>'});
+      [1,2,3,4].forEach(function(n){var c=$('#wvT'+n);if(c)c.innerHTML='<span class="v" aria-label="keine Daten">—</span>'});
     });
 }
 function wPaint(){

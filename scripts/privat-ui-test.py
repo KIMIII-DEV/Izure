@@ -284,7 +284,8 @@ class Run:
         """Rückweg über die Oberfläche: Escape, Zurück-Taste, Ampel „Schließen“, erste Schreibtischseite.
         Gilt als vorhanden, wenn der Zustand danach der Elternzustand oder ein Vorfahr ist."""
         anc = {s for s, pth in self.states.items() if len(pth) < len(path)}
-        for how in ('Escape', '.view.on .back', '#pv .wbar .tl.c', '#setclose', '.pdots .pdot:first-child'):
+        # Dock-Symbol „Schreibtisch“ ist immer sichtbar und ein regulärer Rückweg (auf dem Handy quer ohne Fensterleiste der einzige)
+        for how in ('Escape', '.view.on .back', '#pv .wbar .tl.c', '#setclose', '#rail .ric[data-view="dash"]', '.pdots .pdot:first-child'):
             if how == 'Escape':
                 self.p.keyboard.press('Escape')
             elif not self.press(how):

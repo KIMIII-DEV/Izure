@@ -931,3 +931,56 @@ html[data-theme="dark-ic"] #pv.desk[data-surface="dark"]{--pv-label-secondary-ra
 #pv .qz>.opts,#pv .qz>.matchgrid,#pv .qz>.ordpool{min-height:88px}
 /* nach dem Prüfen: Vorrat und seine Blätterleiste verschwinden auch, wenn der Pager die Liste führt */
 #pv .qz.checked .ordpool,#pv .qz.checked .ordpool+.pgbar{display:none!important}
+/* lange Wörter in Zuordnungen brechen statt abzuschneiden */
+#pv .mrow .ml{overflow-wrap:anywhere;hyphens:auto}
+/* aufgelöste Reihenfolge: Zeilen enger, die Erklärung bekommt den Platz */
+#pv .qz.checked .ordslot{gap:4px}
+#pv .qz.checked .ordslot .oli,#pv .qz.checked .ordsol li{padding-top:4px;padding-bottom:4px;min-height:0}
+/* Ambiance sehr flach (Handy quer): Cover mindestens 44 px als Trefferfläche, Titel einzeilig mittig;
+   die Interpretenzeile tritt zurück, bevor etwas abgeschnitten wird */
+@container (max-height:150px) and (min-height:111px){
+  #pv .board .c-amb .yt{min-height:44px}
+  #pv .board .c-amb .yt .cap{top:50%;bottom:auto;transform:translateY(-50%)}
+  #pv .board .c-amb .yt .cap small{display:none}
+  #pv .board .c-amb .ambfoot{margin-top:4px}
+}
+/* ── Lernfeld-Kacheln: Titel zuerst (Runde 3) ──
+   Der Titel ist die Navigationsinformation. Er bekommt zwei Zeilen; dafür treten Kennzahlen
+   (stehen im Lernfeld-Fenster) und auf dem Handy quer Innenabstände zurück. Ring nie über dem Titel. */
+@container (min-height:113px) and (max-height:150px){
+  #pv.desk #v-lern #lgrid .lcard h3{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;padding-right:44px}
+  #pv.desk #v-lern #lgrid .lcard .cd{padding-right:44px}
+}
+@container (min-height:63px) and (max-height:85px){
+  #pv.desk #v-lern #lgrid .lcard .kpi{display:none}
+  #pv.desk #v-lern #lgrid .lcard h3{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
+}
+@media (max-height:520px) and (orientation:landscape){
+  #pv.desk #v-lern #lgrid .lcard{padding-top:6px;padding-bottom:6px}
+}
+@container (max-height:62px){
+  #pv.desk #v-lern #lgrid .lcard .cd{font-size:10px;line-height:11px}
+  #pv.desk #v-lern #lgrid .lcard h3{margin-top:0;font-size:12px;line-height:15px;white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
+}
+#pv .wnow>b,#pv .wv-now .deg{white-space:nowrap}
+/* Wetter ohne Daten: kein Sonnensymbol, das Wetter vortäuscht */
+#pv .c-wetter:has(.wretry) .wnow .sun,#pv .c-wetter.err .wnow .sun{display:none}
+/* Ein Auswahlmuster für Kacheln (Farblehre 60-30-10: keine großen Akzentflächen):
+   getönte Fläche + 1,5-px-Akzentrand, Text in der Primärfarbe. Volle Akzentfläche nur für kleine Chips. */
+#pv .mode.on,#pv .mode.on:hover,#pv .kopt[aria-pressed="true"]{background:color-mix(in srgb,var(--blue) 10%,var(--card));border-color:transparent;box-shadow:inset 0 0 0 1.5px var(--blue);color:var(--label-primary)}
+#pv .mode.on span,#pv .mode.on small,#pv .kopt[aria-pressed="true"] b,#pv .kopt[aria-pressed="true"] small{color:var(--label-primary)}
+#pv .mode.on small,#pv .kopt[aria-pressed="true"] small{opacity:1;color:var(--label-secondary)}
+#pv .mode.on .ico,#pv .mode.on svg{color:var(--blue)}
+#pv[data-surface="dark"] .mode.on,#pv[data-surface="dark"] .kopt[aria-pressed="true"]{box-shadow:inset 0 0 0 1.5px var(--blue-tx)}
+#pv[data-surface="dark"] .mode.on .ico,#pv[data-surface="dark"] .mode.on svg{color:var(--blue-tx)}
+/* Themenliste: „Wichtig“ immer an derselben Stelle (rechtsbündig vor dem Aufklapp-Symbol) */
+#pv .th>button .rel{margin-left:auto;flex:none}
+#pv .th .rel~.pm{margin-left:0}
+#pv .th .pm{margin-top:0;align-self:center}
+#pv #thlist .th>button>.rel{margin-left:auto}
+/* Eine Wochendarstellung: Ist das Streak-Widget auf dem Schreibtisch, zeigt „Bis zur Prüfung“ keine zweite Wochenleiste */
+#pv .board:has(.w-streak:not([hidden])) [data-cell="motiv"] .wkbar{display:none}
+/* Einstellungen: eine Haarlinie pro Abschnitt (vorher Unterkante + Oberkante = Doppellinie) */
+#pv .sblk+.sblk{border-top:0}
+#pv[data-surface="dark"] .swatches button{box-shadow:0 0 0 1px rgba(255,255,255,.4)}
+@media (max-height:520px) and (orientation:landscape){#pv .zpnote{margin-top:8px}}

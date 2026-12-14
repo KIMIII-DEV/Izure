@@ -273,12 +273,15 @@
   }
 
   /* Listen in Widgets: nur ganze Einträge zeigen, nichts halb abgeschnitten */
-  var FIT = ['.c-lern .lf', '.c-news .nlist', '.c-wetter .whr', '.c-marco .mstat'];
+  var FIT = ['.c-lern .lf', '.c-news .nlist', '.c-wetter .whr', '.c-marco .mstat', '.c-wetter'];
   function fit(box) {
     var kids = [].slice.call(box.children);
     kids.forEach(function (k) { k.classList.remove('fit-hide'); });
     var bb = box.getBoundingClientRect();
     if (!bb.height) return;
+    /* Innenabstand unten zählt nicht als Platz (ganze Karte als Box, z. B. Wetter auf dem Handy quer) */
+    var pb = parseFloat(getComputedStyle(box).paddingBottom) || 0;
+    bb = { bottom: bb.bottom - pb, right: bb.right, height: bb.height };
     /* ab dem ersten Eintrag, der nicht passt, entfällt der Rest – sonst rückt ein späterer
        (z. B. „Weitere Lernfelder“) in die Lücke und steht ohne die Einträge davor da */
     var cut = false;
