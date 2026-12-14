@@ -831,22 +831,19 @@ html[data-theme="dark-ic"] #pv.desk[data-surface="dark"]{--pv-label-secondary-ra
   #pv .wv-now .wretry{margin-top:4px}
 }
 #pv .wv-now .wretry{justify-self:start}
-@media (pointer:coarse){
-  #pv #zpDots{height:44px;line-height:0;flex:1 1 auto;min-width:0}
-  #pv #zpDots.pg>.exd{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin:0!important;vertical-align:top;border-radius:var(--radius-capsule)}
-}
+/* Prüfungsnummern: 44-px-Zellen auf allen Geräten (auch Laptops mit Touchscreen), eine Zeile, blätterbar */
+#pv #zpDots{height:44px;line-height:0;flex:1 1 auto;min-width:0}
+#pv #zpDots.pg>.exd{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin:0!important;vertical-align:top;border-radius:var(--radius-capsule)}
 /* Antworten einer Aufgabe blättern, wenn Frage und Antworten nicht zusammen passen (Handy); Fuß mit Prüfen bleibt sichtbar */
 #pv .qz>.opts{min-height:0}
 #pv .qz>.opts.pg>*{margin-bottom:8px}
 #pv .qz>.pgbar{flex:none}
-@media (pointer:coarse){
-  /* Prüfungsnummern: Pfeile links und rechts in derselben Zeile statt eigener Seitenleiste */
-  #pv .zptop{position:relative}
-  #pv #zpDots.pg{padding:0 48px}
-  #pv #zpDots+.pgbar{position:absolute;left:0;right:0;top:0;height:44px;margin:0;padding:0;justify-content:space-between;pointer-events:none;background:none}
-  #pv #zpDots+.pgbar>*{pointer-events:auto}
-  #pv #zpDots+.pgbar .pg-dots,#pv #zpDots+.pgbar .pg-range,#pv #zpDots+.pgbar .pg-n{display:none!important}
-}
+/* Prüfungsnummern: Pfeile links und rechts in derselben Zeile statt eigener Seitenleiste */
+#pv .zptop{position:relative}
+#pv #zpDots.pg{padding:0 48px}
+#pv #zpDots+.pgbar{position:absolute;left:0;right:0;top:0;height:44px;margin:0;padding:0;justify-content:space-between;pointer-events:none;background:none}
+#pv #zpDots+.pgbar>*{pointer-events:auto}
+#pv #zpDots+.pgbar .pg-dots,#pv #zpDots+.pgbar .pg-range,#pv #zpDots+.pgbar .pg-n{display:none!important}
 /* Runde 2: Im dunklen Modus ist der gewählte Akzent (Standard #1E4B9A) als Vordergrund zu dunkel
    (1,3–1,6:1). Grafiken, Ringe und Icon-Glyphen nutzen dort den aufgehellten Akzentton,
    Flächen mit weißer Schrift bleiben beim Originalakzent. */
@@ -867,3 +864,6 @@ html[data-theme="dark-ic"] #pv.desk[data-surface="dark"]{--pv-label-secondary-ra
 /* Flashcard: Hinweis ohne Kreis davor (sah aus wie eine Auswahloption), keine Deko-Kreise auf der Karte */
 #pv .tapme::before{content:none}
 #pv .fcf::after,#pv .fcb::after{content:none}
+
+/* Erklärung nach dem Prüfen: nicht bei 120 px abschneiden; passt es nicht, greifen die fit-Stufen */
+#pv .qz .expl.show{max-height:480px}

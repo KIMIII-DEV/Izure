@@ -190,6 +190,14 @@ class Run:
 
     def settle(self, ms=240):
         self.p.wait_for_timeout(ms)
+        # Level-Aufstieg: modaler Hinweis mit „Weiter“ – wie der Nutzer bestätigen, dann geht es weiter
+        lu = self.p.locator('#pv .lvup.on button')
+        if lu.count():
+            try:
+                lu.first.click(timeout=1500)
+                self.p.wait_for_timeout(300)
+            except Exception:
+                pass
 
     def stable_sig(self):
         """Zustand erst lesen, wenn Ein- und Ausblendungen fertig sind (zwei gleiche Messungen)."""

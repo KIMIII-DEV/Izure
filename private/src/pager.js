@@ -207,7 +207,7 @@
     items = items.filter(function (i) { return i.el.isConnected; });
     SEL.forEach(function (s) { [].forEach.call(document.querySelectorAll('#pv ' + s), attach); });
     /* Prüfungs-Navigation (60 Nummern): mit dem Finger in 44-px-Zellen und seitenweise, mit der Maus unverändert */
-    if (matchMedia('(pointer: coarse)').matches) [].forEach.call(document.querySelectorAll('#pv #zpDots'), attach);
+    [].forEach.call(document.querySelectorAll('#pv #zpDots'), attach);
     items.forEach(measure);
   }
   function queue() { if (queued) return; queued = true; requestAnimationFrame(function () { queued = false; scan(); }); }

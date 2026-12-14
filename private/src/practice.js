@@ -463,5 +463,8 @@ dlg.addEventListener('close',function(){
       if(queued)return;queued=true;requestAnimationFrame(function(){queued=false;fit()});
     }).observe(P,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
     window.addEventListener('resize',function(){requestAnimationFrame(fit)});
+    /* Erklärung und Antworten blenden mit Übergang ein: erst am Ende steht die echte Höhe fest */
+    function later(e){if(e.target.closest&&e.target.closest('.qz')&&!queued){queued=true;requestAnimationFrame(function(){queued=false;fit()})}}
+    P.addEventListener('transitionend',later);P.addEventListener('animationend',later);
   });
 })();

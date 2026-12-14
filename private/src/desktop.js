@@ -529,12 +529,13 @@
     }, 700);
   }
   function levelUp(ev) {
-    var ov = h('div', 'lvup', '<div class="lu-card" role="status"><span class="lu-k">Level erreicht</span><b class="lu-n dotnum">' + ev.level + '</b><span class="lu-t">' + esc(ev.title) + '</span><button class="btn sm">Weiter</button></div>');
+    var ov = h('div', 'lvup', '<div class="lu-card" role="dialog" aria-modal="true" aria-label="Level erreicht"><span class="lu-k">Level erreicht</span><b class="lu-n dotnum">' + ev.level + '</b><span class="lu-t">' + esc(ev.title) + '</span><button class="btn sm">Weiter</button></div>');
     PV.appendChild(ov);
-    requestAnimationFrame(function () { ov.classList.add('on'); });
+    requestAnimationFrame(function () { ov.classList.add('on'); var b = $('button', ov); if (b) b.focus({ preventScroll: true }); });
     function close() { ov.classList.remove('on'); setTimeout(function () { ov.remove(); }, 240); }
     $('button', ov).addEventListener('click', close);
     ov.addEventListener('click', function (e) { if (e.target === ov) close(); });
+    ov.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
     setTimeout(close, 4000);
   }
   if (G) G.on(function (ev) {
