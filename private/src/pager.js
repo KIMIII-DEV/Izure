@@ -128,7 +128,7 @@
     var box = C + pl + pr;
     var sc = (el.getBoundingClientRect().width / (box + px(cs.borderLeftWidth) + px(cs.borderRightWidth))) || 1;
     // Breite Fenster: zwei Spalten je Seite (wie ein aufgeschlagenes Buch), sonst eine
-    var minCol = el.id === 'nvRead' ? 360 : el.classList.contains('matchgrid') ? 520 : END.indexOf(el.id) > -1 ? 1e5 : 300;
+    var minCol = el.id === 'nvRead' ? 360 : el.classList.contains('matchgrid') ? 520 : (END.indexOf(el.id) > -1 || el.classList.contains('expl')) ? 1e5 : 300;
     // Abstand ≥ Innenabstand, sonst lugt die Nachbarseite in den Rand
     var gap = Math.max(28, pl, pr);
     var k = Math.max(1, Math.min(2, Math.floor((C + gap) / (minCol + gap))));
@@ -137,6 +137,11 @@
     el.style.columnCount = k;
     it.step = C + gap;                             // eine Seite = k Spalten samt Abständen
     var pages = Math.max(1, Math.ceil((el.scrollWidth - pl - pr + gap - 1) / it.step));
+    // Passt alles in die erste Spalte, wäre die zweite nur leere Fläche: dann eine Spalte über die volle Breite
+    if (k === 2 && pages === 1 && el.lastElementChild) {
+      var lr = el.lastElementChild.getBoundingClientRect(), er = el.getBoundingClientRect();
+      if ((lr.right - er.left) / sc <= pl + (C - gap) / 2 + 2) { el.style.columnCount = 1; el.style.columnWidth = C + 'px'; }
+    }
     // Neuer Inhalt (neu aufgebaut UND anderer Anfang, z. B. anderer Artikel) → zurück auf Seite 1.
     // Bloße Textänderungen („vor 3 Sek.“) oder ein Neuaufbau derselben Liste behalten die Seite.
     var fc = el.firstElementChild, key = (fc && fc.textContent || '').slice(0, 80);

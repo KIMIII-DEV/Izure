@@ -86,10 +86,10 @@ function weather(){
          „21° · Höchstwert 21°“ zeigt, obwohl der Abruf fehlgeschlagen ist,
          behauptet etwas — der Strich sagt die Wahrheit. */
       var q=function(sel){return document.querySelector(sel)};
-      var hr=$('#whr');if(hr)hr.innerHTML='<div><em>nicht erreichbar</em></div>';
+      var hr=$('#whr');if(hr)hr.innerHTML='<button class="btn sm wwretry" type="button">Erneut laden</button>';
       var big=q('.wnow b');if(big)big.textContent='–';
       var txt=q('.wnow .m span');if(txt)txt.textContent='Keine Daten';
-      var sub=q('.wnow .m small');if(sub)sub.textContent='Der Abruf bei open-meteo.com ist fehlgeschlagen.';
+      var sub=q('.wnow .m small');if(sub)sub.textContent='Wetterdaten gerade nicht erreichbar.';
       var days=$('#wdays');if(days)days.innerHTML='';
       [].slice.call(document.querySelectorAll('.wmeta div b')).forEach(function(b){b.textContent='—'});
       var src=q('.c-wetter .x');if(src)src.textContent='offline';
@@ -143,6 +143,7 @@ function wPaint(d){
     meta[2].textContent=(dy.precipitation_probability_max?Math.round(dy.precipitation_probability_max[0]):0)+' %';
     meta[3].textContent=dy.uv_index_max?Math.round(dy.uv_index_max[0]):'—';
   }
+  var wc=document.querySelector('.c-wetter');if(wc)wc.classList.remove('err');
   var src=document.querySelector('.c-wetter .x');
   if(src)src.textContent='open-meteo.com';
 }
@@ -174,8 +175,9 @@ function paintNews(){
   }).catch(function(err){
     if(topic!==ntab)return;
     nrows('<div class="nrow" style="--d:0"><span class="nn">—</span><span class="tp">Keine Meldungen<small>'+
-      NEWS.esc(NEWS.failText(err))+'</small></span></div>');
-    $('#nstamp').textContent='—';
+      NEWS.esc(NEWS.failText(err))+'</small></span></div>'+
+      '<div class="nvretry"><button class="btn sm wnretry" type="button">Erneut laden</button></div>');
+    $('#nstamp').textContent='';
   });
 }
 
@@ -198,6 +200,10 @@ function news(){
 }
 
 function all(){cal();day();year();motiv();weather();news()}
+/* Ausweg aus dem Fehlerzustand des Wetter-Widgets */
+document.addEventListener('click',function(e){if(!e.target.closest)return;
+  if(e.target.closest('.wwretry')){e.target.closest('.wwretry').disabled=true;weather()}
+  if(e.target.closest('.wnretry')){e.target.closest('.wnretry').disabled=true;news()}});
 return {all:all,day:day,year:year};
 })();
 

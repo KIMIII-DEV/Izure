@@ -153,12 +153,12 @@ function ptoggle(){
   $('#pomgo2').textContent='Pause';
   run=setInterval(function(){
     left--;ppaint();
-    if(left<=0){pstop();mins=mins===25?5:25;left=mins*60;ppaint();$('#pom25').textContent=mins+' / '+(mins===25?5:25)}
+    if(left<=0){pstop();mins=mins===25?5:25;left=mins*60;ppaint();$('#pom25').textContent=mins+' / '+(mins===25?5:25)+' min'}
   },1000);
 }
 $('#pomgo').addEventListener('click',ptoggle);
 $('#pomgo2').addEventListener('click',ptoggle);
-$('#pom25').addEventListener('click',function(){pstop();mins=mins===25?5:25;left=mins*60;ppaint();this.textContent=mins+' / '+(mins===25?5:25)});
+$('#pom25').addEventListener('click',function(){pstop();mins=mins===25?5:25;left=mins*60;ppaint();this.textContent=mins+' / '+(mins===25?5:25)+' min'});
 ppaint();
 
 $('#ytgo').addEventListener('click',function(){

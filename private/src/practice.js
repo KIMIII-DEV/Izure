@@ -215,7 +215,7 @@ function cards(){
     '<span class="ghost2 g2"></span><span class="ghost2 g1"></span>'+
     '<div class="fc" id="fc" tabindex="0" role="button">'+
       '<div class="fcin">'+
-        '<div class="fcf"><span class="hint">Frage '+(fi+1)+'/'+order.length+'</span><p>'+esc(c.f)+'</p><span class="tapme">Tippen zum Umdrehen</span></div>'+
+        '<div class="fcf"><span class="hint">Frage</span><p>'+esc(c.f)+'</p><span class="tapme">'+(matchMedia('(pointer:coarse)').matches?'Tippen zum Umdrehen':'Klicken oder Leertaste zum Umdrehen')+'</span></div>'+
         '<div class="fcb"><span class="hint">Antwort</span><p>'+esc(c.b)+'</p></div>'+
       '</div>'+
     '</div>'+
@@ -447,16 +447,38 @@ dlg.addEventListener('close',function(){
 /* Darstellung: Eine Aufgabe (mit Erklärung nach dem Prüfen) muss ganz in ihr Feld passen, ohne Scrollen.
    Reicht der Platz nicht, werden Abstände und Schrift stufenweise enger (fit1–fit3); Inhalt bleibt unverändert. */
 (function(){
-  /* gilt für Übung (#practice) und Zwischenprüfung (#zpItem). fit4/fit5 nur nach dem Prüfen:
-     dann treten Antworten, die weder gewählt noch richtig sind, zurück, damit die Erklärung Platz hat. */
+  /* gilt für Übung (#practice) und Zwischenprüfung (#zpItem). fit4 wirkt nur nach dem Prüfen:
+     dann treten Antworten, die weder gewählt noch richtig sind, zurück, damit die Erklärung Platz hat.
+     Die übrigen Stufen (kleinere Frage, Schlagworte weg, engere Abstände) gelten auch vorher —
+     sonst passte eine sehr lange Fallschilderung (LF09, 206 px Fragetext) nicht ohne Scrollen. */
   ['practice','v-pruefung'].forEach(function(id){
     var P=document.getElementById(id);if(!P)return;
     function fit(){
       var q=P.querySelector('.qz');if(!q)return;
       q.classList.remove('fit1','fit2','fit3','fit4','fit5','fit6','fit7');
-      var done=!!q.querySelector('.expl.show, .opt.lock'),max=done?7:3;
-      for(var i=1;i<=max&&q.scrollHeight>q.clientHeight+1;i++)q.classList.add('fit'+i);
+      for(var i=1;i<=7&&over(q,i);i++)q.classList.add('fit'+i);
+      ro.disconnect();[].forEach.call(q.children,function(c){ro.observe(c)});
     }
+    /* Das Blättern der Antwortliste setzt erst nach dem Einpassen ein und fügt eine
+       Seitenleiste hinzu – die Aufgabe wird dann wieder höher. Darauf nur mit weiteren
+       Stufen reagieren (nie zurück), damit sich Einpassen und Blättern nicht aufschaukeln. */
+    function grow(){
+      var q=P.querySelector('.qz');if(!q)return;
+      var n=0;for(var i=1;i<=7;i++)if(q.classList.contains('fit'+i))n=i;
+      for(i=n+1;i<=7&&over(q,i);i++)q.classList.add('fit'+i);
+    }
+    /* Zu hoch ist eine Aufgabe, wenn sie über ihr Feld ragt – oder wenn eine ihrer Listen
+       (Antworten, Zuordnung, Erklärung) nur noch geblättert oder gekappt passt. Dann wird
+       zuerst die Schrift etwas kleiner (bis Stufe 3), erst danach blättert die Liste. */
+    function over(q,i){
+      if(q.scrollHeight>q.clientHeight+1)return true;
+      if(i>3)return false;
+      return [].some.call(q.children,function(c){
+        return /(^| )(opts|matchgrid|ordpool|expl)( |$)/.test(c.className)&&c.offsetParent!==null&&
+          (c.scrollHeight>c.clientHeight+1||c.scrollWidth>c.clientWidth+1);
+      });
+    }
+    var ro=new ResizeObserver(function(){requestAnimationFrame(grow)});
     var queued=false;
     new MutationObserver(function(ms){
       if(ms.every(function(m){return m.type==='attributes'&&m.target.classList&&m.target.classList.contains('qz')}))return;

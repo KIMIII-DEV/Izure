@@ -60,7 +60,7 @@ function key(e){ // stabiler Name eines Bedienelements
   const txt=ctl?[...e.childNodes].map(n=>n.nodeType===1&&n.querySelector&&(n.id||n.querySelector('[id]'))?[...n.childNodes].filter(c=>!(c.nodeType===1&&c.id)).map(c=>c.textContent).join(''):n.textContent).join('')||e.value||e.placeholder:'';
   const lab=(e.getAttribute('aria-label')||e.getAttribute('title')||txt||'').replace(/\s+/g,' ').trim().slice(0,40);
   let host=e.closest('[id]'); const hid=host?host.id:'';
-  const STATE=['on','open','sel','pane-on','now','pick','active','show','run','set','flip'];
+  const STATE=['on','open','sel','pane-on','now','pick','active','show','run','set','flip','gain'];
   const cls=(e.className&&e.className.baseVal===undefined?e.className:'').toString().split(' ').filter(c=>c&&!STATE.includes(c)).slice(0,2).join('.');
   return (hid?'#'+hid+' ':'')+e.tagName.toLowerCase()+(cls?'.'+cls:'')+(lab?' „'+lab+'“':''); }
 function hitOK(e,x,y){ const h=document.elementFromPoint(x,y); return !!h&&(h===e||e.contains(h)||(h.closest&&h.closest('label')&&h.closest('label').contains(e))); }
@@ -340,8 +340,9 @@ class Run:
                     self.settle()
                     s2 = self.stable_sig()
                     if s2 == sig:
-                        if depth < MAX_DEPTH:
-                            self.record(depth + 1)
+                        # gleicher Zustand, aber z. B. eine andere Seite einer Liste: was jetzt sichtbar ist,
+                        # liegt genau „depth“ Schritte entfernt (Pfad dieses Zustands + dieser Klick)
+                        self.record(depth)
                         # aufgeklappte Einträge wieder zuklappen, damit der Zustand für die nächsten Aktionen gleich bleibt
                         if self.ev("__IZT.openCount()") > oc:
                             m = [x for x in self.ev("__IZT.actions()") if x['key'] == a['key']]

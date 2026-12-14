@@ -68,7 +68,7 @@ function render(anim){
   var chars=(w-fanX-24)/7.05;
 
   var rows=fs.length,totalH=rows*cardH+(rows-1)*gap,y0=Math.round(fy-totalH/2);
-  var edges=[],cards=[],nodes=[];
+  var edges=[],cards=[],nodes=[],lblMax=0;
 
   fs.forEach(function(fc,i){
     var cy=y0+i*(cardH+gap)+cardH/2,on=fc.type===S.facet,nw=String(fc.items.length).length;
@@ -89,6 +89,7 @@ function render(anim){
     items.forEach(function(it,k){
       var ny=fy+(k-mid)*sp,nx=fanX+Math.sin(Math.PI*(k+.5)/items.length)*14,r=5+Math.min(4,it.n.degree*.5);
       var sub=fc.mixed?it.n.type+' · '+it.rel:it.rel;
+      lblMax=Math.max(lblMax,Math.min(chars,String(it.n.name).length),Math.min(chars*1.14,String(sub).length)*.8);
       edges.push('<path class="mc-edge'+(it.rel==='widerspricht'?' cf':' on')+(anim?' grow':'')+'" style="--d:'+(110+k*24)+'ms" d="'+bez(colX+cardW,cy,nx-r-3,ny)+'"/>');
       nodes.push('<g class="mc-node'+(it.n.id===S.sel?' sel':'')+(anim?' in':'')+'" style="--d:'+(140+k*26)+'ms;--nc:'+pc(it.n.id)+'" data-node="'+esc(it.n.id)+'" role="button" tabindex="0" aria-label="'+esc(it.n.name)+'">'+
         /* Unsichtbare Trefferfläche über die ganze Zeile. In SVG trifft ein
@@ -131,8 +132,11 @@ function render(anim){
   /* role="group", nicht "img": ein Bild ist für Screenreader eine
      geschlossene Einheit, die Knoten darin wären als Knöpfe nicht
      erreichbar. */
-  box.innerHTML='<svg role="group" aria-label="Wissensgraph rund um '+esc(f.name)+'">'+
-    '<g class="l-edge">'+edges.join('')+'</g>'+core+cards.join('')+nodes.join('')+
+  /* Bleibt rechts viel Fläche frei (Tablet hoch), steht die Zeichnung mittig statt links */
+  var used=lblMax?fanX+14+lblMax*7.05+8:colX+cardW,dx=Math.floor((w-pad-used)/2);
+  if(dx<24)dx=0;
+  box.innerHTML='<svg role="group" aria-label="Wissensgraph rund um '+esc(f.name)+'"><g'+(dx?' transform="translate('+dx+' 0)"':'')+'>'+
+    '<g class="l-edge">'+edges.join('')+'</g>'+core+cards.join('')+nodes.join('')+'</g>'+
     (fs.length?'':'<text class="mc-empty" x="'+Math.round(w/2)+'" y="'+Math.round(h/2)+'">Keine Beziehungen im aktiven Filter</text>')+
     '</svg>';
   paintPath();

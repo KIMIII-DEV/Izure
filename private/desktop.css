@@ -748,7 +748,7 @@ html.pv-desk,html.pv-desk body{height:100%;margin:0;overflow:hidden;overscroll-b
 #pv #nfilter{row-gap:18px}
 /* Wissensgraph-Widget schmal: Quellenhinweis entfällt, bevor er aus der Karte läuft (Kopfzeile nennt die Quelle) */
 #pv .board .c-marco{container-type:inline-size}
-@container (max-width:296px){#pv .board .c-marco .mfootrow .mono{display:none}}
+@container (max-width:420px){#pv .board .c-marco .mfootrow .mono{display:none}}
 @media (max-height:500px){#pv .view .vhead .back{margin-top:14px}}
 #pv .ric::before,#pv .ric::after{pointer-events:none}
 /* Einstellungen › Widgets: Die Liste füllt den freien Platz und blättert, wenn sie nicht passt (Handy) */
@@ -1029,3 +1029,71 @@ html[data-theme="dark-ic"] #pv.desk[data-surface="dark"]{--pv-label-secondary-ra
 #pv .zpstart .zpfmt{align-content:start}
 @media (min-width:561px){#pv .zpstart #zpFmt{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:560px){#pv .zpstart .zpfmt>.zpf:last-child:nth-child(odd){grid-column:1/-1}}
+
+/* Lernecke auf dem Handy (R5-01): Der Fortschrittsring wandert in die Zeile
+   „Lernfeld 01“, der Titel bekommt die volle Kartenbreite und drei Zeilen statt
+   zwei. Silbentrennung erst ab vier Buchstaben je Teil („Dia-logmarketing“
+   entfällt). Der volle Titel steht weiter im Kopf des Lernfelds und im Tooltip. */
+@container (max-width:200px) and (max-height:100px){
+  #pv.desk #v-lern #lgrid .lcard .ring{top:3px;right:6px;bottom:auto;width:22px;height:22px}
+  #pv.desk #v-lern #lgrid .lcard .ring svg{width:22px;height:22px}
+  #pv.desk #v-lern #lgrid .lcard .ring em{font-size:9px}
+  #pv.desk #v-lern #lgrid .lcard .cd{padding-right:26px}
+  #pv.desk #v-lern #lgrid .lcard h3{padding-right:0;margin-top:4px;font-size:12px;line-height:14px;-webkit-line-clamp:3;line-clamp:3;hyphenate-limit-chars:10 4 4}
+}
+
+/* Punchy (R5-04): Frage und Antwort bleiben auf einer Seite – eine Antwort
+   beginnt nie oben auf einer neuen Seite, solange die Frage davor noch passt.
+   Ab Tabletbreite ist die Verlaufsspalte 248 px breit, Titel werden seltener gekürzt. */
+#pv #pThread>.msg.me{break-after:avoid}
+#pv #pThread>.msg.me+.msg.ai{break-before:avoid}
+@media (min-width:1100px){#pv .pgrid{grid-template-columns:248px minmax(0,1fr)}}
+
+/* Wetter-Widget offline (R5-05): ein Fehlerzustand mit „Erneut laden“ statt eines
+   grauen Balkens, keine leeren Wertezeilen darunter */
+#pv .c-wetter.err .wmeta{display:none}
+#pv .c-wetter.err #whr{display:block}
+#pv .c-wetter.err .wwretry{position:relative}
+#pv .c-wetter.err .wwretry::after{content:"";position:absolute;inset:50% auto auto 50%;width:max(100%,44px);height:44px;transform:translate(-50%,-50%)}
+
+/* Lernecke-Widget (R5-08): Fortschritt unter den Titel statt daneben – der Titel
+   bekommt die Breite des Balkens, der Balken die Breite des Titels.
+   Pfeil beim Überfahren neutral (Rot ist Warnungen vorbehalten). */
+#pv .lfr{grid-template-columns:26px minmax(0,1fr) 18px;grid-template-areas:"cd nm go" "cd pr go";row-gap:6px}
+#pv .lfr .cd{grid-area:cd;align-self:start;padding-top:3px}
+#pv .lfr .nm{grid-area:nm}
+#pv .lfr .pr{grid-area:pr}
+#pv .lfr .go{grid-area:go}
+#pv .lfr:hover .go{color:var(--label-primary)}
+#pv .lfr .nm small{text-wrap:balance}
+
+/* Handy hoch (R5-09): wie im Querformat entfällt die Fensterleiste – Titel, Rückweg
+   und Überschrift sagten dreimal dasselbe. Der gewonnene Platz geht an den
+   Untertitel, der jetzt zwei Zeilen haben darf. */
+@media (max-width:520px) and (orientation:portrait){
+  #pv.desk[data-mode="win"] .wbar{display:none}
+  #pv.desk[data-mode="win"] .view,#pv.desk[data-mode="win"] .view.on{top:0!important}
+  #pv.desk .view:not(#v-dash) .vhead .sub{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2}
+}
+
+/* Punchy (R5-16): „Neue Unterhaltung“ ist eine Nebenaktion neben dem Verlauf –
+   graue Füllfläche statt des dominanten schwarzen Balkens */
+#pv #pNew{background:var(--fill-tertiary);color:var(--label-primary)}
+#pv #pNew:hover{background:var(--fill-secondary)}
+
+/* Prüfung (R5-11): der Startknopf steht direkt unter der Auswahl, nicht am Kartenende */
+#pv .zpstart .dbtns{margin-top:0;padding-top:16px}
+
+/* Farblehre (R5-19): Die Signalfarbe bleibt Warnungen, Konflikten, falschen Antworten
+   und dem laufenden Timer vorbehalten. Überfahren-Zustände und die Schreibmarke sind neutral. */
+#pv a:hover,#pv .back:hover,#pv .mrel:hover svg,#pv .mlog:hover .who svg{color:var(--label-primary)}
+#pv .xbtn:hover{color:var(--label-primary);border-color:var(--separator-opaque)}
+#pv .socbtn:hover{box-shadow:inset 0 0 0 1px var(--separator-opaque)}
+#pv .rt.no:hover{border-color:var(--separator-opaque)}
+#pv .rt.no:hover b{color:var(--label-primary)}
+#pv .caret{background:var(--label-primary)}
+
+/* Wissensgraph-Widget (R5-21): Kennzahlen mit Abstand zu den Knöpfen; der Quellhinweis
+   bricht nicht mitten im Wort um, er entfällt, wenn die Zeile zu schmal ist */
+#pv .board .c-marco .mfootrow{padding-top:12px}
+#pv .c-marco .mfootrow .mono{white-space:nowrap;margin-left:auto}

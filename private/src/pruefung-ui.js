@@ -58,7 +58,7 @@ function start(){
 
     '<section class="card zpstart" style="--i:0">'+
       '<div class="chd"><span class="ico"><svg width="15" height="15" viewBox="0 0 24 24"><use href="#i-exam"></use></svg></span>'+
-        '<h2>Prüfung starten</h2><span class="x">'+gesamt+' Aufgaben im Pool</span></div>'+
+        '<h2>Format wählen</h2><span class="x">'+gesamt+' Aufgaben im Pool</span></div>'+
       '<div class="zpfmt" id="zpFmt">'+FORMATE.map(function(f,i){
         return '<button class="zpf'+(i===0?' on':'')+'" type="button" data-f="'+f.id+'">'+
           '<b>'+f.t+'</b><span>'+esc(f.d)+'</span></button>';
@@ -108,8 +108,11 @@ function start(){
 
   var fmt=FORMATE[0];
   function waehle(b){
-    $$('#zpFmt .zpf,#zpSets .zpf').forEach(function(x){x.classList.toggle('on',x===b)});
+    $$('#zpFmt .zpf,#zpSets .zpf').forEach(function(x){x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b?'true':'false')});
+    /* Der Startknopf nennt, was startet – Format und Originalprüfung teilen sich eine Auswahl */
+    var g=$('#zpGo'),t=b.querySelector('b');if(g&&t)g.textContent=t.textContent+' starten';
   }
+  waehle($('#zpFmt .zpf.on'));
   $('#zpFmt').addEventListener('click',function(e){
     var b=e.target.closest('[data-f]');if(!b)return;
     fmt=FORMATE.filter(function(f){return f.id===b.dataset.f})[0];

@@ -222,40 +222,91 @@
     board.style.setProperty('--cols', cols);
     board.style.setProperty('--rows', rows);
 
-    /* Packen: erste freie Stelle, Seite für Seite */
-    var occ = [];
-    function free(p, c, r, w, hh) {
-      if (c + w > cols || r + hh > rows) return false;
-      occ[p] = occ[p] || [];
-      for (var y = r; y < r + hh; y++) for (var x = c; x < c + w; x++) if (occ[p][y * cols + x]) return false;
-      return true;
-    }
-    function take(p, c, r, w, hh) { for (var y = r; y < r + hh; y++) for (var x = c; x < c + w; x++) occ[p][y * cols + x] = 1; }
-    var placed = [];
-    DS.order.forEach(function (id) {
-      var w = BY[id];
-      if (DS.off.indexOf(id) > -1) { w.el.hidden = true; return; }
-      var size = null;
-      for (var i = 0; i < w.sizes.length; i++) { var d = DIM[w.sizes[i]]; if (d[0] <= cols && d[1] <= rows) { size = w.sizes[i]; break; } }
-      if (!size) { w.el.hidden = true; return; }
-      var d2 = DIM[size], spot = null;
-      for (var p = 0; !spot && p < 40; p++) {
-        for (var r = 0; !spot && r < rows; r++) for (var c = 0; !spot && c < cols; c++) if (free(p, c, r, d2[0], d2[1])) spot = { p: p, c: c, r: r };
+    /* Packen: Seite für Seite die erste freie Stelle. Passt die bevorzugte Größe
+       nicht mehr auf die Seite, versucht das Widget erst seine kleineren Größen,
+       bevor es auf die nächste Seite geht – so bleiben keine Lücken stehen. */
+    var active = DS.order.filter(function (id) { return DS.off.indexOf(id) < 0; });
+    function pack(cols, rows, cap, fb) {
+      var occ = [], used = [], placed = [];
+      function free(p, c, r, w, hh) {
+        if (c + w > cols || r + hh > rows) return false;
+        occ[p] = occ[p] || [];
+        for (var y = r; y < r + hh; y++) for (var x = c; x < c + w; x++) if (occ[p][y * cols + x]) return false;
+        return true;
       }
-      take(spot.p, spot.c, spot.r, d2[0], d2[1]);
-      placed.push({ w: w, size: size, spot: spot });
-    });
-    pages = Math.max(1, occ.length);
+      function take(p, c, r, w, hh) { used[p] = (used[p] || 0) + w * hh; for (var y = r; y < r + hh; y++) for (var x = c; x < c + w; x++) occ[p][y * cols + x] = 1; }
+      active.forEach(function (id) {
+        var w = BY[id], sizes = w.sizes.filter(function (z) { var d = DIM[z]; return d[0] <= cols && d[1] <= rows; });
+        if (!sizes.length) { placed.push({ w: w, size: null }); return; }
+        var spot = null, size = null;
+        for (var p = 0; !spot && p < 40; p++) {
+          for (var k = 0; !spot && k < (fb ? sizes.length : 1); k++) {
+            var d = DIM[sizes[k]];
+            /* ausgeglichene Seiten: eine Seite nimmt höchstens „cap“ Zellen auf (die letzte beliebig) */
+            if (cap && (used[p] || 0) + d[0] * d[1] > cap) continue;
+            for (var r = 0; !spot && r < rows; r++) for (var c = 0; !spot && c < cols; c++) if (free(p, c, r, d[0], d[1])) { spot = { p: p, c: c, r: r }; size = sizes[k]; }
+          }
+        }
+        take(spot.p, spot.c, spot.r, DIM[size][0], DIM[size][1]);
+        placed.push({ w: w, size: size, spot: spot });
+      });
+      var cells = used.reduce(function (a, v) { return a + (v || 0); }, 0);
+      return { placed: placed, pages: Math.max(1, occ.length), cells: cells, used: used };
+    }
+    /* Weniger Seiten gehen vor, dann größere Widgets */
+    function better(a, b) { return a.pages < b.pages || (a.pages === b.pages && a.cells > b.cells); }
+    var best = pack(cols, rows, 0, false), alt = pack(cols, rows, 0, true);
+    var fb = better(alt, best);
+    if (fb) best = alt;
+    if (best.pages === 1) {
+      /* Eine Seite: so schmal packen, wie es geht – das Raster steht dann mittig ohne Löcher */
+      var holes = cols * rows - best.cells;
+      for (var rr = rows; rr >= 1 && holes > 0; rr--) {
+        for (var cc = Math.max(2, Math.ceil(best.cells / rr)); cc <= cols; cc++) {
+          var t = pack(cc, rr, 0, fb);
+          if (t.pages === 1 && t.cells >= best.cells) { if (cc * rr - t.cells < holes) { best = t; holes = cc * rr - t.cells; } break; }
+        }
+      }
+    } else {
+      /* Mehrere Seiten: Zellen gleichmäßig verteilen, statt Seite 1 voll und die letzte halb leer */
+      for (var cap = Math.ceil(best.cells / best.pages); cap < cols * rows; cap++) {
+        var even = pack(cols, rows, cap, fb);
+        if (even.pages === best.pages && even.cells >= best.cells) { best = even; break; }
+      }
+    }
+    var placed = [];
+    best.placed.forEach(function (o) { if (!o.size) o.w.el.hidden = true; else placed.push(o); });
+    DS.off.forEach(function (id) { if (BY[id]) BY[id].el.hidden = true; });
+    pages = best.pages;
     /* Passt alles auf eine Seite: Raster auf die belegte Fläche kürzen, damit es mittig steht */
     if (pages === 1) {
       var ur = 0, uc = 0;
       placed.forEach(function (o) { var d = DIM[o.size]; ur = Math.max(ur, o.spot.r + d[1]); uc = Math.max(uc, o.spot.c + d[0]); });
       board.style.setProperty('--rows', Math.max(1, ur));
       board.style.setProperty('--cols', Math.max(2, uc));
+      /* Das gekürzte Raster darf die Fläche nutzen: größere Zellen bis zur Obergrenze */
+      var c2 = Math.min((bw - (Math.max(2, uc) - 1) * g) / Math.max(2, uc), (bh - (Math.max(1, ur) - 1) * g) / Math.max(1, ur), maxC);
+      if (c2 > cell) { cell = c2; geo.cell = cell; board.dataset.cell = cell < 150 ? 'xs' : cell < 180 ? 's' : 'm'; board.style.setProperty('--cell', cell.toFixed(1) + 'px'); }
     }
     track.innerHTML = '';
     var pageEls = [];
     for (var i = 0; i < pages; i++) { var pe = h('div', 'bpage'); pe.setAttribute('aria-label', 'Seite ' + (i + 1) + ' von ' + pages); track.appendChild(pe); pageEls.push(pe); }
+    /* Nicht volle Seiten (mehrseitig): belegte Fläche mittig auf der Seite statt oben links */
+    var off = [];
+    if (pages > 1) placed.forEach(function (o) {
+      var d = DIM[o.size], q = off[o.spot.p] = off[o.spot.p] || { c: 0, r: 0 };
+      q.c = Math.max(q.c, o.spot.c + d[0]); q.r = Math.max(q.r, o.spot.r + d[1]);
+    });
+    if (pages > 1) {
+      /* Raster auf die größte belegte Fläche kürzen: das Brett steht mittig, keine leere Zeile unten */
+      var mr = 1, mc = 2;
+      off.forEach(function (q) { if (q) { mr = Math.max(mr, q.r); mc = Math.max(mc, q.c); } });
+      board.style.setProperty('--rows', mr); board.style.setProperty('--cols', mc);
+      off = off.map(function (q) { return q ? { c: Math.floor((mc - q.c) / 2), r: Math.floor((mr - q.r) / 2) } : { c: 0, r: 0 }; });
+    }
+    placed.forEach(function (o) {
+      var q = off[o.spot.p]; if (q) { o.spot = { p: o.spot.p, c: o.spot.c + q.c, r: o.spot.r + q.r }; }
+    });
     placed.forEach(function (o) {
       var el = o.w.el, d = DIM[o.size];
       el.hidden = false;

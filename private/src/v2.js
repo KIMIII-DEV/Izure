@@ -246,10 +246,11 @@ function mountW(){
          als eine leere Karte. */
       var e=$('.wv-now .deg');if(e)e.textContent='–';
       e=$('.wv-now .cond');if(e)e.textContent='Keine Daten';
-      e=$('.wv-now .fl');if(e)e.textContent='Der Abruf bei open-meteo.com ist fehlgeschlagen.';
+      e=$('.wv-now .fl');if(e)e.textContent='Wetterdaten gerade nicht erreichbar.';
       $$('.wv-now .rng b').forEach(function(b){b.textContent='—'});
       WT=[];
-      [1,2,3,4].forEach(function(n){var c=$('#wvT'+n);if(c)c.innerHTML='<span class="v" aria-label="keine Daten">—</span>'});
+      /* Kacheln behalten ihre Überschrift, damit „—“ nicht unbeschriftet steht */
+      ['Wind','Luftfeuchte','Regen','UV-Index'].forEach(function(k,n){var c=$('#wvT'+(n+1));if(c)c.innerHTML='<span class="k">'+k+'</span><span class="v" aria-label="keine Daten">—</span><span class="n">keine Daten</span>'});
     });
 }
 function wPaint(){
@@ -333,7 +334,6 @@ function loadN(){
     $('#nvRead').innerHTML='<div class="kick"><i>'+esc(rubLabel(topic))+'</i></div>'+
       '<h2>Die Rubrik lässt sich gerade nicht laden.</h2>'+
       '<p class="lead">'+esc(why)+'</p>'+
-      '<p><button class="btn sm" type="button" data-nretry>Erneut laden</button></p>'+
       '<p class="note"><b>Was hier sonst steht:</b> die aktuellen Meldungen der tagesschau zu dieser Rubrik, mit Zeitstempel und Herkunft. Der Abruf läuft über den eigenen Server, nicht über den Browser — deshalb sieht die Quelle nicht, wer hier liest.</p>';
     $('#nvStamp').textContent='';
   });
