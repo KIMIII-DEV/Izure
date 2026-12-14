@@ -41,14 +41,15 @@ function facetsOf(id,max){
 function render(anim){
   var box=el.canvas;if(!box)return;
   var w=box.clientWidth,h=box.clientHeight;
-  if(w<120||h<120)return;
+  if(w<120||h<80)return;
   var f=byId[S.focus];if(!f)return;
 
-  var pad=14,tight=w<620;
+  var pad=h<170?6:14,tight=w<620;
   var coreR=h<330||tight?20:25;
   /* Karten und Knotenzeilen bleiben 44 px hoch (Fingergröße); wenig Höhe heißt weniger Zeilen, nicht kleinere */
   var cardH=44,gap=h<400?6:9;
-  var maxRows=Math.max(3,Math.min(6,Math.floor((h-2*pad+gap)/(cardH+gap))));
+  /* wenig Höhe (Handy quer): weniger Zeilen statt Karten, die aus dem Bild ragen */
+  var maxRows=Math.max(h<170?1:3,Math.min(6,Math.floor((h-2*pad+gap)/(cardH+gap))));
   var fs=facetsOf(S.focus,maxRows);
   if(fs.length&&(!S.facet||!fs.some(function(x){return x.type===S.facet})))S.facet=fs[0].type;
   if(!fs.length)S.facet=null;

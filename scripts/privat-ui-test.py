@@ -451,8 +451,12 @@ def quiz_full(run):
             run.settle(250)
         return True
 
+    rng = getattr(run.args, 'lf', '') or ''
+    lo, hi = (int(x) for x in rng.split('-')) if rng else (1, 99)
     for i, lf in enumerate(data):
         if not lf['quiz'] and not lf['cards']:
+            continue
+        if not (lo <= i + 1 <= hi):
             continue
         if not open_lf(i):
             continue
@@ -471,11 +475,14 @@ def quiz_full(run):
                     act(nxt); run.settle(260); continue
                 break
             b = btns.nth(todo[0])
-            name = b.evaluate("e=>(e.childNodes[1]||{}).textContent||e.textContent")
-            seen_t.add(' '.join(b.inner_text().split()))
-            act(b); run.settle(220)
-            chk(f'LF {lf["code"]} Thema {name[:40]}')
-            act(b); run.settle(160)
+            label = ' '.join(b.inner_text().split())
+            seen_t.add(label)
+            try:
+                act(b); run.settle(220)
+                chk(f'LF {lf["code"]} Thema {label[:40]}')
+                act(b); run.settle(160)
+            except Exception as e:  # Liste wurde neu gezeichnet: Thema gilt als gesehen, weiter mit dem nächsten
+                res['issues'].append(('quiz', f'Thema nicht bedienbar ({type(e).__name__}): {label[:40]}', f'LF {lf["code"]}'))
         r['themen_ui'] = len(seen_t)
         # Flashcards: Vorderseite, umdrehen, Rückseite, „Gewusst“
         pane('Üben')
@@ -542,7 +549,7 @@ def quiz_full(run):
         log(f'   LF {lf["code"]}: Themen {r["themen_ui"]}/{r["themen_daten"]}, Karten {r["karten_ui"]}/{r["karten_daten"]} (Rückseiten {r["karten_rueckseiten_ui"]}), Aufgaben {r["aufgaben_ui"]}/{r["aufgaben_daten"]}')
 
     # Zwischenprüfung: jeder Original-Bogen, jede Aufgabe
-    for z in zp:
+    for z in ([] if getattr(run.args, "no_zp", False) else zp):
         run.home()
         run.press('#rail .ric[data-view="pruefung"]'); run.settle(500)
         pane('Original')
@@ -582,6 +589,8 @@ def main():
     ap.add_argument('--out', default='')
     ap.add_argument('--quiz', default='off', choices=['off', 'full'])
     ap.add_argument('--depth', type=int, default=3)
+    ap.add_argument('--lf', default='', help='nur diese Lernfelder im Quizlauf, z. B. 6-9')
+    ap.add_argument('--no-zp', action='store_true', help='Prüfungsbögen im Quizlauf auslassen')
     args = ap.parse_args()
     global MAX_DEPTH
     MAX_DEPTH = args.depth

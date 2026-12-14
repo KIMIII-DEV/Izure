@@ -22,15 +22,22 @@ WID.all();
 /* ── Typing-Zeile ── */
 var LINES=['Alles Private an einem Ort — Lernen, Welt, Punchy.','Punchy hat heute 3 Nodes fortgeschrieben.','Fokus-Modus läuft mit, wenn du willst.'],
     ti=0,ci=0,del=false,typed=$('#typed');
+/* Keine Schreibmaschine mehr (Dauerschleife, Text halb sichtbar): jede Zeile steht sofort ganz da,
+   alle acht Sekunden wechselt sie mit kurzer Überblendung; bei reduzierter Bewegung ohne Überblendung. */
 function type(){
   if(!typed)return;
-  var l=LINES[ti];
-  typed.textContent=del?l.slice(0,--ci):l.slice(0,++ci);
-  if(!del&&ci===l.length){del=true;return setTimeout(type,2600)}
-  if(del&&ci===0){del=false;ti=(ti+1)%LINES.length;return setTimeout(type,320)}
-  setTimeout(type,del?18:38);
+  typed.textContent=LINES[0];
+  var calm=matchMedia('(prefers-reduced-motion: reduce)');
+  setInterval(function(){
+    ti=(ti+1)%LINES.length;
+    if(calm.matches||!typed.animate||document.hidden){typed.textContent=LINES[ti];return}
+    typed.animate([{opacity:1},{opacity:0}],{duration:150,easing:'ease-in'}).onfinish=function(){
+      typed.textContent=LINES[ti];
+      typed.animate([{opacity:0},{opacity:1}],{duration:200,easing:'cubic-bezier(.23,1,.32,1)'});
+    };
+  },8000);
 }
-setTimeout(type,700);
+type();
 
 /* ── Router ── */
 function go(view){

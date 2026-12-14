@@ -742,3 +742,24 @@ html.pv-desk,html.pv-desk body{height:100%;margin:0;overflow:hidden;overscroll-b
 #pv .sheet[data-tab="wid"] .wlist{flex:1 1 auto;min-height:0}
 #pv .wlist.pg{border-radius:var(--radius-12)}
 #pv .wlist.pg>li{break-inside:avoid}
+/* Ambiance-Cover flach: Abspielknopf rechts statt mittig, damit er den Titel nicht überdeckt */
+@container (max-height:180px) and (min-height:111px){
+  #pv .board .c-amb .yt .ply{position:absolute;right:10px;top:50%;width:44px;height:44px;margin-top:-22px}
+  #pv .board .c-amb .yt .cap{right:64px}
+  #pv .board .c-amb .yt .cap b,#pv .board .c-amb .yt .cap small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+/* Widget-Kopf: Der Titel hat Vorrang, die Quellenangabe kürzt sich zuerst */
+#pv .board .chd>h2{flex-shrink:0;max-width:100%}
+#pv .board .chd>.x{min-width:0;flex-shrink:1}
+/* Wissensgraph bei wenig Höhe (Handy quer): Umschalter neben die Suche, Werkzeugleiste in die Legendenzeile,
+   damit dem Graphen genug Fläche bleibt */
+@media (max-height:500px) and (orientation:landscape){
+  #pv #v-marco{position:relative}
+  #pv #v-marco .vhead .live{display:none}
+  #pv #v-marco .vhead .mfind{flex:none;width:204px}
+  #pv #v-marco.paned>.panes{position:absolute;top:31px;right:236px;margin:0;z-index:1}
+  #pv #v-marco .mstage{position:relative}
+  #pv #v-marco .mstage .mtool{position:absolute;right:12px;bottom:12px;z-index:1;margin:0;padding:0;border:0;background:none}
+  #pv #v-marco .mstage .mtool .mpath,#pv #v-marco .mstage .mtool .mfil{display:none}
+  #pv #v-marco .mstage .mfoot{padding-right:140px}
+}

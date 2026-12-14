@@ -442,6 +442,12 @@
   orient();
   sync();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { layout(); });
+  /* Größe des Schreibtischs kann sich ohne resize-Ereignis ändern (Dock wechselt an die Seite, Leisten
+     erhalten ihre Höhe erst später): dann neu packen, sonst bleibt eine veraltete Aufteilung stehen */
+  if (window.ResizeObserver) {
+    var lastB = '';
+    new ResizeObserver(function () { var k = board.clientWidth + 'x' + board.clientHeight; if (k !== lastB) { lastB = k; layout(); } }).observe(board);
+  }
 
   /* ══ Uhr ══ */
   function clock() {
