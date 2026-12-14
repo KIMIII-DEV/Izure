@@ -10,7 +10,7 @@
   if (!PV) return;
 
   // Listen und Texte, die blättern statt scrollen
-  var SEL = ['#thlist', '.zptg', '.zphist', '#mdetail', '#pList', '#pThread', '#nvRead', '.nvlist', '.wdlist', '#kdList', '.wlist', '.qz>.opts'];
+  var SEL = ['#thlist', '.zptg', '.zphist', '#mdetail', '#pList', '#pThread', '#nvRead', '.nvlist', '.wdlist', '#kdList', '.wlist', '.qz>.opts','.qz>.matchgrid','.qz>.ordpool'];
   // Verläufe, deren Neuestes unten steht: starten auf der letzten Seite und folgen neuen Nachrichten
   var END = ['pThread'];
   var CUR = '.on,.sel,.cur,[aria-current]:not([aria-current="false"]),[aria-selected="true"]';

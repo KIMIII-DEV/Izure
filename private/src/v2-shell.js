@@ -228,6 +228,8 @@ function mix(h,w){var c=hex2rgb(h);return 'rgb('+c.map(function(v){return Math.r
 function apply(){
   var r=PVROOT.style;
   r.setProperty('--blue',cfg.accent);
+  /* Farblehre: Signal = Warnung/Fehler (Rot oder Bernstein); Grün/Blau/Magenta würden mit Erfolg, Akzent und Info kollidieren */
+  if(['#CD392A','#D97706'].indexOf(cfg.signal)<0)cfg.signal=DEF.signal;
   r.setProperty('--red',cfg.signal);
   r.setProperty('--pink',mix(cfg.signal,.9));
   r.setProperty('--r',cfg.radius+'px');

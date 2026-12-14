@@ -152,7 +152,7 @@ function paintFoot(){
   el.foot.innerHTML=ORDER.map(function(k){
     var on=none||S.filter[k];
     return '<button class="lg'+(on?' on':'')+'" data-prov="'+k+'" aria-pressed="'+(!!S.filter[k])+'">'+
-      '<i style="background:var(--pv-'+PROV[k].c+')"></i>'+PROV[k].l+'</button>';
+      '<i class="pv-'+PROV[k].c+'" style="background:var(--pv-'+PROV[k].c+')"></i>'+PROV[k].l+'</button>';
   }).join('')+'<span class="hint">'+(window.matchMedia&&matchMedia('(pointer: coarse)').matches?'Tippen zeigt Details · Doppeltippen setzt das Zentrum':'Klick zeigt Details · Doppelklick setzt das Zentrum')+'</span>';
 }
 function paintCount(){
@@ -179,7 +179,7 @@ function renderDetail(){
         '<span class="top"><span class="bg '+esc(a.kind)+'">'+(a.kind==='node'?'Node':a.kind==='edge'?'Kante':'Update')+'</span>'+
         '<span class="when">'+esc(M.relTime(a.at))+'</span></span>'+
         '<span class="why">'+esc(a.reason)+'</span>'+
-        '<span class="who"><i style="background:'+pc(a.target)+'"></i>'+esc(n?n.name:a.target)+
+        '<span class="who"><i class="pv-'+prov(a.target).c+'" style="background:'+pc(a.target)+'"></i>'+esc(n?n.name:a.target)+
         '<svg width="16" height="16" viewBox="0 0 24 24"><use href="#i-arr"/></svg></span></button>';
     }).join('');
     return;
@@ -187,7 +187,7 @@ function renderDetail(){
   var n=byId[S.sel]||byId[S.focus];if(!n)return;
   var nb=M.neighbors(G.links,n.id),ids=Object.keys(nb),nt=noteFor(n);
   el.pane.innerHTML=
-  '<div class="msec"><span class="mchip"><i style="background:'+pc(n.id)+'"></i>'+esc(n.type)+' · '+esc(prov(n.id).l)+'</span>'+
+  '<div class="msec"><span class="mchip"><i class="pv-'+prov(n.id).c+'" style="background:'+pc(n.id)+'"></i>'+esc(n.type)+' · '+esc(prov(n.id).l)+'</span>'+
     '<h2>'+esc(n.name)+'</h2>'+
     '<p class="mfile">'+esc(n.path)+'</p>'+
     '<p class="mtext">'+esc(n.body)+'</p>'+
@@ -204,7 +204,7 @@ function renderDetail(){
     '<div><b>'+esc(n.created.slice(0,7))+'</b><span>Angelegt</span></div></div>'+
   '<div class="msec"><h3>Beziehungen</h3>'+(ids.length?ids.slice(0,9).map(function(k){
     var t=byId[k];
-    return '<button class="mrel" data-jump="'+esc(k)+'"><i style="background:'+pc(k)+'"></i>'+
+    return '<button class="mrel" data-jump="'+esc(k)+'"><i class="pv-'+prov(k).c+'" style="background:'+pc(k)+'"></i>'+
       '<span class="t"><b>'+esc(t?t.name:k)+'</b><span>'+esc(nb[k])+' · '+esc(t?t.type:'')+'</span></span>'+
       '<svg width="16" height="16" viewBox="0 0 24 24"><use href="#i-arr"/></svg></button>';
   }).join(''):'<p class="mtext" style="margin:0">Keine Kanten hinterlegt.</p>')+'</div>'+
@@ -222,7 +222,7 @@ function renderFind(){
     return (n.name+' '+n.type+' '+n.path+' '+n.tags.join(' ')+' '+n.body).toLowerCase().indexOf(q)>-1;
   }).slice(0,8);
   el.res.innerHTML=hits.length?hits.map(function(n){
-    return '<button data-jump="'+esc(n.id)+'"><i style="background:'+pc(n.id)+'"></i><span>'+esc(n.name)+'</span><em>'+esc(n.type)+'</em></button>';
+    return '<button data-jump="'+esc(n.id)+'"><i class="pv-'+prov(n.id).c+'" style="background:'+pc(n.id)+'"></i><span>'+esc(n.name)+'</span><em>'+esc(n.type)+'</em></button>';
   }).join(''):'<p class="none">Kein Treffer für „'+esc(S.q)+'“.</p>';
   el.res.classList.add('on');
 }

@@ -867,3 +867,67 @@ html[data-theme="dark-ic"] #pv.desk[data-surface="dark"]{--pv-label-secondary-ra
 
 /* Erklärung nach dem Prüfen: nicht bei 120 px abschneiden; passt es nicht, greifen die fit-Stufen */
 #pv .qz .expl.show{max-height:480px}
+/* Handy quer: Dock unten, kompakt (44-px-Ziele + 4 px Rand), damit Fenster und Widgets möglichst viel Höhe behalten */
+@media (max-height:520px) and (orientation:landscape){
+  #pv.desk{--dock-h:52px;--dock-gap:4px}
+  #pv.desk #rail{padding:4px 8px}
+  #pv.desk #rail .ric{width:44px;height:44px}
+  #pv.desk #rail .ric span{display:none}
+}
+/* ── Quiz und Prüfung: Aufgabe nach dem Prüfen zusammenklappen ──
+   Gezeigt bleiben Frage, die gegebene und die richtige Antwort, die Erklärung.
+   Inhalte bleiben unverändert, nur nicht mehr gebrauchte Bedienteile treten zurück. */
+#pv .qz.checked .qsub{display:none}
+#pv .qz.checked .opt.lock:not(.pick):not(.right):not(.ok){display:none}
+#pv .qz.checked .ordpool{display:none}
+#pv .qz.checked .msel:disabled{min-height:0;padding-block:3px;opacity:1;color:var(--label-primary)}
+#pv .qz.checked .mrow{min-height:0;padding-block:2px}
+#pv .qz.checked .confrow.lock .pill:not(.on){display:none}
+#pv .qz.checked .confrow.lock:not(:has(.on)){display:none}
+/* ── Farblehre (60-30-10, eine Akzentfarbe, Signalfarbe nur für Warnung/Konflikt) ──
+   Herkunft im Wissensgraph: Fakt = Akzent, Erinnerung/Ableitung/Hypothese = Grautöne mit
+   unterschiedlicher Form (gefüllt, Ring, gestrichelt), Konflikt = Signalfarbe. */
+#pv{--pv-mem:color-mix(in srgb,var(--label-primary) 72%,transparent);--pv-inf:color-mix(in srgb,var(--label-primary) 58%,transparent);--pv-hyp:color-mix(in srgb,var(--label-primary) 58%,transparent)}
+#pv[data-surface="dark"]{--pv-mem:color-mix(in srgb,var(--label-primary) 78%,transparent);--pv-inf:color-mix(in srgb,var(--label-primary) 62%,transparent);--pv-hyp:color-mix(in srgb,var(--label-primary) 62%,transparent)}
+#pv i.pv-inf{background:transparent!important;box-shadow:inset 0 0 0 1.5px var(--pv-inf)}
+#pv i.pv-hyp{background:transparent!important;border:1.5px dashed var(--pv-hyp);box-sizing:border-box}
+/* Punchy-Avatar einfarbig wie die übrigen Symbole; Temperaturbalken in einem Farbton */
+#pv .msg .who i{background:var(--label-primary)}
+#pv .wd .tr i{background:linear-gradient(90deg,color-mix(in srgb,var(--blue) 55%,var(--card)),var(--blue));opacity:1}
+/* Mitteilungen verdecken nichts: auf breiten Bildschirmen in der Dock-Zeile rechts neben dem Dock;
+   wo daneben kein Platz ist, nur für Screenreader (aria-live) – sichtbar bleiben Level-Dialog,
+   Abzeichen im Widget und die Zähler in der Infoleiste */
+#pv.desk .ntray{top:auto;bottom:calc(var(--dock-gap) + env(safe-area-inset-bottom));right:12px;width:min(320px,calc(50vw - 252px));flex-direction:column-reverse}
+#pv.desk .dk-note{height:var(--dock-h);box-sizing:border-box;padding:8px 12px;box-shadow:none;border:1px solid var(--separator-opaque)}
+#pv.desk .dk-note .n-t small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:1099px){
+  #pv.desk .ntray{position:fixed;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);top:0;right:0;bottom:auto}
+}
+/* Zuordnung und Reihenfolge-Vorrat blättern wie die Antwortoptionen, statt das Quizfenster zu sprengen */
+#pv .qz>.matchgrid,#pv .qz>.ordpool{min-height:0}
+#pv .qz>.matchgrid.pg>*{margin-bottom:8px}
+#pv .qz>.ordpool.pg>*{margin:0 6px 8px 0}
+#pv[data-surface="dark"]{--pv-fact:var(--blue-tx)}
+/* aufgelöste Optionen sind deaktiviert (nicht mehr im Tab-Weg), sehen aber nicht ausgegraut aus */
+#pv .opt:disabled{opacity:1;color:var(--label-primary);cursor:default}
+/* Handy quer: Fensterleiste entfällt (Titel steht als Überschrift im Fenster, „‹ Schreibtisch“ schließt),
+   damit das Dock unten Platz hat und nichts gequetscht wird */
+@media (max-height:520px) and (orientation:landscape){
+  #pv.desk[data-mode="win"] .wbar{display:none}
+  #pv.desk[data-mode="win"] .view,#pv.desk[data-mode="win"] .view.on{top:0!important}
+}
+/* Quiz-Spalte: feste Teile schrumpfen nicht (sonst überlappen sie die Erklärung);
+   nur die blätterbaren Listen geben Höhe ab */
+#pv .qz>*{flex-shrink:0}
+#pv .qz>.opts,#pv .qz>.matchgrid,#pv .qz>.ordpool{flex-shrink:1}
+/* aufgelöste Lücken und Eingaben brauchen keine 44-px-Bedienhöhe mehr */
+#pv .qz.checked .gapsel:disabled,#pv .qz.checked .gapin:disabled,#pv .qz.checked .typein:disabled{min-height:0;padding-block:2px}
+/* letzte Stufen nach dem Prüfen: Themen-Tags treten zurück, Abstände enger */
+#pv .qz.fit6>.qtags{display:none}
+#pv .qz.fit7{gap:4px}
+#pv .qz.fit7 .qzfoot{padding-top:2px}
+#pv .qz.fit7 .q{font-size:13px;line-height:1.35}
+/* eine blätterbare Liste behält Platz für mindestens einen ganzen Eintrag */
+#pv .qz>.opts,#pv .qz>.matchgrid,#pv .qz>.ordpool{min-height:88px}
+/* nach dem Prüfen: Vorrat und seine Blätterleiste verschwinden auch, wenn der Pager die Liste führt */
+#pv .qz.checked .ordpool,#pv .qz.checked .ordpool+.pgbar{display:none!important}

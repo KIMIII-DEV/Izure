@@ -89,16 +89,17 @@
     return t;
   }
 
-  /* Serie: aufeinanderfolgende Tage mit XP, bis heute oder gestern. */
+  /* Streak: aufeinanderfolgende Tage mit XP, bis heute oder gestern. */
   function streak() {
     var n = 0, t = Date.now();
     if (!S.days[today(t)]) t -= DAY;           // heute noch nichts? Dann zählt bis gestern.
     while (S.days[today(t)] && S.days[today(t)].xp > 0) { n++; t -= DAY; }
     return n;
   }
+  /* Woche: Lerntage der laufenden Kalenderwoche (Mo–So) – dieselbe Woche, die die Wochentag-Chips zeigen */
   function week() {
-    var n = 0;
-    for (var i = 0; i < 7; i++) { var d = S.days[today(Date.now() - i * DAY)]; if (d && d.xp > 0) n++; }
+    var n = 0, dow = (new Date().getDay() + 6) % 7;
+    for (var i = 0; i <= dow; i++) { var d = S.days[today(Date.now() - i * DAY)]; if (d && d.xp > 0) n++; }
     return n;
   }
 
@@ -156,7 +157,7 @@
     award((res.right || 0) * 3 + (res.note && res.note <= 4 ? 50 : 0), 'exam', { exams: 1, passed: res.note && res.note <= 4 ? 1 : 0 });
   });
 
-  /* Serie beim Laden nachziehen (Tage können vergangen sein). */
+  /* Streak beim Laden nachziehen (Tage können vergangen sein). */
   S.bestStreak = Math.max(S.bestStreak || 0, streak());
   save();
 

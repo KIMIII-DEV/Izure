@@ -73,7 +73,7 @@
       '<button class="mb-item" data-view="lern">Lernen</button><button class="mb-item" data-view="punchy">Punchy</button><button class="mb-item" data-view="news">Welt</button></div>' +
     '<div class="mb-r">' +
       '<button class="mb-lvl" id="mbLvl" aria-label="Level"><span class="mb-lv">Lv <b id="mbLvN">1</b></span><span class="mb-xp" aria-hidden="true"><i id="mbXp"></i></span><span class="mb-xpn" id="mbXpN">0 XP</span></button>' +
-      '<span class="mb-streak" id="mbStreak" title="Serie">' + ico('i-flame', 14) + '<b>0</b></span>' +
+      '<span class="mb-streak" id="mbStreak" title="Streak">' + ico('i-flame', 14) + '<b>0</b></span>' +
       '<button class="mb-ic" id="mbSet" aria-label="Einstellungen">' + ico('i-gear', 18) + '</button>' +
       '<a class="mb-ic" id="mbOut" href="/" aria-label="Zum Public Layer">' + ico('i-out', 18) + '</a>' +
       '<span class="mb-clock" id="mbClock">—</span>' +
@@ -149,8 +149,8 @@
     '</div>', 'Level und Tagesringe');
 
   var wStreak = card('w-streak',
-    '<div class="sk-top"><span class="sk-flame">' + ico('i-flame', 22) + '</span><span class="sk-n"><span class="w-lbl">Serie</span><b><span class="dotnum" id="skN">0</span> Tage</b></span></div>' +
-    '<ol class="sk-week" id="skWeek"></ol>', 'Serie und Woche');
+    '<div class="sk-top"><span class="sk-flame">' + ico('i-flame', 22) + '</span><span class="sk-n"><span class="w-lbl">Streak</span><b><span class="dotnum" id="skN">0</span> Tage</b></span></div>' +
+    '<ol class="sk-week" id="skWeek"></ol>', 'Streak und Woche');
 
   var wBadges = card('w-badges', '<div class="bd-hd"><span class="w-lbl">Abzeichen</span><b id="bdN">0 / 10</b></div><div class="lv-badges" id="lvBadges"></div>', 'Abzeichen');
 
@@ -172,7 +172,7 @@
     { id: 'level',  name: 'Level & Tagesringe', sizes: ['M', 'S'], el: wLevel },
     { id: 'lern',   name: 'Lernecke',           sizes: ['L', 'M'], el: $('[data-cell="lern"]', grid) },
     { id: 'motiv',  name: 'Bis zur Prüfung',    sizes: ['M'],      el: $('[data-cell="motiv"]', grid) },
-    { id: 'streak', name: 'Serie & Woche',      sizes: ['M'],      el: wStreak },
+    { id: 'streak', name: 'Streak & Woche',      sizes: ['M'],      el: wStreak },
     { id: 'cal',    name: 'Kalender',           sizes: ['S'],      el: calCard },
     { id: 'wetter', name: 'Wetter',             sizes: ['L', 'M'], el: $('[data-cell="wetter"]', grid) },
     { id: 'amb',    name: 'Ambiance',           sizes: ['M'],      el: $('[data-cell="amb"]', grid) },
@@ -442,7 +442,8 @@
   new MutationObserver(sync).observe(stage, { subtree: true, attributes: true, attributeFilter: ['class'] });
 
   /* Ausrichtung: Dock seitlich, wenn die Höhe knapp ist (Handy quer) */
-  function orient() { PV.classList.toggle('dock-side', innerHeight < 520 && innerWidth > innerHeight); }
+  /* Dock bleibt in jeder Lage unten (Regel: Infoleiste oben, Dock unten) – auch auf dem Handy quer */
+  function orient() { PV.classList.remove('dock-side'); }
   var rt = 0;
   addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { orient(); layout(); layoutPanes(); }, 80); });
   orient();
@@ -468,7 +469,7 @@
   clock();
   setTimeout(function () { clock(); setInterval(clock, 60000); }, (60 - new Date().getSeconds()) * 1000 + 50);
 
-  /* ══ Level, Ringe, Serie, Abzeichen ══ */
+  /* ══ Level, Ringe, Streak, Abzeichen ══ */
   function ring(el, pct) {
     var r = +el.getAttribute('r'), c = 2 * Math.PI * r;
     el.style.strokeDasharray = c.toFixed(1);
@@ -481,7 +482,7 @@
     $('#mbXp').style.transform = 'scaleX(' + s.pct.toFixed(3) + ')';
     $('#mbXpN').textContent = s.xp.toLocaleString('de-DE') + ' XP';
     $('#mbStreak b').textContent = s.streak;
-    $('#mbStreak').title = 'Serie: ' + s.streak + (s.streak === 1 ? ' Tag' : ' Tage');
+    $('#mbStreak').title = 'Streak: ' + s.streak + (s.streak === 1 ? ' Tag' : ' Tage');
     $('#lvN').textContent = s.level;
     $('#lvT').textContent = s.title;
     $('#lvBar').style.transform = 'scaleX(' + s.pct.toFixed(3) + ')';
@@ -493,6 +494,14 @@
     ring($('#rgN'), s.todayN / G.GOAL_N);
     ring($('#rgW'), s.week / 7);
     $('#skN').textContent = s.streak;
+    /* Eine Quelle für alle Streak- und Wochenanzeigen (vorher feste Beispielwerte im Markup) */
+    var tage = function (n) { return n === 1 ? 'Tag' : 'Tage'; };
+    var sn = $('#streakN'); if (sn) { sn.textContent = s.streak; sn.nextElementSibling.textContent = tage(s.streak); }
+    var st = $('#streaktxt'); if (st) st.textContent = 'Streak ' + s.streak + ' ' + tage(s.streak);
+    var wn = $('#weekN'); if (wn) wn.textContent = s.week;
+    var wk = $('#wkbar'); if (wk && G.weekDays) wk.innerHTML = G.weekDays().map(function (d) {
+      return '<i class="' + (d.done ? 'f' : '') + (d.today ? ' now' : '') + '"><em>' + d.label.charAt(0) + '</em></i>';
+    }).join('');
     $('#skWeek').innerHTML = (G.weekDays ? G.weekDays() : []).map(function (d) {
       return '<li class="' + (d.done ? 'done' : '') + (d.today ? ' today' : '') + '" style="--p:' + d.pct.toFixed(3) + '"><span class="sk-dot">' + (d.done ? ico('i-check', 14) : '') + '</span><small>' + d.label + '</small></li>';
     }).join('');
@@ -512,9 +521,14 @@
   function notify(title, text, icon) {
     var n = h('div', 'dk-note', '<span class="n-ic">' + ico(icon || 'i-flame', 16) + '</span><span class="n-t"><b>' + esc(title) + '</b><small>' + esc(text) + '</small></span>');
     tray.appendChild(n);
-    while (tray.children.length > 3) tray.firstChild.remove();
+    /* eine Mitteilung zur Zeit: sie steht neben dem Dock und darf nichts verdecken */
+    while (tray.children.length > 1) tray.firstChild.remove();
     requestAnimationFrame(function () { n.classList.add('on'); });
-    setTimeout(function () { n.classList.remove('on'); setTimeout(function () { n.remove(); }, 300); }, 3800);
+    /* mindestens 10 s sichtbar, Pause bei Zeiger oder Fokus */
+    var tm, go = function () { clearTimeout(tm); tm = setTimeout(function () { n.classList.remove('on'); setTimeout(function () { n.remove(); }, 300); }, 10000); };
+    n.addEventListener('mouseenter', function () { clearTimeout(tm); });
+    n.addEventListener('mouseleave', go);
+    go();
   }
   function floatXp(xp) {
     if (still()) return;

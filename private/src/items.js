@@ -223,12 +223,16 @@ function wire(root,it,onChange,preset){
 /* Lösung im Körper markieren. `res` kommt von LEARN.grade(). */
 function markBody(root,it,res,given){
   var t=it.t;
+  /* Nach dem Prüfen klappt die Aufgabe zusammen (CSS: .qz.checked): nur noch die gewählte
+     und die richtige Antwort, keine Anleitung, kein Vorrat bei Reihenfolgen. */
+  var qz=root.classList&&root.classList.contains('qz')?root:root.querySelector('.qz');
+  if(qz)qz.classList.add('checked');
   var q=function(s){return root.querySelector(s)},
       qa=function(s){return [].slice.call(root.querySelectorAll(s))};
 
   if(t==='mc'||t==='odd'||t==='tf'){
     qa('.opt').forEach(function(x,n){
-      x.classList.add('lock');
+      x.classList.add('lock');x.disabled=true;
       var isSol=t==='tf'?((x.dataset.v==='1')===it.v):(n===it.c);
       if(isSol)x.classList.add('right');
       else if(x.classList.contains('pick'))x.classList.add('wrong');
@@ -236,7 +240,7 @@ function markBody(root,it,res,given){
 
   }else if(t==='multi'){
     qa('.opt').forEach(function(x,n){
-      x.classList.add('lock');
+      x.classList.add('lock');x.disabled=true;
       if(it.cs.indexOf(n)>-1)x.classList.add('right');
       else if(x.classList.contains('pick'))x.classList.add('wrong');
     });

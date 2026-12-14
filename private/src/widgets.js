@@ -55,9 +55,11 @@ function motiv(){
   $('#examDays').textContent=days;
   $('#examDate').textContent=exam.getDate()+'. '+MON[exam.getMonth()]+' '+exam.getFullYear();
   $('#quote').textContent=QUOTES[d.getDate()%QUOTES.length];
-  var wd=(d.getDay()+6)%7,L=['M','D','M','D','F','S','S'],b='';
-  for(var i=0;i<7;i++)b+='<i class="'+(i<=wd&&i!==5&&i!==6?'f':'')+(i===wd?' now':'')+'"><em>'+L[i]+'</em></i>';
-  $('#wkbar').innerHTML=b;
+  /* Die Wochentag-Chips füllt desktop.js aus GAME.weekDays(), damit sie zur Streak passen;
+     ohne GAME nur das heutige Datum markieren, keine erfundenen Lerntage */
+  if(!window.GAME){var wd=(d.getDay()+6)%7,L=['M','D','M','D','F','S','S'],b='';
+  for(var i=0;i<7;i++)b+='<i class="'+(i===wd?'now':'')+'"><em>'+L[i]+'</em></i>';
+  $('#wkbar').innerHTML=b;}
 }
 
 /* ── Wetter ──
