@@ -10,7 +10,7 @@
   if (!PV) return;
 
   // Listen und Texte, die blättern statt scrollen
-  var SEL = ['#thlist', '.zptg', '.zphist', '#mdetail', '#pList', '#pThread', '#nvRead', '.nvlist', '.wdlist', '#kdList', '.wlist', '.qz>.opts','.qz>.matchgrid','.qz>.ordpool'];
+  var SEL = ['#thlist', '.zptg', '.zphist', '#mdetail', '#pList', '#pThread', '#nvRead', '.nvlist', '.wdlist', '#kdList', '.wlist', '.qz>.opts','.qz>.matchgrid','.qz>.ordpool','.qz>.expl'];
   // Verläufe, deren Neuestes unten steht: starten auf der letzten Seite und folgen neuen Nachrichten
   var END = ['pThread'];
   var CUR = '.on,.sel,.cur,[aria-current]:not([aria-current="false"]),[aria-selected="true"]';
@@ -111,6 +111,9 @@
     var visible = el.offsetParent !== null && el.clientHeight > 0;
     if (!visible) { if (!bar.hidden) bar.hidden = true; return; }
     if (el.dataset.pane && bar.dataset.pane !== el.dataset.pane) bar.dataset.pane = el.dataset.pane;
+    // Einträge bleiben ganz auf einer Seite; nur wer höher als eine Seite ist, darf umbrechen
+    var ph = el.clientHeight;
+    [].forEach.call(el.children, function (c) { var t = c.offsetHeight > ph - 4; if (c.classList.contains('pg-tall') !== t) c.classList.toggle('pg-tall', t); });
     // Höhe aus Flexbox in einem Dialog gilt für Spalten nicht als fest: dann die gemessene Höhe festschreiben
     if (it.fixH) { el.style.height = ''; it.fixH = false; }
     if (el.scrollHeight > el.clientHeight + 2) {

@@ -996,3 +996,36 @@ html[data-theme="dark-ic"] #pv.desk[data-surface="dark"]{--pv-label-secondary-ra
 #pv .wretry::after,#pv [data-nretry]::after{content:"";position:absolute;left:0;right:0;top:min(0px,calc(50% - 22px));bottom:min(0px,calc(50% - 22px))}
 /* lange Komposita in Lernfeld-Titeln trennen statt seitlich abschneiden */
 #pv.desk #v-lern #lgrid .lcard h3{overflow-wrap:anywhere;hyphens:auto}
+/* Prüfungskopf: Nummern und ihre Blätterpfeile teilen sich eine Zelle, das Tempo steht daneben (nicht darunter) */
+#pv .zptop{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:12px}
+#pv .zptop>#zpDots{grid-area:1/1}
+#pv .zptop>#zpDots+.pgbar{position:relative;grid-area:1/1;left:auto;right:auto;top:auto;width:100%}
+#pv .zptop>#zpTempo{grid-area:1/2}
+/* lange Erklärung nach dem Prüfen: blättert wie eine Liste, wenn sie trotz aller Stufen nicht passt */
+#pv .qz>.expl.show{flex-shrink:1;min-height:88px}
+#pv .qz>.expl:not(.show)+.pgbar{display:none!important}
+#pv .qz>.expl.pg>*{margin-bottom:6px}
+#pv .qz>.expl.pg>span{display:block}
+/* Punchy: Spalten folgen dem Raster (vorher drückte die Blätter-Spaltenbreite den Verlauf über die Spur) */
+#pv .pgrid>*{min-width:0}
+#pv .pg>*:not(.pg-tall){break-inside:avoid!important}
+#pv .pg>.pg-tall{break-inside:auto}
+/* Dunkel: Hinweis- und Fehlerboxen eine Flächenstufe über der Karte, nicht Schwarz */
+#pv[data-surface="dark"] .wstrip div:not(.nowh),#pv[data-surface="dark"] #v-news .note{background:var(--fill-quaternary)}
+#pv .nvretry{padding:12px 0 0}
+/* Graph-Details: Node | Punchy-Protokoll ist ein Umschalter – neutral wie alle Segmente (Akzent bleibt Zustand) */
+#pv #mtabs .pill.on{background:var(--ios-segmented-control-selected-fill,var(--bg-secondary));color:var(--label-primary);box-shadow:0 0 0 1px var(--separator-opaque)}
+/* Streak an einer Stelle: Ist das Streak-Widget sichtbar, entfallen die Wiederholungen in „Bis zur Prüfung“ und der Lernecke */
+#pv .board:has(.w-streak:not([hidden])) [data-cell="motiv"] .mo-r .mo-k:first-child,
+#pv .board:has(.w-streak:not([hidden])) #streaktxt{display:none}
+
+/* Prüfung · Formatwahl (R4-08): im geblätterten Modus bekam jedes sichtbare
+   Teilstück flex:1 — drei Formatkarten zu je 169 px, „Kurzrunde“ allein in
+   der zweiten Reihe, der Hinweis ebenso hoch gezogen. Kacheln und Hinweis
+   behalten ihre Inhaltshöhe; ab Tabletbreite stehen die drei Formate in
+   einer Reihe, auf dem Handy nimmt die letzte ungerade Kachel die ganze
+   Breite. */
+#pv .view.paned .zpstart .zpfmt.pane-on,#pv .view.paned .zpstart .zpnote.pane-on{flex:none}
+#pv .zpstart .zpfmt{align-content:start}
+@media (min-width:561px){#pv .zpstart #zpFmt{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:560px){#pv .zpstart .zpfmt>.zpf:last-child:nth-child(odd){grid-column:1/-1}}

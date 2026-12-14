@@ -306,7 +306,7 @@ function mountN(){
 }
 
 /* „Erneut laden“ im Fehlerzustand der Nachrichten */
-document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#nvRead [data-nretry]'))loadN()});
+document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('#nvRead [data-nretry], #nvList [data-nretry]'))loadN()});
 function rubLabel(key){
   for(var i=0;i<NEWS.TOPICS.length;i++)if(NEWS.TOPICS[i][0]===key)return NEWS.TOPICS[i][1];
   return key;
@@ -328,13 +328,14 @@ function loadN(){
   }).catch(function(err){
     if(topic!==nRub)return;
     var why=NEWS.failText(err);
-    $('#nvList').innerHTML='<div class="nvrow"><span class="nn">—</span><span><b>Keine Meldungen</b><span>'+esc(why)+'</span></span></div>';
+    $('#nvList').innerHTML='<div class="nvrow"><span class="nn">—</span><span><b>Keine Meldungen</b><span>'+esc(why)+'</span></span></div>'+
+      '<div class="nvretry"><button class="btn sm" type="button" data-nretry>Erneut laden</button></div>';
     $('#nvRead').innerHTML='<div class="kick"><i>'+esc(rubLabel(topic))+'</i></div>'+
       '<h2>Die Rubrik lässt sich gerade nicht laden.</h2>'+
       '<p class="lead">'+esc(why)+'</p>'+
       '<p><button class="btn sm" type="button" data-nretry>Erneut laden</button></p>'+
       '<p class="note"><b>Was hier sonst steht:</b> die aktuellen Meldungen der tagesschau zu dieser Rubrik, mit Zeitstempel und Herkunft. Der Abruf läuft über den eigenen Server, nicht über den Browser — deshalb sieht die Quelle nicht, wer hier liest.</p>';
-    $('#nvStamp').textContent='—';
+    $('#nvStamp').textContent='';
   });
 }
 
