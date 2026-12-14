@@ -240,7 +240,7 @@ function mountW(){
         now.insertBefore(rb,now.querySelector('.rng'));
       }
       if(strip)strip.innerHTML='<div><em>Wetterdaten gerade nicht erreichbar.</em></div>';
-      var days=$('#wvDays');if(days)days.innerHTML='';
+      var days=$('#wvDays');if(days)days.innerHTML='<div class="wempty"><em>Wetterdaten gerade nicht erreichbar.</em></div>';
       /* Lieber ein Strich als die Zahlen aus dem Entwurf: eine Karte, die
          „19°“ zeigt, obwohl nichts abgerufen werden konnte, ist schlimmer
          als eine leere Karte. */

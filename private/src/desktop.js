@@ -279,7 +279,13 @@
     kids.forEach(function (k) { k.classList.remove('fit-hide'); });
     var bb = box.getBoundingClientRect();
     if (!bb.height) return;
-    kids.forEach(function (k) { var r = k.getBoundingClientRect(); if (r.bottom > bb.bottom + 1 || r.right > bb.right + 1) k.classList.add('fit-hide'); });
+    /* ab dem ersten Eintrag, der nicht passt, entfällt der Rest – sonst rückt ein späterer
+       (z. B. „Weitere Lernfelder“) in die Lücke und steht ohne die Einträge davor da */
+    var cut = false;
+    kids.forEach(function (k) {
+      if (!cut) { var r = k.getBoundingClientRect(); cut = r.bottom > bb.bottom + 1 || r.right > bb.right + 1; }
+      if (cut) k.classList.add('fit-hide');
+    });
   }
   function fitAll() { FIT.forEach(function (sel) { $$('.board ' + sel).forEach(fit); }); }
   new MutationObserver(function () { requestAnimationFrame(fitAll); }).observe(grid.parentNode, { childList: true, subtree: true });

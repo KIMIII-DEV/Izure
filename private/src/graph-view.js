@@ -69,14 +69,14 @@ function render(anim){
   fs.forEach(function(fc,i){
     var cy=y0+i*(cardH+gap)+cardH/2,on=fc.type===S.facet,nw=String(fc.items.length).length;
     edges.push('<path class="mc-edge'+(on?' on':'')+(anim?' grow':'')+'" style="--d:'+(i*26)+'ms" d="'+bez(fx+coreR+8,fy,colX,cy)+'"/>');
-    var tx=colX+16+nw*11;
+    var tx=colX+22+nw*11;
     cards.push('<g class="mc-facet'+(on?' on':'')+(anim?' in':'')+'" style="--d:'+(60+i*34)+'ms" data-facet="'+esc(fc.type)+'" role="button" tabindex="0" aria-pressed="'+on+'">'+
       '<rect x="'+colX+'" y="'+(cy-cardH/2).toFixed(1)+'" width="'+cardW+'" height="'+cardH+'" rx="10"/>'+
       '<text class="n" x="'+(colX+15)+'" y="'+(cy+6).toFixed(1)+'">'+fc.items.length+'</text>'+
       (cardH>36
-        ?'<text class="t" x="'+tx+'" y="'+(cy-1).toFixed(1)+'">'+esc(cut(fc.type,(cardW-nw*11-46)/6.9))+'</text>'+
+        ?'<text class="t" x="'+tx+'" y="'+(cy-1).toFixed(1)+'">'+esc(cut(fc.type,(cardW-nw*11-52)/6.9))+'</text>'+
          '<text class="s" x="'+tx+'" y="'+(cy+12).toFixed(1)+'">'+(fc.items.length===1?'1 Node':fc.items.length+' Nodes')+'</text>'
-        :'<text class="t" x="'+tx+'" y="'+(cy+5).toFixed(1)+'">'+esc(cut(fc.type,(cardW-nw*11-46)/6.9))+'</text>')+
+        :'<text class="t" x="'+tx+'" y="'+(cy+5).toFixed(1)+'">'+esc(cut(fc.type,(cardW-nw*11-52)/6.9))+'</text>')+
       '<path class="chev" d="M'+(colX+cardW-17)+','+(cy-4)+'l4,4l-4,4"/></g>');
     if(!on)return;
     var items=fc.items,extra=0,cap=Math.max(3,Math.min(10,Math.floor((h-2*pad)/44)));
@@ -102,6 +102,15 @@ function render(anim){
   });
 
   var nameChars=(Math.min(fx-pad,colX-10-fx)*2)/7.4;
+  /* Name des Zentrums: lieber auf zwei Zeilen umbrechen als kürzen, wenn darunter Platz ist */
+  var nameLines=[f.name],nameShift=0,ny0=fy+coreR*2.1+22;
+  if(String(f.name).length>Math.floor(nameChars)&&ny0+18+18+6<=h){
+    var ws=String(f.name).split(' '),l1='';
+    while(ws.length&&(l1+(l1?' ':'')+ws[0]).length<=Math.max(6,Math.floor(nameChars)))l1+=(l1?' ':'')+ws.shift();
+    if(l1&&ws.length){nameLines=[l1,ws.join(' ')];nameShift=18}
+  }
+  var nameSvg='<text class="mc-fname" x="'+fx+'" y="'+ny0.toFixed(0)+'">'+nameLines.map(function(t,i){
+    return '<tspan x="'+fx+'"'+(i?' dy="18"':'')+'>'+esc(cut(t,nameChars))+'</tspan>'}).join('')+'</text>';
   var core='<g class="mc-focusgrp">'+
     '<circle class="mc-halo" cx="'+fx+'" cy="'+fy+'" r="'+(coreR*2.1).toFixed(0)+'"/>'+
     '<circle class="mc-orbit dash" cx="'+fx+'" cy="'+fy+'" r="'+(coreR*1.78).toFixed(0)+'"/>'+
@@ -109,8 +118,8 @@ function render(anim){
     '<circle class="mc-core" cx="'+fx+'" cy="'+fy+'" r="'+coreR+'"/>'+
     '<text class="mc-mono" x="'+fx+'" y="'+(fy+5)+'">'+esc(f.name.slice(0,1).toUpperCase())+'</text>'+
     '<text class="mc-tag" x="'+fx+'" y="'+(fy-coreR*2.1-14).toFixed(0)+'">Zentrum</text>'+
-    '<text class="mc-fname" x="'+fx+'" y="'+(fy+coreR*2.1+22).toFixed(0)+'">'+esc(cut(f.name,nameChars))+'</text>'+
-    '<text class="mc-fmeta" x="'+fx+'" y="'+(fy+coreR*2.1+40).toFixed(0)+'">'+esc(cut(f.type+' · '+prov(f.id).l,nameChars*1.2))+'</text></g>';
+    nameSvg+
+    '<text class="mc-fmeta" x="'+fx+'" y="'+(fy+coreR*2.1+40+nameShift).toFixed(0)+'">'+esc(cut(f.type+' · '+prov(f.id).l,nameChars*1.2))+'</text></g>';
 
   /* role="group", nicht "img": ein Bild ist für Screenreader eine
      geschlossene Einheit, die Knoten darin wären als Knöpfe nicht
@@ -144,7 +153,7 @@ function paintFoot(){
     var on=none||S.filter[k];
     return '<button class="lg'+(on?' on':'')+'" data-prov="'+k+'" aria-pressed="'+(!!S.filter[k])+'">'+
       '<i style="background:var(--pv-'+PROV[k].c+')"></i>'+PROV[k].l+'</button>';
-  }).join('')+'<span class="hint">Klick zeigt Details · Doppelklick setzt das Zentrum</span>';
+  }).join('')+'<span class="hint">'+(window.matchMedia&&matchMedia('(pointer: coarse)').matches?'Tippen zeigt Details · Doppeltippen setzt das Zentrum':'Klick zeigt Details · Doppelklick setzt das Zentrum')+'</span>';
 }
 function paintCount(){
   if(!el.count)return;

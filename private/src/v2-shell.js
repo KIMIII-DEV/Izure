@@ -179,7 +179,7 @@ function paintLern(){
   if(lernPainted)return;lernPainted=true;
   var C=2*Math.PI*19;
   $('#lgrid').innerHTML=LF.map(function(l,i){
-    return '<button class="lcard" style="--i:'+i+'" data-lf="'+i+'">'+
+    return '<button class="lcard" style="--i:'+i+'" data-lf="'+i+'" title="Lernfeld '+l.code+': '+String(l.name).replace(/"/g,'&quot;')+' · '+l.state+'">'+
       '<span class="ring"><svg width="44" height="44" viewBox="0 0 44 44"><circle class="bgc" cx="22" cy="22" r="19"></circle>'+
       '<circle class="fgc" cx="22" cy="22" r="19" stroke-dasharray="'+C.toFixed(1)+'" stroke-dashoffset="'+C.toFixed(1)+'" data-off="'+(C*(1-l.pct/100)).toFixed(1)+'"></circle></svg><em>'+l.pct+'</em></span>'+
       '<span class="cd">Lernfeld '+l.code+'</span>'+

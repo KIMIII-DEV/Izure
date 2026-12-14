@@ -665,6 +665,12 @@ html.pv-desk,html.pv-desk body{height:100%;margin:0;overflow:hidden;overscroll-b
 @container (max-height:85px){
   #pv.desk #v-lern #lgrid .lcard .st{display:none}
 }
+/* Mittlere Höhe (Laptop, Tablet quer): Der Titel bekommt zwei Zeilen statt der Statuszeile –
+   der Status steht weiter im Ring (Prozent) und im Namen der Kachel */
+@container (min-height:86px) and (max-height:112px){
+  #pv.desk #v-lern #lgrid .lcard .st{display:none}
+  #pv.desk #v-lern #lgrid .lcard h3{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
+}
 @container (max-height:112px){
   #pv.desk #v-lern #lgrid .lcard>*{flex-shrink:0}
   #pv.desk #v-lern #lgrid .lcard h3{padding-right:32px}
@@ -730,9 +736,11 @@ html.pv-desk,html.pv-desk body{height:100%;margin:0;overflow:hidden;overscroll-b
 /* Ambiance-Widget mit wenig Höhe: statt eines 17 px dünnen Streifens wird die Abspielfläche
    ein runder 44-px-Knopf rechts in der Kopfzeile */
 #pv .board .c-amb{container-type:size}
+/* Titel und Interpret bleiben sichtbar (private.css blendet sie bei niedrigen Querformat-Fenstern aus) */
+#pv.desk .board .c-amb .yt .cap{display:block}
 @container (max-height:110px){
   #pv .board .c-amb .yt{position:absolute;top:8px;right:10px;width:44px;height:44px;flex:none;border-radius:50%}
-  #pv .board .c-amb .yt .cap{display:none}
+  #pv.desk .board .c-amb .yt .cap{display:none}
   #pv .board .c-amb .chd{padding-right:52px}
 }
 /* Trefferflächen dürfen sich nicht überlappen: Abstand zwischen Schließen und Segmentumschalter, Filterchips */
@@ -809,6 +817,8 @@ html[data-theme$="-ic"] #pv :is(.card,.panel,.lcard,.sheet,#stage,#rail,.mbar){b
 /* Dark Mode in Fenstern: sekundäre Schrift auf den erhöhten Flächen (#2C2C2E/#3A3A3C) über 4.5:1 */
 /* eigener, benannter Wert: kein iOS-Core-Token erreicht 4.5:1 auf #3A3A3C */
 #pv.desk[data-surface="dark"]{--pv-label-secondary-raised:#a8a8ad}
+/* Hoher Kontrast: Flächen sind heller (#363638, Füllung 32 %), daher hellerer Sekundärtext (≥4,7:1 auf der Füllung) */
+html[data-theme="dark-ic"] #pv.desk[data-surface="dark"]{--pv-label-secondary-raised:#c0c0c5}
 #pv.desk[data-surface="dark"][data-mode="win"] #stage{--gray2:var(--pv-label-secondary-raised);--label-secondary:var(--pv-label-secondary-raised);--label-tertiary:var(--pv-label-secondary-raised);--text-secondary-aa:var(--pv-label-secondary-raised);--text-secondary-on-gray-aa:var(--pv-label-secondary-raised)}
 #pv .wv-now>*{flex-shrink:0}
 #pv .wv-now .wretry{min-height:32px}
@@ -837,3 +847,23 @@ html[data-theme$="-ic"] #pv :is(.card,.panel,.lcard,.sheet,#stage,#rail,.mbar){b
   #pv #zpDots+.pgbar>*{pointer-events:auto}
   #pv #zpDots+.pgbar .pg-dots,#pv #zpDots+.pgbar .pg-range,#pv #zpDots+.pgbar .pg-n{display:none!important}
 }
+/* Runde 2: Im dunklen Modus ist der gewählte Akzent (Standard #1E4B9A) als Vordergrund zu dunkel
+   (1,3–1,6:1). Grafiken, Ringe und Icon-Glyphen nutzen dort den aufgehellten Akzentton,
+   Flächen mit weißer Schrift bleiben beim Originalakzent. */
+#pv[data-surface="dark"] :is(#mcanvas,.lcard .ring,.ico,.mfoot .lg){--blue:var(--blue-tx)}
+#pv[data-surface="dark"] .swatches button{box-shadow:0 0 0 1px rgba(255,255,255,.28)}
+/* Fokus-Timer: Startknopf bleibt rund, auch wenn die Karte schmal wird */
+#pv #pomgo{flex:none;aspect-ratio:1;min-width:28px}
+#pv .w-greet .pomchip{min-width:0}
+/* Wetter-Fehlerzustand: Die Sieben-Tage-Karte sagt dasselbe wie der Stundenverlauf statt leer zu bleiben */
+#pv .wdlist .wempty{display:grid;place-items:center;min-height:64px;padding:12px;border-radius:var(--radius-12,12px);background:var(--fill-quaternary);text-align:center}
+#pv .wdlist .wempty em{font-style:normal;font-size:13px;line-height:1.4;color:var(--label-secondary)}
+/* Nachrichten-Fehlerzustand: Abstand zwischen Hinweis und „Erneut laden“ */
+#pv #nvRead p:has(>[data-nretry]){margin-top:12px}
+#pv .wstrip div:only-child em{font-size:13px;line-height:1.4;opacity:1;color:var(--label-secondary);white-space:normal;text-align:center}
+/* Wetter-Widget ohne Daten: der Hinweis nimmt die ganze Zeile statt einer schmalen Stundenzelle */
+#pv #whr>div:only-child{grid-column:1/-1}
+#pv #whr>div:only-child em{white-space:nowrap}
+/* Flashcard: Hinweis ohne Kreis davor (sah aus wie eine Auswahloption), keine Deko-Kreise auf der Karte */
+#pv .tapme::before{content:none}
+#pv .fcf::after,#pv .fcb::after{content:none}
