@@ -449,7 +449,7 @@ dlg.addEventListener('close',function(){
 (function(){
   /* gilt für Übung (#practice) und Zwischenprüfung (#zpItem). fit4/fit5 nur nach dem Prüfen:
      dann treten Antworten, die weder gewählt noch richtig sind, zurück, damit die Erklärung Platz hat. */
-  ['practice','zpItem'].forEach(function(id){
+  ['practice','v-pruefung'].forEach(function(id){
     var P=document.getElementById(id);if(!P)return;
     function fit(){
       var q=P.querySelector('.qz');if(!q)return;

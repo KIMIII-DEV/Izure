@@ -819,3 +819,19 @@ html[data-theme$="-ic"] #pv :is(.card,.panel,.lcard,.sheet,#stage,#rail,.mbar){b
   #pv .wv-now .wretry{margin-top:4px}
 }
 #pv .wv-now .wretry{justify-self:start}
+@media (pointer:coarse){
+  #pv #zpDots{height:44px;line-height:0;flex:1 1 auto;min-width:0}
+  #pv #zpDots.pg>.exd{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin:0!important;vertical-align:top;border-radius:var(--radius-capsule)}
+}
+/* Antworten einer Aufgabe blättern, wenn Frage und Antworten nicht zusammen passen (Handy); Fuß mit Prüfen bleibt sichtbar */
+#pv .qz>.opts{min-height:0}
+#pv .qz>.opts.pg>*{margin-bottom:8px}
+#pv .qz>.pgbar{flex:none}
+@media (pointer:coarse){
+  /* Prüfungsnummern: Pfeile links und rechts in derselben Zeile statt eigener Seitenleiste */
+  #pv .zptop{position:relative}
+  #pv #zpDots.pg{padding:0 48px}
+  #pv #zpDots+.pgbar{position:absolute;left:0;right:0;top:0;height:44px;margin:0;padding:0;justify-content:space-between;pointer-events:none;background:none}
+  #pv #zpDots+.pgbar>*{pointer-events:auto}
+  #pv #zpDots+.pgbar .pg-dots,#pv #zpDots+.pgbar .pg-range,#pv #zpDots+.pgbar .pg-n{display:none!important}
+}
