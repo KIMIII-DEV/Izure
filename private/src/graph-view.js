@@ -202,7 +202,7 @@ function renderDetail(){
     '<h2>'+esc(n.name)+'</h2>'+
     '<p class="mfile">'+esc(n.path)+'</p>'+
     '<p class="mtext">'+esc(n.body)+'</p>'+
-    '<div class="mact">'+(n.id===S.focus?'<span class="pill on">Aktuelles Zentrum</span>':'<button class="btn sm" data-center="'+esc(n.id)+'">Als Zentrum setzen</button>')+
+    '<div class="mact">'+(n.id===S.focus?'<span class="mstate">Aktuelles Zentrum</span>':'<button class="btn sm" data-center="'+esc(n.id)+'">Als Zentrum setzen</button>')+
     '<span class="mono">akt. '+esc(M.relTime(n.updated))+'</span></div></div>'+
   '<div class="msec mmeter"><h3>Confidence</h3>'+
     '<div class="mm"><b>'+Math.round(n.conf*100)+' %</b><span>Wie sicher Punchy diesen Node führt</span></div>'+

@@ -772,7 +772,7 @@ html.pv-desk,html.pv-desk body{height:100%;margin:0;overflow:hidden;overscroll-b
   #pv #v-marco{position:relative}
   #pv #v-marco .vhead .live{display:none}
   #pv #v-marco .vhead .mfind{flex:none;width:204px}
-  #pv #v-marco.paned>.panes{position:absolute;top:31px;right:236px;margin:0;z-index:1}
+  #pv #v-marco.paned>.panes{position:absolute;top:var(--mpanes-top,14px);right:236px;margin:0;z-index:1}
   #pv #v-marco .mstage{position:relative}
   #pv #v-marco .mstage .mtool{position:absolute;right:12px;bottom:12px;z-index:1;margin:0;padding:0;border:0;background:none}
   #pv #v-marco .mstage .mtool .mpath,#pv #v-marco .mstage .mtool .mfil{display:none}
@@ -1097,3 +1097,18 @@ html[data-theme="dark-ic"] #pv.desk[data-surface="dark"]{--pv-label-secondary-ra
    bricht nicht mitten im Wort um, er entfällt, wenn die Zeile zu schmal ist */
 #pv .board .c-marco .mfootrow{padding-top:8px}
 #pv .c-marco .mfootrow .mono{white-space:nowrap;margin-left:auto}
+
+/* Wetterfenster offline (R6-02, R6-06): keine Wertezeile unter „Erneut laden“, kein großer Strich */
+#pv .wgrid.werr .wv-now .rng,#pv .wgrid.werr .wv-now .deg{display:none}
+#pv .wgrid.werr .wv-now .wretry{margin-top:12px;align-self:flex-start}
+#pv .wgrid.werr .wv-now{justify-content:flex-start;gap:6px}
+
+/* Graph-Details (R6-09): „Node / Punchy-Protokoll“ als dasselbe Segment wie überall –
+   grauer Track, ausgewählt ist der helle Daumen */
+#pv #mtabs .mseg{display:inline-flex;gap:0;padding:2px;border-radius:var(--radius-capsule);background:var(--fill-tertiary)}
+#pv #mtabs .pill{background:none;box-shadow:none;border:0}
+#pv #mtabs .pill.on{background:var(--ios-segmented-control-selected-fill,var(--bg-primary-elevated));box-shadow:var(--shadow-seg-selected);font-weight:600}
+/* „Aktuelles Zentrum“ ist ein Zustand, keine Aktion (R6-10): ruhiger Chip statt gefülltem Akzentknopf */
+#pv .mact .mstate{display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:var(--radius-capsule);background:var(--fill-tertiary);color:var(--label-secondary);font:600 13px/1 var(--font-sans)}
+/* Tastenhinweis „/“ nur mit Maus/Tastatur (R6-22) */
+@media (pointer:coarse){#pv .mfind kbd{display:none}}

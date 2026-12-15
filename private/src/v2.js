@@ -239,8 +239,12 @@ function mountW(){
         rb.addEventListener('click',function(){rb.remove();wMounted=false;mountW()});
         now.insertBefore(rb,now.querySelector('.rng'));
       }
-      if(strip)strip.innerHTML='<div><em>Wetterdaten gerade nicht erreichbar.</em></div>';
-      var days=$('#wvDays');if(days)days.innerHTML='<div class="wempty"><em>Wetterdaten gerade nicht erreichbar.</em></div>';
+      /* Ein Fehlerzustand je Fenster (R6-06): Text und „Erneut laden“ stehen nur in der Karte „Hamburg“,
+         die übrigen Karten bleiben leer und neutral */
+      if(strip)strip.innerHTML='';
+      var days=$('#wvDays');if(days)days.innerHTML='';
+      var gr=$('#v-wetter .wgrid');if(gr)gr.classList.add('werr');
+      var lv=$('#wvLive span');if(lv)lv.textContent='open-meteo.com · offline';
       /* Lieber ein Strich als die Zahlen aus dem Entwurf: eine Karte, die
          „19°“ zeigt, obwohl nichts abgerufen werden konnte, ist schlimmer
          als eine leere Karte. */
@@ -250,11 +254,13 @@ function mountW(){
       $$('.wv-now .rng b').forEach(function(b){b.textContent='—'});
       WT=[];
       /* Kacheln behalten ihre Überschrift, damit „—“ nicht unbeschriftet steht */
-      ['Wind','Luftfeuchte','Regen','UV-Index'].forEach(function(k,n){var c=$('#wvT'+(n+1));if(c)c.innerHTML='<span class="k">'+k+'</span><span class="v" aria-label="keine Daten">—</span><span class="n">keine Daten</span>'});
+      ['Wind','Luftfeuchte','Regen','UV-Index'].forEach(function(k,n){var c=$('#wvT'+(n+1));if(c)c.innerHTML='<span class="k">'+k+'</span><span class="v" aria-label="keine Daten">—</span>'});
     });
 }
 function wPaint(){
   var h=new Date().getHours();
+  var gr=$('#v-wetter .wgrid');if(gr)gr.classList.remove('werr');
+  var lv=$('#wvLive span');if(lv)lv.textContent='open-meteo.com';
   if(WNOW){
     var set=function(sel,v){var e=$(sel);if(e)e.textContent=v};
     set('.wv-now .deg',WNOW.deg);

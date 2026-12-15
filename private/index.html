@@ -39,7 +39,7 @@
 <g id="i-rain" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.4 15.5a4 4 0 0 1-.4-8 5.4 5.4 0 0 1 10.3 1.3 3.4 3.4 0 0 1-.6 6.7Z"></path><path d="M9 18.5l-.8 2M13 18.5l-.8 2M17 18.5l-.8 2"></path></g>
 <g id="i-find" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></g>
 <g id="i-cloud" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.6 18a4.4 4.4 0 0 1-.4-8.8 5.8 5.8 0 0 1 11 1.4A3.7 3.7 0 0 1 17.4 18Z"></path></g>
-<g id="i-graph" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></g>
+<g id="i-graph" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.6"/><circle cx="5" cy="5.5" r="2"/><circle cx="19" cy="5.5" r="2"/><circle cx="5" cy="18.5" r="2"/><circle cx="19" cy="18.5" r="2"/><path d="M6.6 7l3.4 3.2M17.4 7L14 10.2M6.6 17l3.4-3.2M17.4 17L14 13.8"/></g>
 <g id="i-check" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></g>
 <g id="i-plus" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></g>
 <g id="i-up" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V6M6.5 11.5 12 6l5.5 5.5"></path></g>
@@ -72,7 +72,7 @@
 <h1>Willkommen zurück, Maurice.</h1>
 <p class="sub"><span id="typed"></span><span class="caret"></span></p>
 </div>
-<span class="live"><i></i>entsperrt</span>
+<span class="live"><i></i>Privat · entsperrt</span>
 <div class="pomchip" id="pom"><span class="lb">Fokus</span><b id="pomt">25:00</b><button id="pomgo" aria-label="Timer starten"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path id="plico" d="M8 5v14l11-7z"></path></svg></button></div>
 <div id="clock"><b id="ctime">--:--</b><i id="cdate">—</i></div>
 </header>
@@ -211,8 +211,7 @@
 </section>
 <aside class="card mside" style="--i:1">
 <div class="mtabs" id="mtabs">
-<button class="pill on" data-tab="node">Node</button>
-<button class="pill" data-tab="log">Punchy-Protokoll</button>
+<div class="mseg"><button class="pill on" data-tab="node">Node</button><button class="pill" data-tab="log">Punchy-Protokoll</button></div>
 <span class="grow">lokal</span>
 </div>
 <div class="mpane scry" id="mdetail"></div>
@@ -254,7 +253,7 @@
 <section class="view" id="v-wetter" data-screen-label="Wetter">
 <header class="vhead">
 <div class="hi"><button class="back" data-view="dash"><svg width="15" height="15" viewBox="0 0 24 24"><use href="#i-left"></use></svg>Schreibtisch</button><h1>Wetter</h1><p class="sub">Hamburg · Vorhersage für die nächsten sieben Tage.</p></div>
-<span class="live"><i></i>open-meteo.com</span>
+<span class="live" id="wvLive"><i></i><span>open-meteo.com</span></span>
 </header>
 <div class="wgrid">
 <section class="card wv-now" style="--i:0">

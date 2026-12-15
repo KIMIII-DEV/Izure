@@ -215,6 +215,9 @@
     var cell = Math.min((bw - (cols - 1) * g) / cols, (bh - (rows - 1) * g) / rows, maxC);
     cols = Math.max(2, Math.floor((bw + g) / (cell + g)));
     rows = Math.max(1, Math.floor((bh + g) / (cell + g)));
+    /* Eine Zeile (Handy quer): gerade Spaltenzahl, damit zwei gleich breite Karten je Seite stehen
+       statt zwei Karten und eines gequetschten Rests (R6-03) */
+    if (rows === 1 && cols > 2 && cols % 2) cols--;
     geo = { cols: cols, rows: rows, cell: cell, g: g };
     board.dataset.cell = cell < 150 ? 'xs' : cell < 180 ? 's' : 'm';
     board.style.setProperty('--cell', cell.toFixed(1) + 'px');
@@ -256,7 +259,7 @@
     /* Weniger Seiten gehen vor, dann größere Widgets */
     function better(a, b) { return a.pages < b.pages || (a.pages === b.pages && a.cells > b.cells); }
     var best = pack(cols, rows, 0, false), alt = pack(cols, rows, 0, true);
-    var fb = better(alt, best);
+    var fb = rows > 1 && better(alt, best);   // in einer Zeile keine verkleinerten Widgets (Level nur als Ring)
     if (fb) best = alt;
     if (best.pages === 1) {
       /* Eine Seite: so schmal packen, wie es geht – das Raster steht dann mittig ohne Löcher */

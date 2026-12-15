@@ -89,7 +89,8 @@ function weather(){
       var hr=$('#whr');if(hr)hr.innerHTML='<button class="btn sm wwretry" type="button">Erneut laden</button>';
       var big=q('.wnow b');if(big)big.textContent='–';
       var txt=q('.wnow .m span');if(txt)txt.textContent='Keine Daten';
-      var sub=q('.wnow .m small');if(sub)sub.textContent='Wetterdaten gerade nicht erreichbar.';
+      /* kurzer Zustand statt Satz: so passt „Erneut laden“ auch in die kleine Karte (R6-05) */
+      var sub=q('.wnow .m small');if(sub)sub.textContent='nicht erreichbar';
       var days=$('#wdays');if(days)days.innerHTML='';
       [].slice.call(document.querySelectorAll('.wmeta div b')).forEach(function(b){b.textContent='—'});
       var src=q('.c-wetter .x');if(src)src.textContent='offline';

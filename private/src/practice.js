@@ -228,7 +228,7 @@ function cards(){
     '<button class="nav-ic" id="cprev" aria-label="Zurück"'+(fi===0?' disabled':'')+'><svg width="16" height="16" viewBox="0 0 24 24"><use href="#i-left"/></svg></button>'+
     '<button class="btn ghost sm" id="cflip">Umdrehen</button>'+
     '<button class="btn ghost sm" id="cshuf">Mischen</button>'+
-    '<span class="mono">'+known.length+' gewusst · '+again.length+' offen</span>'+
+    '<span class="mono">'+known.length+' gewusst · '+again.length+' nochmal</span>'+
   '</div>';
   pcto($('#pb'),pct);
   fitDeck();

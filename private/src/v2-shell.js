@@ -95,7 +95,7 @@ $('#lfrows').innerHTML=LF.map(function(l,i){
   return '<button class="lfr'+(l.pct===100?' done':'')+'" data-lf="'+i+'">'+
     '<span class="cd">'+l.code+'</span>'+
     '<span class="nm">'+l.name+'<small>'+l.cards.length+' Karten · '+l.quiz.length+' Aufgaben · '+l.state+'</small></span>'+
-    '<span class="pr"><span class="t"><i data-w="'+l.pct+'"></i></span><em>'+l.pct+'</em></span>'+
+    '<span class="pr"><span class="t"><i data-w="'+l.pct+'"></i></span><em>'+l.pct+' %</em></span>'+
     '<svg class="go" width="17" height="17" viewBox="0 0 24 24"><use href="#i-arr"/></svg></button>';
 }).join('')+
 '<button class="lfr soon" disabled><span class="cd">'+nextRange()+'</span><span class="nm">Weitere Lernfelder<small>folgen später</small></span><span class="pr"><span class="t"></span><em>—</em></span><svg class="go" width="17" height="17" viewBox="0 0 24 24"><use href="#i-arr"/></svg></button>';
