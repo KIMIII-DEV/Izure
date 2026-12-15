@@ -1095,5 +1095,5 @@ html[data-theme="dark-ic"] #pv.desk[data-surface="dark"]{--pv-label-secondary-ra
 
 /* Wissensgraph-Widget (R5-21): Kennzahlen mit Abstand zu den Knöpfen; der Quellhinweis
    bricht nicht mitten im Wort um, er entfällt, wenn die Zeile zu schmal ist */
-#pv .board .c-marco .mfootrow{padding-top:12px}
+#pv .board .c-marco .mfootrow{padding-top:8px}
 #pv .c-marco .mfootrow .mono{white-space:nowrap;margin-left:auto}

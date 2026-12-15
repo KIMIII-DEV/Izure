@@ -101,6 +101,9 @@
     });
 
     new ResizeObserver(function () { queue(); }).observe(el);
+    // Fenster wieder sichtbar (gleiche Größe wie vorher, also kein ResizeObserver-Signal): neu messen,
+    // sonst bleibt die Seitenzahl aus einem Zwischenzustand stehen (Punchy-Verlauf: 5 statt 3 Punkte)
+    if (window.IntersectionObserver) new IntersectionObserver(function () { queue(); }).observe(el);
     new MutationObserver(function () { queue(); }).observe(el, { childList: true, subtree: true, characterData: true });
     items.push(it);
     return it;
@@ -221,6 +224,9 @@
   function queue() { if (queued) return; queued = true; requestAnimationFrame(function () { queued = false; scan(); }); }
 
   addEventListener('resize', queue);
+  /* Fenster öffnen und Bereiche umschalten laufen über Übergänge: danach neu messen, sonst bleibt eine
+     Seitenzahl aus dem Zwischenzustand stehen (Punchy-Verlauf auf dem Handy quer: 5 statt 3 Seiten) */
+  ['transitionend', 'animationend'].forEach(function (t) { document.addEventListener(t, function (e) { if (e.target && e.target.closest && e.target.closest('#pv')) queue(); }, true); });
   // Fenster, die ihre Listen erst beim Öffnen aufbauen
   var stage = document.getElementById('stage');
   if (stage) new MutationObserver(function (m) {
