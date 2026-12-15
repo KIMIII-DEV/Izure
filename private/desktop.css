@@ -1115,3 +1115,14 @@ html[data-theme="dark-ic"] #pv.desk[data-surface="dark"]{--pv-label-secondary-ra
 /* Auf der Karte (heller als der Fenstergrund) braucht der Daumen im Dunkelmodus eine deckende Fläche:
    iOS-Dunkelton statt 27 % Weiß, sonst sinkt weiße Schrift auf 4,2:1 */
 #pv[data-surface="dark"] #mtabs .pill.on{background:#636366}
+
+/* Lernfeld auf dem Handy, Bereich „Üben“: Die Moduswahl ist eine kompakte Karte, die Übung
+   bekommt die restliche Höhe (sonst teilten sich beide die Fläche, die Aufgabe hatte 151 px) */
+#pv #v-lf.paned .dgrid>.panel:first-child:has(>.modes.pane-on){flex:none}
+#pv #v-lf.paned .dgrid>.panel:first-child:has(>.modes.pane-on)>.modes{margin-top:0;padding-top:0;border-top:0}
+/* Handy hoch: Kopf und Moduswahl kompakt, damit die Aufgabe Höhe hat */
+@media (max-width:520px) and (orientation:portrait){
+  #pv #v-lf .vhead h1{font-size:19px;line-height:23px}
+  #pv #v-lf.paned .modes .mode{flex-direction:row;align-items:center;gap:8px;min-height:44px;padding:6px 10px}
+  #pv #v-lf.paned .modes .mode small{display:inline;margin:0 0 0 6px}
+}

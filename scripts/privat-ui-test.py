@@ -439,7 +439,25 @@ def quiz_full(run):
     def act(loc):
         """Bedienen wie ein Mensch: Touch tippt, am PC per Tastatur (Fokus + Leertaste/Enter)."""
         if touch:
-            loc.tap(timeout=3000)
+            # Steht der Eintrag auf einer anderen Seite einer geblätterten Liste, blättert ein Mensch erst
+            # mit den Pfeilen dorthin und tippt dann – nicht auf ein Element außerhalb der sichtbaren Seite
+            for _ in range(12):
+                side = loc.evaluate("""e=>{const L=e.closest('.pg'); if(!L) return 0;
+                    const lr=L.getBoundingClientRect(), r=e.getBoundingClientRect();
+                    return r.right>lr.right+1 ? 1 : r.left<lr.left-1 ? -1 : 0;}""")
+                if not side:
+                    break
+                btn = loc.evaluate_handle("""(e,s)=>{const b=e.closest('.pg').nextElementSibling;
+                    return b&&b.querySelector(s>0?'.pg-next':'.pg-prev');}""", side).as_element()
+                if not btn:
+                    break
+                btn.tap(timeout=2000); p.wait_for_timeout(260)
+            try:
+                loc.tap(timeout=3000)
+            except Exception:
+                if os.environ.get('IZT_SHOT'):
+                    p.screenshot(path=os.environ['IZT_SHOT'])
+                raise
         else:
             loc.focus()
             ti = loc.evaluate("e=>e.tabIndex")
@@ -553,6 +571,8 @@ def quiz_full(run):
                         p.locator('#practice .qz ' + st['sel']).first.select_option(label=st['v'])
                 except Exception as ex:
                     res['issues'].append(('answer', f'Antwort nicht eingebbar ({st["k"]}): {str(ex)[:80]}', plan['q'][:60]))
+                    if os.environ.get('IZT_SHOT'):
+                        p.screenshot(path=os.environ['IZT_SHOT']); open(os.environ['IZT_SHOT']+'.txt','w').write(str(ex))
             run.settle(80)
             c = p.locator('#qcheck')
             if c.is_enabled():
