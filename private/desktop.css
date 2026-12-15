@@ -1106,9 +1106,12 @@ html[data-theme="dark-ic"] #pv.desk[data-surface="dark"]{--pv-label-secondary-ra
 /* Graph-Details (R6-09): „Node / Punchy-Protokoll“ als dasselbe Segment wie überall –
    grauer Track, ausgewählt ist der helle Daumen */
 #pv #mtabs .mseg{display:inline-flex;gap:0;padding:2px;border-radius:var(--radius-capsule);background:var(--fill-tertiary)}
-#pv #mtabs .pill{background:none;box-shadow:none;border:0}
+#pv #mtabs .pill{background:none;box-shadow:none;border:0;color:var(--label-primary)}
 #pv #mtabs .pill.on{background:var(--ios-segmented-control-selected-fill,var(--bg-primary-elevated));box-shadow:var(--shadow-seg-selected);font-weight:600}
 /* „Aktuelles Zentrum“ ist ein Zustand, keine Aktion (R6-10): ruhiger Chip statt gefülltem Akzentknopf */
 #pv .mact .mstate{display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:var(--radius-capsule);background:var(--fill-tertiary);color:var(--label-secondary);font:600 13px/1 var(--font-sans)}
 /* Tastenhinweis „/“ nur mit Maus/Tastatur (R6-22) */
 @media (pointer:coarse){#pv .mfind kbd{display:none}}
+/* Auf der Karte (heller als der Fenstergrund) braucht der Daumen im Dunkelmodus eine deckende Fläche:
+   iOS-Dunkelton statt 27 % Weiß, sonst sinkt weiße Schrift auf 4,2:1 */
+#pv[data-surface="dark"] #mtabs .pill.on{background:#636366}

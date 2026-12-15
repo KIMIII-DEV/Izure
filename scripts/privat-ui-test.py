@@ -100,7 +100,9 @@ window.__IZT = {
   layoutOff(){ // Umschalter, die es in dieser Fenstergröße nicht gibt, weil alles schon sichtbar ist
     const v=document.querySelector('#pv .view.on')||pvEl();
     const m=document.querySelector('#pv .mbar');
-    return [...v.querySelectorAll('.panes button, .pg-d, .pg-b, .pg-range'), ...(m?m.querySelectorAll('.mb-item'):[])].filter(e=>!e.getClientRects().length).map(key); },
+    // Fensterleiste mit Ampelknöpfen: auf dem Handy bewusst ausgeblendet, Rückweg steht im Fenster
+    const wb=[...document.querySelectorAll('#stage .wbar .tl')];
+    return [...v.querySelectorAll('.panes button, .pg-d, .pg-b, .pg-range'), ...(m?m.querySelectorAll('.mb-item'):[]), ...wb].filter(e=>!e.getClientRects().length).map(key); },
   openCount(){ return pvEl().querySelectorAll('[aria-expanded="true"], .th.open, details[open]').length; },
   inventory(){ // alle Bedienelemente im Dokument (auch versteckte)
     // .fit-hide: Zeilen, die ein Widget aus Platzgründen ausblendet; dieselbe Funktion liegt im zugehörigen Fenster
@@ -627,7 +629,7 @@ def main():
                 page = ctx.new_page()
                 page.emulate_media(contrast=contrast)
                 errs = []
-                page.on('pageerror', lambda e: errs.append(str(e)))
+                page.on('pageerror', lambda e: errs.append(str(e) + ' @ ' + ((getattr(e, 'stack', '') or '').split('\n')[1:3].__str__())))
                 t0 = time.time()
                 page.goto(args.base)
                 page.wait_for_timeout(1500)
@@ -652,7 +654,7 @@ def main():
                 for m in missing:
                     run.findings.append(('reach', 'nicht in ≤ %d Schritten erreichbar: %s' % (MAX_DEPTH, m), '-'))
                 for e in errs:
-                    run.findings.append(('js', e[:160], '-'))
+                    run.findings.append(('js', e[:400], '-'))
                 # gleiche Meldung in mehreren Zuständen nur einmal
                 uniq = {}
                 for k, m, s in run.findings:
