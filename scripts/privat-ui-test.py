@@ -442,6 +442,9 @@ def quiz_full(run):
             # Steht der Eintrag auf einer anderen Seite einer geblätterten Liste, blättert ein Mensch erst
             # mit den Pfeilen dorthin und tippt dann – nicht auf ein Element außerhalb der sichtbaren Seite
             for _ in range(12):
+                # erst warten, bis die Liste ruhig steht (Seitenwechsel, Neuvermessung) – ein Mensch tippt auf das, was er sieht
+                loc.evaluate("""async e=>{let last='',same=0;for(let i=0;i<30&&same<3;i++){await new Promise(r=>requestAnimationFrame(r));
+                    const r=e.getBoundingClientRect(),k=Math.round(r.left)+','+Math.round(r.top);same=k===last?same+1:0;last=k}}""")
                 side = loc.evaluate("""e=>{const L=e.closest('.pg'); if(!L) return 0;
                     const lr=L.getBoundingClientRect(), r=e.getBoundingClientRect();
                     return r.right>lr.right+1 ? 1 : r.left<lr.left-1 ? -1 : 0;}""")
