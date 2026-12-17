@@ -1126,3 +1126,35 @@ html[data-theme="dark-ic"] #pv.desk[data-surface="dark"]{--pv-label-secondary-ra
   #pv #v-lf.paned .modes .mode{flex-direction:row;align-items:center;gap:8px;min-height:44px;padding:6px 10px}
   #pv #v-lf.paned .modes .mode small{display:inline;margin:0 0 0 6px}
 }
+
+/* Handy hoch, Bereich „Üben“: Der Lernfeldkopf klappt auf eine Zeile ein (Rückweg und Kurztitel),
+   damit drei bis vier Antworten auf eine Seite passen. Der volle Titel steht im Bereich „Themen“. */
+@media (max-width:520px) and (orientation:portrait){
+  #pv #v-lf.paned:has(#modes.pane-on) .vhead .sub,
+  #pv #v-lf.paned:has(#modes.pane-on) .vhead .hi~*{display:none}
+  #pv #v-lf.paned:has(#modes.pane-on) .vhead h1{font-size:17px;line-height:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+
+/* Auflösung zu hoch trotz aller Stufen (5 von 2225 Aufgaben am PC): In der letzten Stufe dürfen
+   die geblätterten Listen nach dem Prüfen auf eine Zeile schrumpfen, statt die Aufgabe zu überragen */
+#pv .qz.checked.fit7>.opts,#pv .qz.checked.fit7>.matchgrid,#pv .qz.checked.fit7>.ordpool,#pv .qz.checked.fit7>.expl.show{min-height:52px}
+
+/* Reihenfolge-Pool geblättert: Chips fließen nebeneinander statt je einer Zeile –
+   auf dem Handy passen so mehrere Schritte auf eine Seite */
+#pv .qz>.ordpool.pg>.chip{display:inline-flex;vertical-align:top}
+/* Karteikarten: Vor/Zurück mit voller Trefferfläche (vorher 24×34 px) */
+#pv #cprev,#pv #cnext{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+
+/* Stufe 8 (nur nach dem Prüfen): Frage auf zwei Zeilen, antippbar; offen ersetzt sie die Erklärung */
+#pv .qz.checked.fit8:not(.qopen)>.q{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;cursor:pointer}
+#pv .qz.checked.fit8>.q:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:6px}
+#pv .qz.qopen>.expl,#pv .qz.qopen>.expl+.pgbar{display:none!important}
+
+/* Lückentext nach dem Prüfen: Zeilen enger, die gesperrten Lücken sind nur noch Anzeige
+   (auf dem Handy war die Auflösung höher als das Feld, „Weiter“ wurde angeschnitten) */
+#pv .qz.checked .clz{line-height:1.9}
+#pv .qz.checked .clz .gapsel:disabled,#pv .qz.checked .clz .gapin:disabled{height:auto;padding:1px 6px;min-width:0}
+#pv .qz.fit5 .clz{line-height:2.2}
+#pv .qz.checked.fit5 .clz{line-height:1.7}
+/* Abstand zwischen Seitenleiste und „Wie sicher?“: deren 44-px-Trefferflächen überlappten die Pfeile */
+#pv .qz>.pgbar{margin-bottom:6px}

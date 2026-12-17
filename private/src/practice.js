@@ -453,10 +453,18 @@ dlg.addEventListener('close',function(){
      sonst passte eine sehr lange Fallschilderung (LF09, 206 px Fragetext) nicht ohne Scrollen. */
   ['practice','v-pruefung'].forEach(function(id){
     var P=document.getElementById(id);if(!P)return;
-    function fit(){
+    /* Innerhalb derselben Aufgabe nur noch nachlegen, nie zurücksetzen: Ein Zurücksetzen bei jeder
+       Klassenänderung (z. B. durch das Blättern) ließ Stufe 6 und 7 Bild für Bild wechseln, die
+       Aufgabe zitterte und „Prüfen“ war auf dem Handy nicht antippbar. Neu gerechnet wird für eine
+       neue Aufgabe und bei geänderter Fenstergröße. */
+    var lastQ=null;
+    function fit(force){
       var q=P.querySelector('.qz');if(!q)return;
-      q.classList.remove('fit1','fit2','fit3','fit4','fit5','fit6','fit7');
-      for(var i=1;i<=7&&over(q,i);i++)q.classList.add('fit'+i);
+      if(q===lastQ&&force!==true){grow();return}
+      lastQ=q;
+      q.classList.remove('fit1','fit2','fit3','fit4','fit5','fit6','fit7','fit8','qopen');
+      for(var i=1;i<=8&&over(q,i);i++)q.classList.add('fit'+i);
+      qtoggle(q);
       ro.disconnect();[].forEach.call(q.children,function(c){ro.observe(c)});
     }
     /* Das Blättern der Antwortliste setzt erst nach dem Einpassen ein und fügt eine
@@ -464,13 +472,29 @@ dlg.addEventListener('close',function(){
        Stufen reagieren (nie zurück), damit sich Einpassen und Blättern nicht aufschaukeln. */
     function grow(){
       var q=P.querySelector('.qz');if(!q)return;
-      var n=0;for(var i=1;i<=7;i++)if(q.classList.contains('fit'+i))n=i;
-      for(i=n+1;i<=7&&over(q,i);i++)q.classList.add('fit'+i);
+      var n=0;for(var i=1;i<=8;i++)if(q.classList.contains('fit'+i))n=i;
+      for(i=n+1;i<=8&&over(q,i);i++)q.classList.add('fit'+i);
+      qtoggle(q);
     }
     /* Zu hoch ist eine Aufgabe, wenn sie über ihr Feld ragt – oder wenn eine ihrer Listen
        (Antworten, Zuordnung, Erklärung) nur noch geblättert oder gekappt passt. Dann wird
        zuerst die Schrift etwas kleiner (bis Stufe 3), erst danach blättert die Liste. */
+    /* Letzte Stufe nur nach dem Prüfen: Der Fragetext klappt auf zwei Zeilen ein. Antippen zeigt
+       ihn ganz – dann tritt die Erklärung so lange zurück, damit nichts scrollt. */
+    function qtoggle(q){
+      var t=q.querySelector(':scope>.q');if(!t)return;
+      if(q.classList.contains('fit8')){
+        if(!t.hasAttribute('tabindex')){
+          t.setAttribute('role','button');t.setAttribute('tabindex','0');
+          var flip=function(){var o=q.classList.toggle('qopen');t.setAttribute('aria-expanded',o?'true':'false');t.title=o?'Erklärung wieder anzeigen':'Frage ganz anzeigen'};
+          t.addEventListener('click',flip);
+          t.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}});
+          t.setAttribute('aria-expanded','false');t.title='Frage ganz anzeigen';
+        }
+      }
+    }
     function over(q,i){
+      if(i===8){var t8=q.querySelector(':scope>.q');if(!q.classList.contains('checked')||!t8||t8.offsetHeight<44)return false}
       if(q.scrollHeight>q.clientHeight+1)return true;
       if(i>3)return false;
       return [].some.call(q.children,function(c){
@@ -484,7 +508,7 @@ dlg.addEventListener('close',function(){
       if(ms.every(function(m){return m.type==='attributes'&&m.target.classList&&m.target.classList.contains('qz')}))return;
       if(queued)return;queued=true;requestAnimationFrame(function(){queued=false;fit()});
     }).observe(P,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
-    window.addEventListener('resize',function(){requestAnimationFrame(fit)});
+    window.addEventListener('resize',function(){requestAnimationFrame(function(){fit(true)})});
     /* Erklärung und Antworten blenden mit Übergang ein: erst am Ende steht die echte Höhe fest */
     function later(e){if(e.target.closest&&e.target.closest('.qz')&&!queued){queued=true;requestAnimationFrame(function(){queued=false;fit()})}}
     P.addEventListener('transitionend',later);P.addEventListener('animationend',later);

@@ -456,6 +456,11 @@ def quiz_full(run):
                 loc.tap(timeout=3000)
             except Exception:
                 if os.environ.get('IZT_SHOT'):
+                    info = loc.evaluate("""async e=>{const s=new Map();for(let i=0;i<40;i++){await new Promise(r=>requestAnimationFrame(r));
+                        const r=e.getBoundingClientRect(),q=document.querySelector('#practice .qz');
+                        const k=Math.round(r.top)+','+Math.round(r.left)+','+Math.round(r.width)+' '+(q?q.className:'');s.set(k,(s.get(k)||0)+1)}
+                        return [...s].map(([k,v])=>v+'x '+k).join(' | ')}""")
+                    open(os.environ['IZT_SHOT'] + '.txt', 'w').write(info)
                     p.screenshot(path=os.environ['IZT_SHOT'])
                 raise
         else:
