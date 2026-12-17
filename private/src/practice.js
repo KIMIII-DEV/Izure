@@ -463,6 +463,7 @@ dlg.addEventListener('close',function(){
       if(q===lastQ&&force!==true){grow();return}
       lastQ=q;
       q.classList.remove('fit1','fit2','fit3','fit4','fit5','fit6','fit7','fit8','qopen');
+      optmin(q);
       for(var i=1;i<=8&&over(q,i);i++)q.classList.add('fit'+i);
       qtoggle(q);
       ro.disconnect();[].forEach.call(q.children,function(c){ro.observe(c)});
@@ -470,8 +471,22 @@ dlg.addEventListener('close',function(){
     /* Das Blättern der Antwortliste setzt erst nach dem Einpassen ein und fügt eine
        Seitenleiste hinzu – die Aufgabe wird dann wieder höher. Darauf nur mit weiteren
        Stufen reagieren (nie zurück), damit sich Einpassen und Blättern nicht aufschaukeln. */
+    /* Nach dem Prüfen darf die Antwortliste weiter blättern, aber eine Seite ist nie niedriger als die
+       höchste stehende Antwort: sonst zerschnitt das Blättern lange Antworttexte (Handy). */
+    function optmin(q){
+      /* höchster Eintrag einer Liste, damit eine geblätterte Seite ihn nie zerschneidet */
+      var tall=function(els){var m=0;[].forEach.call(els,function(c){
+        if(c.offsetParent===null)return;
+        var h=0;[].forEach.call(c.getClientRects(),function(r){h+=r.height});
+        h+=parseFloat(getComputedStyle(c).marginBottom)||0;if(h>m)m=h;});return Math.ceil(m)};
+      var set=function(k,m){var v=m+'px';if(!m)q.style.removeProperty(k);else if(q.style.getPropertyValue(k)!==v)q.style.setProperty(k,v)};
+      var o=q.querySelector(':scope>.opts');
+      set('--opt-max',o?tall(o.children):0);
+      set('--ord-max',tall(q.querySelectorAll(':scope>.ordbox li')));
+    }
     function grow(){
       var q=P.querySelector('.qz');if(!q)return;
+      optmin(q);
       var n=0;for(var i=1;i<=8;i++)if(q.classList.contains('fit'+i))n=i;
       for(i=n+1;i<=8&&over(q,i);i++)q.classList.add('fit'+i);
       qtoggle(q);
@@ -498,7 +513,7 @@ dlg.addEventListener('close',function(){
       if(q.scrollHeight>q.clientHeight+1)return true;
       if(i>3)return false;
       return [].some.call(q.children,function(c){
-        return /(^| )(opts|matchgrid|ordpool|expl)( |$)/.test(c.className)&&c.offsetParent!==null&&
+        return /(^| )(opts|matchgrid|ordpool|expl|clz|ordbox)( |$)/.test(c.className)&&c.offsetParent!==null&&
           (c.scrollHeight>c.clientHeight+1||c.scrollWidth>c.clientWidth+1);
       });
     }

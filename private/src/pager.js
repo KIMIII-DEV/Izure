@@ -10,7 +10,7 @@
   if (!PV) return;
 
   // Listen und Texte, die blättern statt scrollen
-  var SEL = ['#thlist', '.zptg', '.zphist', '#mdetail', '#pList', '#pThread', '#nvRead', '.nvlist', '.wdlist', '#kdList', '.wlist', '.qz>.opts','.qz>.matchgrid','.qz>.ordpool','.qz>.expl'];
+  var SEL = ['#thlist', '.zptg', '.zphist', '#mdetail', '#pList', '#pThread', '#nvRead', '.nvlist', '.wdlist', '#kdList', '.wlist', '.qz>.opts','.qz>.matchgrid','.qz>.ordpool','.qz>.expl','.qz>.qinfo','.qz>.clz','.qz>.ordbox'];
   // Verläufe, deren Neuestes unten steht: starten auf der letzten Seite und folgen neuen Nachrichten
   var END = ['pThread'];
   var CUR = '.on,.sel,.cur,[aria-current]:not([aria-current="false"]),[aria-selected="true"]';
@@ -27,7 +27,8 @@
     var it = { el: el, page: 0, pages: 1, step: 1, key: '' };
     el.__pg = it;
     el.classList.add('pg');
-    if (!el.hasAttribute('tabindex')) el.tabIndex = 0;
+    // fokussierbar (Pfeiltasten blättern) nur, solange es wirklich mehrere Seiten gibt – siehe measure
+    it.ownTab = !el.hasAttribute('tabindex');
     var bar = h('div', 'pgbar', '<button class="pg-b pg-prev" type="button" aria-label="Vorherige Seite"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>' +
       '<span class="pg-dots" role="group" aria-label="Seiten"></span><input class="pg-range" type="range" min="1" max="2" value="1" step="1" aria-label="Seite wählen" hidden><span class="pg-n" aria-live="polite"></span>' +
       '<button class="pg-b pg-next" type="button" aria-label="Nächste Seite"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>');
@@ -131,7 +132,7 @@
     var box = C + pl + pr;
     var sc = (el.getBoundingClientRect().width / (box + px(cs.borderLeftWidth) + px(cs.borderRightWidth))) || 1;
     // Breite Fenster: zwei Spalten je Seite (wie ein aufgeschlagenes Buch), sonst eine
-    var minCol = el.id === 'nvRead' ? 360 : el.classList.contains('matchgrid') ? 520 : (END.indexOf(el.id) > -1 || el.classList.contains('expl')) ? 1e5 : 300;
+    var minCol = el.id === 'nvRead' ? 360 : el.classList.contains('matchgrid') ? 520 : (END.indexOf(el.id) > -1 || /(^| )(expl|qinfo|clz|ordbox)( |$)/.test(el.className)) ? 1e5 : 300;
     // Abstand ≥ Innenabstand, sonst lugt die Nachbarseite in den Rand
     var gap = Math.max(28, pl, pr);
     var k = Math.max(1, Math.min(2, Math.floor((C + gap) / (minCol + gap))));
@@ -155,6 +156,7 @@
     var target = changed ? 0 : it.page;
     if (atEnd && (changed || wasLast)) target = Infinity;
     it.pages = pages;
+    if (it.ownTab) { if (pages > 1) { if (el.tabIndex !== 0) el.tabIndex = 0; } else if (el.hasAttribute('tabindex')) el.removeAttribute('tabindex'); }
     var cur = atEnd ? null : el.querySelector(CUR);
     if (cur && (changed || it.curEl !== cur)) {
       var off = (cur.getBoundingClientRect().left - el.getBoundingClientRect().left) / sc + el.scrollLeft - pl - px(cs.borderLeftWidth);

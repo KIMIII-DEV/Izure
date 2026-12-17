@@ -87,7 +87,7 @@ function bodyCore(it){
   if(t==='order'){
     return '<p class="q">'+esc(it.q)+'</p>'+
       '<p class="qsub">In die richtige Reihenfolge bringen — antippen zum Übernehmen, in der Liste antippen zum Zurücklegen.</p>'+
-      '<ol class="ordslot"></ol>'+
+      '<div class="ordbox"><ol class="ordslot"></ol></div>'+
       '<div class="ordpool">'+it.mix.map(function(s){
         return '<button class="chip ord" type="button" data-v="'+esc(s)+'">'+esc(s)+'</button>';
       }).join('')+'</div>';

@@ -1158,3 +1158,44 @@ html[data-theme="dark-ic"] #pv.desk[data-surface="dark"]{--pv-label-secondary-ra
 #pv .qz.checked.fit5 .clz{line-height:1.7}
 /* Abstand zwischen Seitenleiste und „Wie sicher?“: deren 44-px-Trefferflächen überlappten die Pfeile */
 #pv .qz>.pgbar{margin-bottom:6px}
+
+/* Nach dem Prüfen stehen nur noch gewählte und richtige Antwort. Die Liste blättert weiter, aber eine
+   Seite ist mindestens so hoch wie die höchste Antwort (--opt-max, gemessen in practice.js):
+   sonst zerschnitt das Blättern auf dem Handy lange Antworttexte. */
+#pv .qz.checked>.opts{min-height:var(--opt-max,52px)!important}
+/* Handy: Eingabefeld und „Wie sicher?“ mit Abstand (deren Trefferflächen überlappten), Prüfungs-Vor/Zurück 44 px */
+#pv .qz>.typerow{margin-bottom:6px}
+#pv #zpPrev,#pv #zpNext{min-height:44px}
+
+/* Reihenfolge: übernommene Schritte stehen schon nummeriert in der Liste. Im Vorrat bleiben nur die offenen,
+   so wächst die Liste, während der Vorrat schrumpft, und die Seiten im Vorrat springen beim Tippen nicht um. */
+#pv .qz>.ordpool>.chip.ord.used{display:none}
+#pv .qz>.ordpool:not(:has(>.chip.ord:not(.used))){min-height:0;margin-top:0}
+#pv .qz>.ordpool.pg>.chip.ord{margin-bottom:4px}
+/* Geblätterte Erklärung: „Warum“ bleibt beim ersten Textstück, keine Seite mit nur der Überschrift */
+#pv .qz>.expl.pg>b{break-after:avoid}
+/* Fallbeschreibung (z. B. Tabellen einer Prüfungsaufgabe): passt sie nicht neben Frage, Antworten und
+   Fuß, wird sie geblättert wie die Erklärung, statt Weiter/Zurück aus dem Fenster zu schieben */
+#pv .qz>.qinfo{flex:0 1 auto;min-height:96px}
+/* Lückentext und Reihenfolge (eigene Liste und Lösung in einem Block) blättern wie die Antworten, sobald
+   die Aufgabe nicht in ihr Feld passt: so bleiben „Prüfen“ / „Weiter“ immer sichtbar. Eine Seite ist nie
+   niedriger als der höchste Schritt (--ord-max, gemessen in practice.js). */
+#pv .qz>.clz,#pv .qz>.ordbox{flex:0 1 auto}
+#pv .qz>.clz{min-height:96px}
+#pv .qz>.ordbox{min-height:0}
+#pv .qz>.ordbox:has(li){min-height:var(--ord-max,52px)}
+#pv .qz>.ordbox.pg>.ordslot,#pv .qz>.ordbox.pg>.ordsol{break-inside:auto!important}
+#pv .qz>.ordbox.pg>.ordslot{display:block}
+#pv .qz>.ordbox.pg li{break-inside:avoid}
+#pv .qz>.ordbox.pg>.ordslot>.oli{margin-bottom:6px}
+#pv .qz.checked>.ordbox.pg>.ordslot>.oli{margin-bottom:4px}
+#pv .qz>.ordbox:not(:has(li)){flex:none}
+#pv .qz>.ordbox:not(:has(li))>.ordslot{min-height:0}
+/* eingeklappte Frage ist ein Schalter: zwei Zeilen à 22 px ergeben die volle 44-px-Trefferfläche */
+#pv .qz.checked.fit8>.q{line-height:22px}
+/* auch vor dem Prüfen: eine Antwortseite ist mindestens so hoch wie die höchste Antwort */
+#pv .qz:not(.checked)>.opts{min-height:max(88px,var(--opt-max,0px))}
+/* eingeklappte Frage (Stufe 8): etwas engere Abstände gleichen die 44-px-Trefferfläche aus */
+#pv .qz.checked.fit8{gap:8px}
+/* letzte Stufe nach dem Prüfen: die Anzeige der gewählten Sicherheit tritt zurück */
+#pv .qz.checked.fit8>.confrow{display:none}
