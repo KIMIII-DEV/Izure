@@ -4,7 +4,7 @@ Branch `design/privat-perfektion` · nur Privat Layer (`private/`, Testskript `s
 
 ## Stand in einem Satz
 
-Sechs Runden sind abgeschlossen, das ist die Höchstzahl. Die Matrix ist sauber: 24 Läufe, 264 Bilder, keine Scrollfläche, keine Abschneidung, keine Überdeckung, keine Trefferfläche unter 44 px, kein Kontrast unter 4,5:1. Die Erreichbarkeit in 3 Schritten ist am PC ohne Befund, auf dem Handy bleiben nur bewusste Ausnahmen. Die Quizzählung stimmt in allen Lernfeldern und in der Zwischenprüfung. Der Touch-Quizlauf auf dem Handy ist nach drei Abbrüchen aus derselben Ursache gestoppt. 5 von 2225 Quiz-Auflösungen haben am PC noch eine Scrollfläche von 9 bis 53 px. Das Ziel „zwei Runden ohne Hoch/Mittel“ wurde nicht erreicht. Die offenen Punkte stehen am Ende.
+Sechs Runden sind abgeschlossen, das ist die Höchstzahl. Danach folgte eine Nacharbeit vor der Übernahme auf `main` (Abschnitt „Nacharbeit“). Endstand: Die Matrix ist sauber (24 Läufe, 264 Bilder, keine Scrollfläche, keine Abschneidung, keine Überdeckung, keine Trefferfläche unter 44 px, kein Kontrast unter 4,5:1). Der vollständige Quizlauf ist am PC (Tastatur) und auf dem Handy (Touch) ohne Befund, alle Zahlen stimmen. Die Erreichbarkeit in 3 Schritten ist am PC ohne Befund, auf dem Handy bleiben nur bewusste Ausnahmen. Das Ziel „zwei Runden ohne Hoch/Mittel“ wurde in den sechs Runden nicht erreicht. Die offenen Punkte stehen am Ende.
 
 ## Methode je Runde
 
@@ -304,47 +304,53 @@ Dazu kommt aus dem Quizlauf: Lange Erklärungen blättern jetzt wie eine Liste, 
 
 
 
-## Testergebnisse (Endstand, Build-Snapshot von `b27f632`)
+## Nacharbeit vor der Übernahme auf `main`
+
+Auftrag: „Dann löse erst die Schwächen und pushe.“ Offen waren die letzten Scrollflächen in Quiz-Auflösungen am PC und der Touch-Quizlauf auf dem Handy.
+
+| Schwäche | Ursache | Lösung | Commit |
+|---|---|---|---|
+| „Prüfen“ auf dem Handy nicht antippbar | Die Einpassung sprang Bild für Bild zwischen Stufe 6 und 7 | Innerhalb einer Aufgabe wird nur noch nachgelegt, nie zurückgesetzt | `91adc72` |
+| Auflösungen höher als das Fenster (PC 5 Aufgaben, Handy viele) | Fragetext, eigene Antwortliste, Lösung und Lückentext blieben ungeblättert | Nach dem Prüfen klappt die Frage auf zwei Zeilen ein (antippbar, 44 px). Lückentext, Fallbeschreibung sowie eigene Reihenfolge und Lösung blättern wie die Antworten. In der letzten Stufe tritt die Anzeige der gewählten Sicherheit zurück | `91adc72`, `ed6c8a9` |
+| Abgeschnittene Antworttexte auf dem Handy | Eine Antwortseite war niedriger als eine lange Antwort, die Antwort wurde auf zwei Seiten zerschnitten | Eine Seite ist nie niedriger als die höchste Antwort bzw. der höchste Schritt | `ed6c8a9` |
+| Reihenfolge: Schritte sprangen beim Tippen zwischen Seiten | Übernommene Schritte blieben grau im Vorrat, der Vorrat wechselte zwischen ein und zwei Zeilen | Übernommene Schritte verschwinden aus dem Vorrat (sie stehen nummeriert in der Liste) | `ed6c8a9` |
+| Prüfungsaufgabe mit Tabellen: Weiter/Zurück unter dem Dock | Die Fallbeschreibung war nicht blätterbar | Die Fallbeschreibung blättert wie die Erklärung | `ed6c8a9` |
+| „Warum“ allein auf einer Seite | Seitenumbruch direkt nach der Überschrift | Überschrift bleibt beim ersten Textstück | `ed6c8a9` |
+| Testlauf brach beim Blättern ab | Der Test las die Position, während die Liste noch neu vermessen wurde | Der Test wartet, bis die Liste ruhig steht | `cb2935b` |
+
+Quizinhalte (Fragen, Antworten) sind unverändert. Geändert sind Darstellung und Erreichbarkeit.
+
+## Testergebnisse (Endstand, Build-Snapshot von `ed6c8a9`)
 
 | Test | Ergebnis |
 |---|---|
 | `npm test` | „Alle Tests bestanden.“ |
-| Matrix Tiefe 1 (6 Viewports × 4 Themes, 264 Screenshots in `r12`) | **0** Befunde zu Scrollen, Abschneiden, Quetschen, Überdecken, Trefferfläche und Navigation. 3 Kontrastbefunde (Graph-Segment in `dark-ic`, 4,21:1) wurden behoben. Die Nachprüfung auf pc, tabL und pcxl in `dark` und `dark-ic` ergab 0. |
-| Verlauf der Matrix | r1: 4 Abschneidungen, 1 Navigation · r2: 12 Abschneidungen, 194 Kontrast · r3: 4 Kontrast · r4–r9: 0 · r10: 8 Trefferflächen (Handy quer) · r11: 0 · r12: 3 Kontrast → 0 |
-| Kontrast ≥ 4,5:1 | 0 Befunde in allen vier Themes. Das unabhängige Review von Runde 6 hat Pixel nachgemessen, der knappste Wert liegt bei 4,56:1. |
-| Erreichbarkeit Tiefe 3 (≤ 3 Schritte, mit Rückweg) | **PC: 0** Befunde (37 Zustände, 658 Bedienelemente). **Handy hoch:** Übrig bleiben die bewussten Ausnahmen: „Umfang festlegen“ (#kedit) ist ein zweiter Zugang zum selben Dialog, und die Ampelknöpfe gibt es auf dem Handy absichtlich nicht (der Rückweg steht im Fenster). Ein JS-Fehler („reading 'dataset'“) trat einmal im Lauf auf dem älteren Snapshot auf. Im Lauf auf dem aktuellen Stand mit aufgezeichnetem Stack kam er nicht wieder. |
-| Quiz: Anzahl in den Daten = Anzahl über die UI (PC) | **alle gleich**: LF01 30/50/250 · LF02 22/50/250 · LF03 26/50/250 · LF04 16/50/107 · LF05 25/50/117 · LF06 31/50/316 · LF07 26/50/313 · LF08 32/50/290 · LF09 30/50/332 (Themen/Karten mit Rückseite/Aufgaben) · Zwischenprüfung F21 60/60 (Lauf `q11pc`, 4597 s) |
-| Quiz: lesbar ohne Scrollen, nicht abgeschnitten (PC) | **5 von 2225 Aufgaben** haben in der Auflösung (nach „Prüfen“) noch eine innere Scrollfläche von 9 bis 53 px: zwei in LF 02 (lange Fallschilderungen), drei in LF 06 (Reihenfolge, Tabelle, Story). An einer davon ist „Weiter“ dadurch angeschnitten. Vor dem Prüfen ist keine Aufgabe betroffen, in LF 01, 03–05 und 07–09 gar keine. Verlauf: 78 Zustände (LF 06, Runde 2) → 8 Aufgaben (Runde 4) → 5 Aufgaben (Runde 6). Mit allen 7 Stufen der Einpassung bleiben diese fünf höher als das 518 px hohe Fenster. Weiter ginge es nur, wenn in der Auflösung auch der Fragetext eingeklappt würde. Das ist eine Darstellungsentscheidung für dich. |
-| Quiz: Bedienung per Touch und Tastatur | PC: Der Quizlauf bedient jede Antwort per Fokus und Enter bzw. Leertaste und meldet Elemente ohne Tab-Erreichbarkeit. Touch (390×844, LF 04): **rot, gestoppt nach Regel** (siehe unten). |
+| Matrix Tiefe 1 (6 Viewports × 4 Themes, 264 Screenshots in `r13`) | **0** Befunde zu Scrollen, Abschneiden, Quetschen, Überdecken, Trefferfläche und Kontrast. Die Meldungen „nicht in ≤ 1 Schritten erreichbar“ gehören zur Tiefe 1 und werden mit Tiefe 3 geprüft. |
+| Verlauf der Matrix | r1: 4 Abschneidungen, 1 Navigation · r2: 12 Abschneidungen, 194 Kontrast · r3: 4 Kontrast · r4–r9: 0 · r10: 8 Trefferflächen (Handy quer) · r11: 0 · r12: 3 Kontrast → 0 · r13: 0 |
+| Erreichbarkeit Tiefe 3 (≤ 3 Schritte, mit Rückweg) | **PC: 0** Befunde (37 Zustände, 658 Bedienelemente). **Handy hoch:** nur die bewussten Ausnahmen: „Umfang festlegen“ (#kedit) ist ein zweiter Zugang zum selben Dialog, die Ampelknöpfe gibt es auf dem Handy absichtlich nicht (der Rückweg steht im Fenster). Stand `r12`; die Nacharbeit betrifft nur das Innere der Übung. |
+| Quiz PC (1440×900, Tastatur: Fokus + Enter/Leertaste) | **0 Befunde**, alle Zahlen gleich: LF01 30/50/250 · LF02 22/50/250 · LF03 26/50/250 · LF04 16/50/107 · LF05 25/50/117 · LF06 31/50/316 · LF07 26/50/313 · LF08 32/50/290 · LF09 30/50/332 (Themen/Karten mit Rückseite/Aufgaben) · Zwischenprüfung F21 60/60. Zuvor 5 von 2225 Auflösungen mit Scrollfläche. |
+| Quiz Handy (390×844, Touch) | **0 Befunde**, alle Zahlen gleich wie am PC (alle 9 Lernfelder, Zwischenprüfung F21 60/60). Kein Abbruch, keine Abschneidung, keine Überdeckung, keine Trefferfläche unter 44 px. |
 
 ### Touch-Quiz auf dem Handy
 
-**rot, gestoppt nach Regel.** Dieser Lauf stand seit Runde 2 aus und lief jetzt zum ersten Mal vollständig. Drei Läufe brachen aus derselben Ursache ab, beim Antippen in einer geblätterten Antwortliste:
-
-| Lauf | Ergebnis |
-|---|---|
-| `q11tel` | Abbruch nach 2 von 107 Aufgaben. Dazu 54 abgeschnittene Karteikartentexte: Die Übung hatte auf dem Handy nur 151 px Höhe, weil die Moduswahl die halbe Fläche belegte. Behoben in `8cbabff`, danach 0 abgeschnittene Texte. |
-| `q12tel` (2×) | Abbruch nach 1 bzw. 3 Aufgaben. Das Tippen auf eine Antwort bzw. auf „Prüfen“ scheitert, weil die Seitenleiste der Antwortliste den Treffer abfängt („pgbar intercepts pointer events“) oder die Liste noch blättert. |
-
-Auf 390×844 passt oft nur eine Antwort pro Seite. Zahl und Inhalt stimmen (16/16 Themen, 50/50 Karten), die Aufgaben auf dem Handy sind aber nur teilweise geprüft.
+Der Lauf tippt jede Antwort wie ein Mensch: Steht sie auf einer anderen Seite, blättert er zuerst mit den Pfeilen dorthin. Verlauf: `q11tel`/`q12tel` brachen nach 1–3 Aufgaben ab (gestoppt nach Regel). `q20tel` lief vollständig mit 70 Befunden (47 Abschneidungen, 4 Überdeckungen, 19 Trefferflächen). Nach der Nacharbeit: LF 06 23 → 1 → 0, LF 09 mit Prüfung 17 → 12 → 0, Endlauf siehe Tabelle.
 
 ## Abbruch nach Regel (Runde 2) – aufgelöst
 
-Nach Runde 2 blieb der Quiztest dreimal aus derselben Ursache rot: Quiz-Auflösungen waren auf dem PC höher als das Fenster. Die Arbeit wurde angehalten und dir berichtet. Deine Entscheidung „die Aufgabe nach dem Prüfen zusammenklappen“ wurde in Runde 3 umgesetzt. Über die Runden 3–5 sank die Zahl der betroffenen Aufgaben von 78 Zuständen in LF 06 auf 8 von 2225 Aufgaben und dann auf 1. Die letzte Ursache lag nicht in der Höhe, sondern im Zeitpunkt: Die Einpassung lief vor dem Blättern der Antwortliste. Behoben in Runde 5.
+Nach Runde 2 blieb der Quiztest dreimal aus derselben Ursache rot: Quiz-Auflösungen waren auf dem PC höher als das Fenster. Die Arbeit wurde angehalten und dir berichtet. Deine Entscheidung „die Aufgabe nach dem Prüfen zusammenklappen“ wurde in Runde 3 umgesetzt, die letzten Fälle in der Nacharbeit.
 
 ## Ende nach Regel
 
-Die Regel lautet: abbrechen nach zwei Runden in Folge ohne Hoch- oder Mittel-Befunde, spätestens nach 6 Runden. **Beendet nach Runde 6 (Höchstzahl).** Das Kriterium „zwei Runden ohne Hoch/Mittel“ wurde **nicht** erreicht. Runde 6 hatte 3× Hoch, alle behoben, und 12× Mittel, davon 6 behoben, 4 teilweise und 3 verworfen. Ein Review der Fassung nach Runde 6 gibt es nicht mehr, nur die technische Gegenprüfung (`r12`).
+Die Regel lautet: abbrechen nach zwei Runden in Folge ohne Hoch- oder Mittel-Befunde, spätestens nach 6 Runden. **Beendet nach Runde 6 (Höchstzahl).** Das Kriterium „zwei Runden ohne Hoch/Mittel“ wurde **nicht** erreicht. Runde 6 hatte 3× Hoch, alle behoben, und 12× Mittel, davon 6 behoben, 4 teilweise und 3 verworfen. Ein Review der Fassung nach Runde 6 gibt es nicht mehr, nur die technische Gegenprüfung (`r12`, `r13`, Quizläufe).
 
 ## Offene Punkte
 
-- **Gestoppt nach Regel (Touch-Quiz auf dem Handy):** Antworttippen in geblätterten Listen (siehe Testergebnisse). Ein möglicher Weg: Auf dem Handy wird nach dem Öffnen einer Übung die Kopfzeile des Lernfelds eingeklappt, damit 3–4 Antworten auf eine Seite passen. Das ist eine Darstellungsentscheidung.
-- **Deine Entscheidung (Darstellung):** Bei den letzten 5 von 2225 Quiz-Auflösungen auf dem PC müsste nach dem Prüfen auch der Fragetext einklappen (antippbar wieder aufklappen). Nur so verschwinden die letzten 9–53 px Scrollfläche.
 - **Deine Entscheidung (Inhalt):** Kurzformen für sehr lange Lernfeldnamen auf dem Handy (R5-01). Bisher sind 7 von 9 Titeln auf 390×844 vollständig.
+- **Handy, Übung:** Auf 390×844 passt in langen Aufgaben oft nur eine Antwort bzw. ein Schritt pro Seite (bis zu 10 Seiten in einer Reihenfolge-Auflösung). Alles ist erreichbar und lesbar, aber es wird viel geblättert.
 - **Umbau, nicht gemacht:** Tablet hoch, große Leerflächen in Prüfung, Punchy, Nachrichten und Wetter (R6-07). Lösen ließe sich das durch andere Bereiche je Fenster.
 - **Teilweise:** Nachrichten offline mit zwei Texten (Liste und Leseansicht, R6-06). Werte ohne Einheit im 22-px-Ring und „····“ in Ambiance (R6-11). Dock-Beschriftung auf Touch (R6-14).
 - **Niedrig, offen:** R5-22, R5-24 … R5-30, R6-16 … R6-21, R6-23 … R6-26, R6-28, R6-29. Darunter: Tooltip über dem Fenster, Sprachmix („Nodes“, „Confidence“), Abstand zwischen Abmelden und Einstellungen, Einstellungs-Sheet über dem Dock auf dem Handy, IC-Modus hebt Sekundärtext kaum an.
-- `scripts/__pycache__/privat-ui-test.cpython-313.pyc` ist eingecheckt und ändert sich bei jedem Lauf. Entfernen heißt Löschen, also nur mit deiner Freigabe.
+- `scripts/__pycache__/privat-ui-test.cpython-313.pyc` ist auf dem Branch eingecheckt und kommt so mit auf `main`. Entfernen heißt Löschen, also nur mit deiner Freigabe.
 
 ## 21st: Muster-Tabelle
 
